@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lời giải Bài tập Tuần 07 – UET.MAT1052 Xác suất Thống kê</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-light: #e6f2f5;
+      --accent: #b5651d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --code-bg: #0f172a;
+      --code-text: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    header .container { max-width: 1020px; margin: 0 auto; }
+    header h1 { margin: 0 0 0.35rem 0; font-size: 1.6rem; letter-spacing: 0.2px; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.95rem; }
+    nav.toc {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.6rem 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    nav.toc .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    nav.toc a {
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    nav.toc a:hover { background: var(--primary-light); }
+    main { max-width: 1020px; margin: 1.5rem auto 3rem; padding: 0 1.25rem; }
+    .part-title {
+      margin: 2.25rem 0 1rem;
+      padding: 0.65rem 1rem;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    article.problem {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    article.problem h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .setup {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 0.55rem 0.85rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.93rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .sub-item { margin: 0.75rem 0; }
+    .sub-label { font-weight: 700; color: var(--primary); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.65rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.65rem;
+      text-align: center;
+    }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+    td.left, th.left { text-align: left; }
+    .conclusion {
+      margin-top: 0.55rem;
+      padding: 0.45rem 0.75rem;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      font-size: 0.94rem;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1rem 1.15rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", Consolas, Monaco, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0.75rem 0;
+    }
+    ul { margin: 0.4rem 0 0.6rem 1.25rem; padding: 0; }
+    li { margin-bottom: 0.3rem; }
+    .svg-wrap { text-align: center; margin: 0.85rem 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>HƯỚNG DẪN GIẢI CHI TIẾT BÀI TẬP TUẦN 07 (UET.MAT1052)</h1>
+    <p>Xác suất Thống kê – Kỳ vọng, Phương sai, Phân phối liên tục và Các định lý giới hạn trong AI | IAI-UET-VNU</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#part-a">Phần A (Bài 1–5)</a>
+    <a href="#part-b">Phần B (Bài 6–8)</a>
+    <a href="#part-c">Phần C (Bài 9–12)</a>
+    <a href="#part-d">Phần D (Bài 13–14)</a>
+    <a href="#part-e">Phần E (Bài 15 – Python)</a>
+    <a href="#part-f">Phần F (Bài 16–17)</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== PHẦN A ==================== -->
+  <div id="part-a" class="part-title">PHẦN A. KỲ VỌNG, PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN</div>
+
+  <!-- BÀI 1 -->
+  <article class="problem" id="b1">
+    <h2>Bài 1. Ba cơ chế ngẫu nhiên trong một trợ lý AI</h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong>
+      $X \in \{0,1,2\}$ (số tác vụ còn hoạt động, đơn vị: <em>tác vụ</em>);
+      $Y \in \{0,1,2,3,4\}$ (số lượt gọi công cụ bổ sung, đơn vị: <em>lượt</em>);
+      $Z \in \{0,1,2\}$ (số phản hồi đạt trong $2$ phép thử độc lập với $p = 3/4$, đơn vị: <em>phản hồi</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Lập PMF và kiểm tra tổng xác suất:</span>
+      <ul>
+        <li><strong>Biến $X$:</strong> Ba khả năng đồng xác suất nên $p_X(x) = \frac{1}{3}$ với $x \in \{0,1,2\}$ ($0$ ngoài miền). Rõ ràng $p_X(x) \ge 0$ và $\sum_{x=0}^{2} p_X(x) = 3 \cdot \frac{1}{3} = 1$.</li>
+        <li><strong>Biến $Y$:</strong> Chọn đều trên $5$ mức nên $p_Y(y) = \frac{1}{5}$ với $y \in \{0,1,2,3,4\}$ ($0$ ngoài miền). Rõ ràng $p_Y(y) \ge 0$ và $\sum_{y=0}^{4} p_Y(y) = 5 \cdot \frac{1}{5} = 1$.</li>
+        <li><strong>Biến $Z$:</strong> $Z \sim \text{Binomial}(n=2, p=3/4)$, với $p_Z(z) = \binom{2}{z}\left(\frac{3}{4}\right)^z\left(\frac{1}{4}\right)^{2-z}$ ($z \in \{0,1,2\}$):
+          $$p_Z(0) = \frac{1}{16} = 0{,}0625, \quad p_Z(1) = 2 \cdot \frac{3}{4}\cdot\frac{1}{4} = \frac{6}{16} = 0{,}375, \quad p_Z(2) = \frac{9}{16} = 0{,}5625.$$
+          Các giá trị đều không âm và $\frac{1}{16} + \frac{6}{16} + \frac{9}{16} = 1$.
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Kỳ vọng và mômen bậc hai:</span>
+      <ul>
+        <li>$\mathbb{E}(X) = 0\cdot\frac{1}{3} + 1\cdot\frac{1}{3} + 2\cdot\frac{1}{3} = 1\text{ tác vụ}$; $\quad \mathbb{E}(X^2) = 0^2\cdot\frac{1}{3} + 1^2\cdot\frac{1}{3} + 2^2\cdot\frac{1}{3} = \frac{5}{3} \approx 1{,}666667\text{ tác vụ}^2$.</li>
+        <li>$\mathbb{E}(Y) = (0+1+2+3+4)\cdot\frac{1}{5} = 2\text{ lượt}$; $\quad \mathbb{E}(Y^2) = (0+1+4+9+16)\cdot\frac{1}{5} = 6\text{ lượt}^2$.</li>
+        <li>$\mathbb{E}(Z) = 0\cdot\frac{1}{16} + 1\cdot\frac{6}{16} + 2\cdot\frac{9}{16} = \frac{24}{16} = \frac{3}{2} = 1{,}5\text{ phản hồi}$; $\quad \mathbb{E}(Z^2) = 0\cdot\frac{1}{16} + 1\cdot\frac{6}{16} + 4\cdot\frac{9}{16} = \frac{42}{16} = \frac{21}{8} = 2{,}625\text{ phản hồi}^2$.</li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Phương sai và độ lệch chuẩn (SD):</span>
+      <ul>
+        <li>$\text{Var}(X) = \mathbb{E}(X^2) - [\mathbb{E}(X)]^2 = \frac{5}{3} - 1^2 = \frac{2}{3} \approx 0{,}666667\text{ tác vụ}^2$; $\quad \text{SD}(X) = \sqrt{\frac{2}{3}} \approx 0{,}816497\text{ tác vụ}$.</li>
+        <li>$\text{Var}(Y) = 6 - 2^2 = 2\text{ lượt}^2$; $\quad \text{SD}(Y) = \sqrt{2} \approx 1{,}414214\text{ lượt}$.</li>
+        <li>$\text{Var}(Z) = \frac{21}{8} - \left(\frac{3}{2}\right)^2 = \frac{3}{8} = 0{,}375\text{ phản hồi}^2$; $\quad \text{SD}(Z) = \sqrt{\frac{3}{8}} \approx 0{,}612372\text{ phản hồi}$.</li>
+        <li><strong>Đối chiếu $\text{Var}(Z)$ bằng định nghĩa:</strong>
+          $$\text{Var}(Z) = \mathbb{E}[(Z - 1{,}5)^2] = (0 - 1{,}5)^2\cdot\frac{1}{16} + (1 - 1{,}5)^2\cdot\frac{6}{16} + (2 - 1{,}5)^2\cdot\frac{9}{16} = \frac{2{,}25 + 1{,}5 + 2{,}25}{16} = \frac{6}{16} = \frac{3}{8} = 0{,}375.$$
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Ý nghĩa vật lý và đơn vị:</span>
+      <div class="conclusion">
+        $\mathbb{E}(X) = 1$ <strong>không</strong> có nghĩa chắc chắn còn đúng $1$ tác vụ trong một lần chạy (thực tế $P(X=1) = 1/3$, có $2/3$ khả năng là $0$ hoặc $2$). Kỳ vọng là mức trung bình dài hạn theo trọng số xác suất qua rất nhiều vòng lặp độc lập; $\text{SD}$ đo độ dao động điển hình quanh kỳ vọng (cùng đơn vị với biến gốc); phương sai mang đơn vị <strong>bình phương đơn vị của biến gốc</strong> ($\text{tác vụ}^2, \text{lượt}^2, \text{phản hồi}^2$).
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 2 -->
+  <article class="problem" id="b2">
+    <h2>Bài 2. Hai con số tóm tắt có xác định được bộ định tuyến? <span class="badge">NÂNG CAO</span></h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $A, B, C \in \{1,2,3,4\}$ (mức tài nguyên được chọn, đơn vị: <em>tín dụng</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Kiểm tra PMF và tính các đặc trưng:</span>
+      <ul>
+        <li><strong>Bộ A:</strong> $p_A(x) = \frac{1}{4} > 0$, tổng $\sum p_A(x) = 1$.
+          $$\mathbb{E}(A) = \frac{1+2+3+4}{4} = 2{,}5\text{ tín dụng}, \quad \mathbb{E}(A^2) = \frac{1+4+9+16}{4} = 7{,}5\text{ tín dụng}^2,$$
+          $$\text{Var}(A) = 7{,}5 - 2{,}5^2 = 1{,}25\text{ tín dụng}^2, \quad \text{SD}(A) = \sqrt{1{,}25} \approx 1{,}118034\text{ tín dụng}.$$
+        </li>
+        <li><strong>Bộ B:</strong> $p_B(x) > 0$, tổng $0{,}1 + 0{,}4 + 0{,}4 + 0{,}1 = 1$.
+          $$\mathbb{E}(B) = 1(0{,}1) + 2(0{,}4) + 3(0{,}4) + 4(0{,}1) = 2{,}5\text{ tín dụng}, \quad \mathbb{E}(B^2) = 1(0{,}1) + 4(0{,}4) + 9(0{,}4) + 16(0{,}1) = 6{,}9\text{ tín dụng}^2,$$
+          $$\text{Var}(B) = 6{,}9 - 2{,}5^2 = 0{,}65\text{ tín dụng}^2, \quad \text{SD}(B) = \sqrt{0{,}65} \approx 0{,}806226\text{ tín dụng}.$$
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) So sánh A và B:</span>
+      Hai bộ có cùng tâm $\mathbb{E}(A) = \mathbb{E}(B) = 2{,}5\text{ tín dụng}$, nhưng bộ A phân tán rộng hơn bộ B ($\text{Var}(A) = 1{,}25 > \text{Var}(B) = 0{,}65$). Xác suất dùng từ $3$ tín dụng trở lên đều bằng $0{,}5$: $P(A \ge 3) = \frac{1}{4} + \frac{1}{4} = 0{,}5$ và $P(B \ge 3) = 0{,}4 + 0{,}1 = 0{,}5$. Như vậy, <strong>kỳ vọng bằng nhau không buộc hai phân phối giống nhau</strong>.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Tìm họ phân phối $C$ có $\mathbb{E}(C) = 2{,}5$ và $\text{Var}(C) = 1{,}25$:</span>
+      Điều kiện tương đương $\mathbb{E}(C) = 2{,}5$ và $\mathbb{E}(C^2) = 1{,}25 + 2{,}5^2 = 7{,}5$. Với $p_4 = t$, ta có hệ:
+      $$\begin{cases} p_1 + p_2 + p_3 = 1 - t \\ p_1 + 2p_2 + 3p_3 = 2{,}5 - 4t \\ p_1 + 4p_2 + 9p_3 = 7{,}5 - 16t \end{cases}
+      \iff \begin{cases} p_2 + 2p_3 = 1{,}5 - 3t \\ 3p_2 + 8p_3 = 6{,}5 - 15t \end{cases}
+      \implies \begin{cases} p_3 = 1 - 3t \\ p_2 = 3t - 0{,}5 \\ p_1 = 0{,}5 - t. \end{cases}$$
+      Điều kiện $p_j \ge 0$ ($\forall j = 1,2,3,4$) dẫn tới:
+      $$0{,}5 - t \ge 0 \ (t \le \tfrac{1}{2}), \quad 3t - 0{,}5 \ge 0 \ (t \ge \tfrac{1}{6}), \quad 1 - 3t \ge 0 \ (t \le \tfrac{1}{3}), \quad t \ge 0.$$
+      Giao các điều kiện cho miền hợp lệ $t \in \left[\frac{1}{6}, \frac{1}{3}\right]$ và bộ xác suất $(p_1, p_2, p_3, p_4) = \left(\frac{1}{2} - t,\, 3t - \frac{1}{2},\, 1 - 3t,\, t\right)$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Cực trị của $P(C \ge 3)$ và phản biện:</span>
+      Ta có $P(C \ge 3) = p_3 + p_4 = (1 - 3t) + t = 1 - 2t$, nghịch biến theo $t$ trên $\left[\frac{1}{6}, \frac{1}{3}\right]$:
+      <ul>
+        <li><strong>Giá trị lớn nhất:</strong> $\max P(C \ge 3) = 1 - 2\left(\frac{1}{6}\right) = \frac{2}{3} \approx 0{,}666667$ tại $t = \frac{1}{6}$, ứng với $(p_1,p_2,p_3,p_4) = \left(\frac{1}{3}, 0, \frac{1}{2}, \frac{1}{6}\right)$.</li>
+        <li><strong>Giá trị nhỏ nhất:</strong> $\min P(C \ge 3) = 1 - 2\left(\frac{1}{3}\right) = \frac{1}{3} \approx 0{,}333333$ tại $t = \frac{1}{3}$, ứng với $(p_1,p_2,p_3,p_4) = \left(\frac{1}{6}, \frac{1}{2}, 0, \frac{1}{3}\right)$.</li>
+      </ul>
+      <div class="conclusion">
+        <strong>Phản biện:</strong> Chọn $C$ ứng với $t = 1/6$: tuy có cùng kỳ vọng $2{,}5$ và phương sai $1{,}25$ với bộ $A$, nhưng rủi ro vượt ngưỡng $P(C \ge 3) = 66{,}67\%$ cao hơn đáng kể so với $P(A \ge 3) = 50\%$ (và gấp đôi trường hợp $t = 1/3$ là $33{,}33\%$). Do đó, <strong>chỉ dùng hai mômen đầu không đủ để đánh giá rủi ro đuôi</strong> vì chúng không nắm bắt được độ lệch (bất đối xứng) của phân phối.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 3 -->
+  <article class="problem" id="b3">
+    <h2>Bài 3. Ngân sách GPU còn lại sau một phiên thực hành</h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $X \in \{1,2,3,4\}$ (số khối bộ nhớ sử dụng, đơn vị: <em>khối</em>), $\sum_{x=1}^4 P(X=x) = 0{,}1 + 0{,}3 + 0{,}4 + 0{,}2 = 1$.
+      Lượng bộ nhớ còn lại: $R = 48 - 4X$ (đơn vị: <em>GB</em>); chi phí quy ước: $C = 5 + 2X$ (đơn vị: <em>tín dụng</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Các đặc trưng của $X$:</span>
+      $$\mathbb{E}(X) = 1(0{,}1) + 2(0{,}3) + 3(0{,}4) + 4(0{,}2) = 2{,}7\text{ khối},$$
+      $$\mathbb{E}(X^2) = 1^2(0{,}1) + 2^2(0{,}3) + 3^2(0{,}4) + 4^2(0{,}2) = 0{,}1 + 1{,}2 + 3{,}6 + 3{,}2 = 8{,}1\text{ khối}^2,$$
+      $$\text{Var}(X) = 8{,}1 - 2{,}7^2 = 0{,}81\text{ khối}^2, \qquad \text{SD}(X) = \sqrt{0{,}81} = 0{,}9\text{ khối}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Biểu diễn và đặc trưng của $R = 48 - 4X$:</span>
+      $$\mathbb{E}(R) = 48 - 4\mathbb{E}(X) = 48 - 4(2{,}7) = 37{,}2\text{ GB},$$
+      $$\text{Var}(R) = (-4)^2\text{Var}(X) = 16(0{,}81) = 12{,}96\text{ GB}^2, \qquad \text{SD}(R) = |-4|\text{SD}(X) = 4(0{,}9) = 3{,}6\text{ GB}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Đặc trưng của $C = 5 + 2X$ và tác động tham số:</span>
+      $$\mathbb{E}(C) = 5 + 2\mathbb{E}(X) = 5 + 2(2{,}7) = 10{,}4\text{ tín dụng},$$
+      $$\text{Var}(C) = 2^2\text{Var}(X) = 4(0{,}81) = 3{,}24\text{ tín dụng}^2, \qquad \text{SD}(C) = |2|\text{SD}(X) = 2(0{,}9) = 1{,}8\text{ tín dụng}.$$
+      Khoản cố định $+5$ chỉ <strong>tịnh tiến kỳ vọng</strong> thêm $5\text{ tín dụng}$ và không làm đổi phương sai hay SD (hằng số không tạo thêm biến động). Hệ số nhân $2$ làm kỳ vọng tăng $2$ lần, SD tăng $|2|=2$ lần và phương sai tăng $2^2 = 4$ lần.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Sửa lỗi công thức của bạn sinh viên:</span>
+      <div class="conclusion">
+        Công thức đúng phải là $\text{SD}(R) = |-4|\,\text{SD}(X) = 4\,\text{SD}(X) = 3{,}6\text{ GB}$. Độ lệch chuẩn là căn bậc hai số học của phương sai nên luôn không âm ($\text{SD} \ge 0$), do đó khi biến đổi affine $aX + b$ hệ số tỉ lệ luôn phải lấy giá trị tuyệt đối $|a|$.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 4 -->
+  <article class="problem" id="b4">
+    <h2>Bài 4. Bốn cơ chế đếm trong một hệ thống đánh giá AI</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Biến</th>
+          <th>Phân phối &amp; Tham số</th>
+          <th>Miền giá trị</th>
+          <th>Kỳ vọng $\mathbb{E}(\cdot)$</th>
+          <th>Phương sai $\text{Var}(\cdot)$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>a) $B$</strong></td>
+          <td>$\text{Bernoulli}(p = 0{,}2)$</td>
+          <td>$\{0, 1\}$</td>
+          <td>$p = 0{,}2\text{ phản hồi}$</td>
+          <td>$p(1-p) = 0{,}2(0{,}8) = 0{,}16$</td>
+        </tr>
+        <tr>
+          <td><strong>b) $K$</strong></td>
+          <td>$\text{Binomial}(n = 12, p = 0{,}2)$<br><small>(12 phép thử độc lập)</small></td>
+          <td>$\{0, 1, \dots, 12\}$</td>
+          <td>$np = 12(0{,}2) = 2{,}4\text{ phản hồi}$</td>
+          <td>$np(1-p) = 12(0{,}2)(0{,}8) = 1{,}92$</td>
+        </tr>
+        <tr>
+          <td><strong>c) $N$</strong></td>
+          <td>$\text{Poisson}(\lambda = 3)$<br><small>(khoảng 1 giây)</small></td>
+          <td>$\{0, 1, 2, \dots\}$</td>
+          <td>$\lambda = 3\text{ yêu cầu}$</td>
+          <td>$\lambda = 3$</td>
+        </tr>
+        <tr>
+          <td><strong>d) $H$</strong></td>
+          <td>$\text{Hypergeom}(N=40, K_0=8, n=6)$<br><small>(không hoàn lại, $p = K_0/N = 0{,}2$)</small></td>
+          <td>$\{0, 1, \dots, 6\}$</td>
+          <td>$n\frac{K_0}{N} = 6(0{,}2) = 1{,}2\text{ ảnh}$</td>
+          <td>$np(1-p)\frac{N-n}{N-1} = 0{,}96 \cdot \frac{34}{39} = \frac{272}{325} \approx 0{,}836923$</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sub-item">
+      <span class="sub-label">e) So sánh $\mathbb{E}(K)$ với $\mathbb{E}(H)$ và vai trò hệ số hiệu chỉnh tổng thể hữu hạn (FPC):</span>
+      <div class="conclusion">
+        Cả hai cơ chế đều có cùng tỷ lệ đặc trưng $p = 0{,}2$, nhưng cỡ mẫu của $K$ ($n=12$) gấp đôi của $H$ ($n=6$) nên $\mathbb{E}(K) = 2{,}4 = 2\mathbb{E}(H)$. Nếu tăng cỡ mẫu không hoàn lại của $H$ lên $n = 12$, kỳ vọng bằng $\mathbb{E}(H_{\text{mới}}) = 12 \times 0{,}2 = 2{,}4 = \mathbb{E}(K)$ (do tính tuyến tính của kỳ vọng không cần độc lập). Tuy nhiên, phương sai lúc này là $\text{Var}(H_{\text{mới}}) = 1{,}92 \times \frac{40-12}{40-1} = 1{,}92 \times \frac{28}{39} = \frac{448}{325} \approx 1{,}378462 < \text{Var}(K) = 1{,}92$. Hệ số hiệu chỉnh tổng thể hữu hạn $\text{FPC} = \frac{N-n}{N-1} = \frac{28}{39} < 1$ xuất hiện vì lấy mẫu không hoàn lại tạo ra tương quan âm giữa các lượt chọn (bốc trúng ảnh hiếm làm giảm tỷ lệ ảnh hiếm còn lại), khiến tổng mẫu ít dao động hơn so với lấy mẫu độc lập có hoàn lại.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 5 -->
+  <article class="problem" id="b5">
+    <h2>Bài 5. Dùng lượt trợ giúp cho agent ở bước nào? <span class="badge">NÂNG CAO</span></h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $R \in \{1, 8, 18, 54\}$ (số tín dụng nhận được, đơn vị: <em>tín dụng</em>).
+      Với mỗi chiến lược cố định, hai kết quả nhiệm vụ độc lập; nhiệm vụ 2 chỉ chạy nếu nhiệm vụ 1 đạt.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Phân phối xác suất (PMF) của $R$ theo từng chiến lược:</span>
+      <ul>
+        <li><strong>$S_0$ (Dừng ngay):</strong> $P(R = 8) = 1$.</li>
+        <li><strong>$S_1$ (Trợ giúp NV1: $p_1 = 2/3, p_2 = 1/3$):</strong>
+          $P(R = 1) = 1 - \frac{2}{3} = \frac{1}{3}$;
+          $P(R = 18) = \frac{2}{3}\cdot\frac{2}{3} = \frac{4}{9}$;
+          $P(R = 54) = \frac{2}{3}\cdot\frac{1}{3} = \frac{2}{9}$.
+          (Tổng: $\frac{1}{3} + \frac{4}{9} + \frac{2}{9} = 1$).
+        </li>
+        <li><strong>$S_2$ (Trợ giúp NV2: $p_1 = 1/3, p_2 = 2/3$):</strong>
+          $P(R = 1) = 1 - \frac{1}{3} = \frac{2}{3}$;
+          $P(R = 18) = \frac{1}{3}\cdot\frac{1}{3} = \frac{1}{9}$;
+          $P(R = 54) = \frac{1}{3}\cdot\frac{2}{3} = \frac{2}{9}$.
+          (Tổng: $\frac{2}{3} + \frac{1}{9} + \frac{2}{9} = 1$).
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Kỳ vọng, mômen bậc hai và phương sai:</span>
+      <table>
+        <thead>
+          <tr>
+            <th>Chiến lược</th>
+            <th>$\mathbb{E}(R)$ (tín dụng)</th>
+            <th>$\mathbb{E}(R^2)$ ($\text{tín dụng}^2$)</th>
+            <th>$\text{Var}(R) = \mathbb{E}(R^2) - [\mathbb{E}(R)]^2$ ($\text{tín dụng}^2$)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>$S_0$</strong></td>
+            <td>$8$</td>
+            <td>$64$</td>
+            <td>$0$</td>
+          </tr>
+          <tr>
+            <td><strong>$S_1$</strong></td>
+            <td>$1\cdot\frac{1}{3} + 18\cdot\frac{4}{9} + 54\cdot\frac{2}{9} = \frac{61}{3} \approx 20{,}333333$</td>
+            <td>$1\cdot\frac{1}{3} + 324\cdot\frac{4}{9} + 2916\cdot\frac{2}{9} = \frac{2377}{3} \approx 792{,}333333$</td>
+            <td>$\frac{2377}{3} - \frac{3721}{9} = \frac{3410}{9} \approx 378{,}888889$</td>
+          </tr>
+          <tr>
+            <td><strong>$S_2$</strong></td>
+            <td>$1\cdot\frac{2}{3} + 18\cdot\frac{1}{9} + 54\cdot\frac{2}{9} = \frac{44}{3} \approx 14{,}666667$</td>
+            <td>$1\cdot\frac{2}{3} + 324\cdot\frac{1}{9} + 2916\cdot\frac{2}{9} = \frac{2054}{3} \approx 684{,}666667$</td>
+            <td>$\frac{2054}{3} - \frac{1936}{9} = \frac{4226}{9} \approx 469{,}555556$</td>
+          </tr>
+        </tbody>
+      </table>
+      Chiến lược <strong>$S_1$</strong> tối đa hóa kỳ vọng ($\frac{61}{3}$ tín dụng); chiến lược <strong>$S_0$</strong> tối thiểu hóa phương sai ($0$).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Ràng buộc rủi ro $P(R < 8) \le 1/5 = 0{,}2$:</span>
+      Ta có $P(R_{S_0} < 8) = 0 \le 0{,}2$ (thỏa mãn), trong khi $P(R_{S_1} < 8) = \frac{1}{3} > 0{,}2$ và $P(R_{S_2} < 8) = \frac{2}{3} > 0{,}2$. Vậy chỉ có <strong>$S_0$</strong> thỏa mãn.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Chiến lược trộn $S_w$ ($0 \le w \le 1$):</span>
+      PMF của $R_w$:
+      $$P(R_w = 1) = \frac{w}{3}, \quad P(R_w = 8) = 1 - w, \quad P(R_w = 18) = \frac{4w}{9}, \quad P(R_w = 54) = \frac{2w}{9} \quad \left(\text{Tổng} = 1\right).$$
+      Kỳ vọng: $\mathbb{E}(R_w) = w\cdot\frac{61}{3} + (1-w)\cdot 8 = 8 + \frac{37}{3}w$ (tăng tuyến tính theo $w$).
+      Ràng buộc rủi ro: $P(R_w < 8) = P(R_w = 1) = \frac{w}{3} \le \frac{1}{5} \iff w \le \frac{3}{5} = 0{,}6$.
+      Vậy trọng số tối ưu là $w^* = \frac{3}{5} = 0{,}6$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">e) Mômen tại $w^* = 0{,}6$ và quy luật tổng phương sai:</span>
+      Tại $w^* = \frac{3}{5}$, PMF là $P(R=1) = \frac{1}{5}$, $P(R=8) = \frac{2}{5}$, $P(R=18) = \frac{4}{15}$, $P(R=54) = \frac{2}{15}$.
+      $$\mathbb{E}(R_{w^*}) = 1\cdot\frac{1}{5} + 8\cdot\frac{2}{5} + 18\cdot\frac{4}{15} + 54\cdot\frac{2}{15} = \frac{77}{5} = 15{,}4\text{ tín dụng},$$
+      $$\mathbb{E}(R_{w^*}^2) = 1\cdot\frac{1}{5} + 64\cdot\frac{2}{5} + 324\cdot\frac{4}{15} + 2916\cdot\frac{2}{15} = 501\text{ tín dụng}^2,$$
+      $$\text{Var}(R_{w^*}) = 501 - 15{,}4^2 = 263{,}84\text{ tín dụng}^2.$$
+      <div class="conclusion">
+        Nếu lấy trung bình trọng số hai phương sai thành phần, ta chỉ được $0{,}6\left(\frac{3410}{9}\right) + 0{,}4(0) = \frac{682}{3} \approx 227{,}333333 < 263{,}84$. Theo định lý tổng phương sai, $\text{Var}(R_w) = \mathbb{E}[\text{Var}(R_w \mid I)] + \text{Var}(\mathbb{E}[R_w \mid I])$: trung bình trọng số chỉ đo độ phân tán <em>nội bộ từng chiến lược</em>, còn bỏ sót thành phần phương sai <em>giữa hai chiến lược</em> $w(1-w)(\mu_1 - \mu_0)^2 = 0{,}24 \times \left(\frac{37}{3}\right)^2 \approx 36{,}506667$.
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== PHẦN B ==================== -->
+  <div id="part-b" class="part-title">PHẦN B. MÔ HÌNH HỘP, TRUNG BÌNH MẪU VÀ CẬN SAI LỆCH</div>
+
+  <!-- BÀI 6 -->
+  <article class="problem" id="b6">
+    <h2>Bài 6. Hộp cấu hình và nhu cầu của cả lô</h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> Hộp 12 thẻ đồng khả năng: $\{0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4\}$. $X \in \{0,1,2,3,4\}$ (số lượt gọi công cụ, đơn vị: <em>lượt</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) PMF và các đặc trưng của hộp:</span>
+      <table>
+        <thead>
+          <tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>Tổng</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$p_X(x)$</td><td>$2/12 = 1/6$</td><td>$3/12 = 1/4$</td><td>$3/12 = 1/4$</td><td>$1/12$</td><td>$3/12 = 1/4$</td><td>$1$</td></tr>
+        </tbody>
+      </table>
+      $$\mu = \mathbb{E}(X) = \frac{0(2) + 1(3) + 2(3) + 3(1) + 4(3)}{12} = \frac{24}{12} = 2\text{ lượt},$$
+      $$\mathbb{E}(X^2) = \frac{0(2) + 1(3) + 4(3) + 9(1) + 16(3)}{12} = \frac{72}{12} = 6\text{ lượt}^2, \quad \sigma^2 = 6 - 2^2 = 2\text{ lượt}^2, \quad \sigma = \sqrt{2} \approx 1{,}414214\text{ lượt}.$$
+      <strong>Vì sao không chia cho $11$:</strong> Hộp 12 thẻ là toàn bộ tổng thể xác suất đã biết chính xác, nên ta tính phương sai lý thuyết chia cho $N = 12$, không phải ước lượng từ mẫu quan sát nên không dùng hiệu chỉnh Bessel $n - 1 = 11$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Phân loại tính chất độc lập / cùng phân phối / i.i.d.:</span>
+      <ul>
+        <li><strong>Hai lần lấy độc lập có hoàn lại từ hộp:</strong> <em>Độc lập</em> (hoàn lại giữ nguyên thành phần hộp) và <em>cùng phân phối</em> (cùng PMF của hộp) $\implies$ <strong>i.i.d.</strong></li>
+        <li><strong>Hai lần lấy không hoàn lại từ hộp:</strong> <em>Không độc lập</em> (kết quả lần 1 làm đổi xác suất lần 2, ví dụ $P(X_2=3 \mid X_1=3) = 0 \ne 1/12$). Tuy nhiên, xét phân phối biên trước khi quan sát thì cả hai lần đều có PMF như hộp nên <em>cùng phân phối biên</em>, nhưng <strong>không i.i.d.</strong></li>
+        <li><strong>Hai chỉ báo đạt của hai bộ kiểm thử độc lập cùng xác suất $1/2$:</strong> <em>Độc lập</em> (theo giả thiết) và <em>cùng phân phối</em> $\text{Bernoulli}(1/2)$ $\implies$ <strong>i.i.d.</strong></li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Công thức và tính toán cho tổng $S_n$ và trung bình $\overline{X}_n$:</span>
+      Với $n$ lượt lấy i.i.d.: $\mathbb{E}(S_n) = n\mu = 2n$, $\text{SD}(S_n) = \sigma\sqrt{n} = \sqrt{2n}$; $\mathbb{E}(\overline{X}_n) = \mu = 2$, $\text{SD}(\overline{X}_n) = \frac{\sigma}{\sqrt{n}} = \sqrt{\frac{2}{n}}$.
+      <table>
+        <thead>
+          <tr>
+            <th>Cỡ mẫu</th>
+            <th>$\mathbb{E}(S_n)$ (lượt)</th>
+            <th>$\text{Var}(S_n)$ ($\text{lượt}^2$)</th>
+            <th>$\text{SD}(S_n)$ (lượt)</th>
+            <th>$\mathbb{E}(\overline{X}_n)$ (lượt)</th>
+            <th>$\text{Var}(\overline{X}_n)$ ($\text{lượt}^2$)</th>
+            <th>$\text{SD}(\overline{X}_n)$ (lượt)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>$n = 16$</strong></td>
+            <td>$32$</td>
+            <td>$32$</td>
+            <td>$4\sqrt{2} \approx 5{,}656854$</td>
+            <td>$2$</td>
+            <td>$2/16 = 0{,}125$</td>
+            <td>$\frac{\sqrt{2}}{4} \approx 0{,}353553$</td>
+          </tr>
+          <tr>
+            <td><strong>$n = 64$</strong></td>
+            <td>$128$</td>
+            <td>$128$</td>
+            <td>$8\sqrt{2} \approx 11{,}313708$</td>
+            <td>$2$</td>
+            <td>$2/64 = 0{,}03125$</td>
+            <td>$\frac{\sqrt{2}}{8} \approx 0{,}176777$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Sao chép một thẻ $n$ lần:</span>
+      <div class="conclusion">
+        Khi sao chép một thẻ $X_1$ thành $n$ hàng: $S_n^{\text{copy}} = nX_1 \implies \text{SD}(S_n^{\text{copy}}) = n\sigma = n\sqrt{2}\text{ lượt}$, và $\overline{X}_n^{\text{copy}} = X_1 \implies \text{SD}(\overline{X}_n^{\text{copy}}) = \sigma = \sqrt{2} \approx 1{,}414214\text{ lượt}$. Sao chép hàng <strong>không</strong> tương đương thu thập quan sát độc lập vì không tạo thêm thông tin mới nên sai số chuẩn của trung bình không giảm theo $n$.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 7 -->
+  <article class="problem" id="b7">
+    <h2>Bài 7. Đo nhiệt độ GPU: sai số chuẩn và cận Chebyshev</h2>
+    <div class="setup">
+      <strong>Giả thiết:</strong> $X_1, \dots, X_n$ i.i.d., $\mathbb{E}(X_i) = \mu$, $\sigma = 3^\circ\text{C} \implies \sigma^2 = 9\,(^\circ\text{C})^2$ (chưa giả sử phân phối chuẩn).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Mômen của trung bình mẫu $\overline{X}_n$:</span>
+      $$\mathbb{E}(\overline{X}_n) = \mu\ (^\circ\text{C}), \qquad \text{Var}(\overline{X}_n) = \frac{\sigma^2}{n} = \frac{9}{n}\ (^\circ\text{C})^2, \qquad \text{SE}(\overline{X}_n) = \text{SD}(\overline{X}_n) = \frac{3}{\sqrt{n}}\ (^\circ\text{C}).$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Cỡ mẫu để $\text{SE}(\overline{X}_n) \le 0{,}8^\circ\text{C}$:</span>
+      $$\frac{3}{\sqrt{n}} \le 0{,}8 \iff \sqrt{n} \ge \frac{3}{0{,}8} = 3{,}75 \iff n \ge 14{,}0625.$$
+      Số nguyên nhỏ nhất là $n = 15$. Tại $n = 15$, $\text{SD}(\overline{X}_{15}) = \frac{3}{\sqrt{15}} = \frac{\sqrt{15}}{5} \approx 0{,}774597^\circ\text{C}$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Bất đẳng thức Chebyshev:</span>
+      Với biến ngẫu nhiên $X$ có kỳ vọng $\mu$ và phương sai hữu hạn $\sigma^2 > 0$, với mọi $k > 0$:
+      $$P(|X - \mu| \ge k\sigma) \le \frac{1}{k^2}, \qquad P(|X - \mu| < k\sigma) \ge 1 - \frac{1}{k^2}.$$
+      <table>
+        <thead>
+          <tr><th>$k$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$10$</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cận trên $P(|X - \mu| \ge k\sigma)$</td>
+            <td>$1/4 = 0{,}25$</td>
+            <td>$1/9 \approx 0{,}111111$</td>
+            <td>$1/16 = 0{,}0625$</td>
+            <td>$1/100 = 0{,}01$</td>
+          </tr>
+          <tr>
+            <td>Cận dưới $P(|X - \mu| < k\sigma)$</td>
+            <td>$3/4 = 0{,}75$</td>
+            <td>$8/9 \approx 0{,}888889$</td>
+            <td>$15/16 = 0{,}9375$</td>
+            <td>$99/100 = 0{,}99$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Cỡ mẫu bảo đảm $P(|\overline{X}_n - \mu| \le 0{,}6) \ge 0{,}99$:</span>
+      Biến cố đối là $\{|\overline{X}_n - \mu| > 0{,}6\}$. Áp dụng Chebyshev cho $\overline{X}_n$ ($\epsilon = 0{,}6$):
+      $$P(|\overline{X}_n - \mu| \ge 0{,}6) \le \frac{\text{Var}(\overline{X}_n)}{0{,}6^2} = \frac{9/n}{0{,}36} = \frac{25}{n}.$$
+      Để bảo đảm cận này $\le 0{,}01$: $\frac{25}{n} \le 0{,}01 \iff n \ge 2500$.
+      <div class="conclusion">
+        Số nguyên nhỏ nhất theo Chebyshev là $n = 2500$, <strong>không</strong> cần giả sử chuẩn. Tuy nhiên, <strong>không</strong> thể gọi $2500$ là cỡ mẫu tối thiểu thực sự cho mọi phân phối thực tế: Chebyshev chỉ cho <em>cận bảo đảm an toàn</em> (rất lỏng), trong khi với các phân phối ít đuôi nặng (như chuẩn), số lần đo thực tế cần thiết nhỏ hơn nhiều.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 8 -->
+  <article class="problem" id="b8">
+    <h2>Bài 8. Chọn số lượt kiểm thử: bảo đảm hay xấp xỉ? <span class="badge">NÂNG CAO</span></h2>
+    <div class="setup">
+      <strong>Giả thiết:</strong> $T_i$ i.i.d., $\mu = 300\text{ ms}$, $\sigma = 40\text{ ms}$. Muốn $P(|\overline{T}_n - 300| \le 10) \ge 0{,}95 \iff P(|\overline{T}_n - 300| > 10) \le 0{,}05$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Cỡ mẫu đủ theo Chebyshev (cận bảo đảm):</span>
+      $$P(|\overline{T}_n - 300| \ge 10) \le \frac{\sigma^2}{n\epsilon^2} = \frac{40^2}{n \cdot 10^2} = \frac{16}{n} \le 0{,}05 \iff n \ge \frac{16}{0{,}05} = 320.$$
+      Vậy $n = 320$ là cỡ mẫu đủ được <strong>bảo đảm toán học</strong> từ các giả thiết đã cho.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Cỡ mẫu theo xấp xỉ CLT:</span>
+      Theo CLT, $\overline{T}_n \approx N(300, 40^2/n)$, chuẩn hóa $z = \frac{10}{40/\sqrt{n}} = \frac{\sqrt{n}}{4}$:
+      $$P(|\overline{T}_n - 300| \le 10) \approx 2\Phi\left(\frac{\sqrt{n}}{4}\right) - 1 \ge 0{,}95 \iff \frac{\sqrt{n}}{4} \ge z_{0{,}975} \approx 1{,}959964 \iff n \ge 61{,}46334.$$
+      Kiểm tra hai số nguyên kề ngưỡng:
+      <ul>
+        <li>$n = 61$: $z = \frac{\sqrt{61}}{4} \approx 1{,}952562 \implies 2\Phi(1{,}952562) - 1 \approx 0{,}949129 < 0{,}95$ (chưa đạt).</li>
+        <li>$n = 62$: $z = \frac{\sqrt{62}}{4} \approx 1{,}968502 \implies 2\Phi(1{,}968502) - 1 \approx 0{,}950991 \ge 0{,}95$ (đạt).</li>
+      </ul>
+      Chọn $n = 62$. Kết quả $n = 320$ là <strong>bảo đảm</strong>; kết quả $n = 62$ chỉ là <strong>xấp xỉ CLT</strong>.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Luật số lớn yếu (WLLN) và bác bỏ nhận định sai:</span>
+      Với $T_1, T_2, \dots$ i.i.d. và $\mathbb{E}(T_1) = 300$, trung bình mẫu $\overline{T}_n$ hội tụ theo xác suất về $300$:
+      $$\forall \epsilon > 0, \quad \lim_{n \to \infty} P(|\overline{T}_n - 300| > \epsilon) = 0.$$
+      <strong>Bác bỏ:</strong> (1) Tại bất kỳ $n$ hữu hạn nào, xác suất $|\overline{T}_n - 300| > 10$ tiến về $0$ chứ không bằng $0$ tuyệt đối (không "chắc chắn"); (2) Hội tụ theo xác suất không phải hội tụ đơn điệu sau từng lượt: một quan sát ngoại lai ở lượt $n+1$ vẫn có thể đẩy $\overline{T}_{n+1}$ ra xa $300$ hơn $\overline{T}_n$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Phân biệt ba công cụ và vai trò số lô mô phỏng $B$:</span>
+      <ul>
+        <li><strong>Chebyshev:</strong> Cho cận trên xác suất sai lệch ở mọi cỡ mẫu $n$ hữu hạn, chỉ cần $\mu, \sigma^2$.</li>
+        <li><strong>Luật số lớn yếu:</strong> Khẳng định tính hội tụ theo xác suất $\overline{T}_n \xrightarrow{P} \mu$ khi $n \to \infty$ (chỉ cần $\mathbb{E}|T_1| < \infty$).</li>
+        <li><strong>CLT:</strong> Cho phân phối xấp xỉ $N(0,1)$ của dao động đã chuẩn tắc hóa $\frac{\overline{T}_n - \mu}{\sigma/\sqrt{n}}$ khi $n$ đủ lớn.</li>
+        <li>Tăng $B$ nhưng giữ nguyên $n$ <strong>không</strong> làm giảm $\text{SE}(\overline{T}_n) = \sigma/\sqrt{n}$ (vốn chỉ phụ thuộc $n$); tăng $B$ chỉ làm ước lượng Monte Carlo của phân phối đó mịn và ổn định hơn.</li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">e) Phản ví dụ đạt dấu bằng Chebyshev tại $k = 2$:</span>
+      Xét biến $W$ có PMF: $P(W = \mu - 2\sigma) = \frac{1}{8}$, $P(W = \mu) = \frac{3}{4}$, $P(W = \mu + 2\sigma) = \frac{1}{8}$ (tổng $= 1$).
+      $$\mathbb{E}(W) = \frac{1}{8}(\mu - 2\sigma) + \frac{3}{4}\mu + \frac{1}{8}(\mu + 2\sigma) = \mu, \qquad \text{Var}(W) = \frac{1}{8}(4\sigma^2) + \frac{3}{4}(0) + \frac{1}{8}(4\sigma^2) = \sigma^2,$$
+      $$P(|W - \mu| \ge 2\sigma) = P(W = \mu - 2\sigma) + P(W = \mu + 2\sigma) = \frac{1}{8} + \frac{1}{8} = \frac{1}{4} = 0{,}25.$$
+      <div class="conclusion">
+        Đề xuất thay cận $1/4$ bằng $0{,}1$ cho mọi phân phối là <strong>sai</strong>: biến $W$ thỏa mãn đầy đủ giả thiết kỳ vọng $\mu$, phương sai $\sigma^2$ nhưng xác suất lệch $\ge 2\sigma$ đạt đúng $0{,}25 > 0{,}1$. Do đó $1/4$ là cận chặt nhất không thể hạ thấp nếu không thêm giả thiết về hình dạng phân phối.
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== PHẦN C ==================== -->
+  <div id="part-c" class="part-title">PHẦN C. BIẾN LIÊN TỤC VÀ CÁC PHÂN PHỐI THÔNG DỤNG</div>
+
+  <!-- BÀI 9 -->
+  <article class="problem" id="b9">
+    <h2>Bài 9. Bộ lọc điểm làm thay đổi cả phân phối <span class="badge">NÂNG CAO</span></h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $X, V \in (0, 1)$ là điểm kiểm thử liên tục đã chuẩn hóa (không đơn vị).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Hằng số $c$, CDF của $X$ và ý nghĩa mật độ:</span>
+      Điều kiện mật độ hợp lệ: $f_X(x) = cx \ge 0$ trên $(0,1) \implies c \ge 0$ và $\int_0^1 cx\,dx = \frac{c}{2} = 1 \implies c = 2$.
+      CDF trên toàn trục $\mathbb{R}$:
+      $$F_X(x) = \begin{cases} 0, & x \le 0, \\ \int_0^x 2u\,du = x^2, & 0 < x < 1, \\ 1, & x \ge 1. \end{cases}$$
+      Tính $P(X < 1/2)$:
+      <ul>
+        <li>Bằng tích phân: $\int_0^{1/2} 2x\,dx = \left.x^2\right|_0^{1/2} = \frac{1}{4} = 0{,}25$.</li>
+        <li>Bằng CDF: $F_X(1/2) - F_X(0) = \left(\frac{1}{2}\right)^2 - 0 = \frac{1}{4} = 0{,}25$.</li>
+      </ul>
+      Ta có $f_X(3/4) = 2\left(\frac{3}{4}\right) = 1{,}5$, trong khi $P(X = 3/4) = 0$ (biến liên tục có xác suất tại một điểm bằng $0$). Giá trị $f_X(3/4) = 1{,}5 > 1$ hoàn toàn <strong>hợp lệ</strong> vì $f_X$ là <em>mật độ xác suất</em> (tốc độ tích lũy xác suất trên đơn vị độ dài), chỉ cần $f_X(x) \ge 0$ và tổng diện tích dưới đường cong bằng $1$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Mômen của $X$ và đối chiếu phương sai:</span>
+      $$\mathbb{E}(X) = \int_0^1 x(2x)\,dx = \frac{2}{3} \approx 0{,}666667, \qquad \mathbb{E}(X^2) = \int_0^1 x^2(2x)\,dx = \frac{1}{2} = 0{,}5,$$
+      $$\text{Var}(X) = \frac{1}{2} - \left(\frac{2}{3}\right)^2 = \frac{1}{18} \approx 0{,}055556, \qquad \text{SD}(X) = \sqrt{\frac{1}{18}} = \frac{\sqrt{2}}{6} \approx 0{,}235702.$$
+      Đối chiếu bằng định nghĩa:
+      $$\text{Var}(X) = \int_0^1 \left(x - \frac{2}{3}\right)^2 (2x)\,dx = \int_0^1 \left(2x^3 - \frac{8}{3}x^2 + \frac{8}{9}x\right)dx = \frac{1}{2} - \frac{8}{9} + \frac{4}{9} = \frac{1}{18}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Phân tích mô hình $V$ với $f_V(v) = 12v^2(1-v)$ trên $(0,1)$:</span>
+      <ul>
+        <li><strong>Tính hợp lệ:</strong> Với $v \in (0,1)$, $f_V(v) > 0$ và $\int_0^1 12(v^2 - v^3)\,dv = 12\left(\frac{1}{3} - \frac{1}{4}\right) = 1$.</li>
+        <li><strong>CDF trên $\mathbb{R}$:</strong> $F_V(v) = 0$ ($v \le 0$); $F_V(v) = \int_0^v (12u^2 - 12u^3)\,du = 4v^3 - 3v^4$ ($0 < v < 1$); $F_V(v) = 1$ ($v \ge 1$).</li>
+        <li><strong>Xác suất và mômen:</strong>
+          $$P(V < 1/2) = F_V(1/2) = 4\left(\frac{1}{8}\right) - 3\left(\frac{1}{16}\right) = \frac{5}{16} = 0{,}3125,$$
+          $$\mathbb{E}(V) = \int_0^1 12v^3(1-v)\,dv = 12\left(\frac{1}{4} - \frac{1}{5}\right) = \frac{3}{5} = 0{,}6, \qquad \mathbb{E}(V^2) = \int_0^1 12v^4(1-v)\,dv = 12\left(\frac{1}{5} - \frac{1}{6}\right) = \frac{2}{5} = 0{,}4,$$
+          $$\text{Var}(V) = \frac{2}{5} - \left(\frac{3}{5}\right)^2 = \frac{1}{25} = 0{,}04, \qquad \text{SD}(V) = 0{,}2.$$
+        </li>
+        <li><strong>So sánh với $X$:</strong> $V$ có kỳ vọng nhỏ hơn ($0{,}6 < 0{,}6667$), xác suất điểm thấp $P(\cdot < 0{,}5)$ cao hơn ($0{,}3125 > 0{,}25$), nhưng độ phân tán nhỏ hơn ($0{,}2 < 0{,}2357$) do mật độ tập trung ở vùng giữa thay vì dồn sát biên $1$ như $X$.</li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Phân phối sau lọc $Y \sim (X \mid X > 1/2)$:</span>
+      Ta có $P(X > 1/2) = 1 - \frac{1}{4} = \frac{3}{4}$. Mật độ và CDF của $Y$:
+      $$f_Y(y) = \begin{cases} \dfrac{2y}{3/4} = \dfrac{8}{3}y, & \frac{1}{2} < y < 1, \\ 0, & \text{ngoài } (1/2, 1); \end{cases}
+      \qquad
+      F_Y(y) = \begin{cases} 0, & y \le \frac{1}{2}, \\ \int_{1/2}^y \frac{8}{3}u\,du = \dfrac{4y^2 - 1}{3}, & \frac{1}{2} < y < 1, \\ 1, & y \ge 1. \end{cases}$$
+      Mômen của $Y$:
+      $$\mathbb{E}(Y) = \int_{1/2}^1 \frac{8}{3}y^2\,dy = \frac{8}{9}\left(1 - \frac{1}{8}\right) = \frac{7}{9} \approx 0{,}777778, \qquad \mathbb{E}(Y^2) = \int_{1/2}^1 \frac{8}{3}y^3\,dy = \frac{2}{3}\left(1 - \frac{1}{16}\right) = \frac{5}{8} = 0{,}625,$$
+      $$\text{Var}(Y) = \frac{5}{8} - \left(\frac{7}{9}\right)^2 = \frac{13}{648} \approx 0{,}020062, \qquad \text{SD}(Y) = \sqrt{\frac{13}{648}} \approx 0{,}141640.$$
+      <div class="conclusion">
+        Sau khi lọc, trung bình tăng từ $0{,}6667$ lên $0{,}7778$ và phương sai giảm mạnh từ $0{,}0556$ xuống $0{,}0201$. Trung bình tăng <strong>không</strong> chứng minh mô hình được cải thiện: đây chỉ là <em>hiệu ứng cắt cụt / sai lệch chọn lọc (selection bias)</em> do loại bỏ các lượt kém khỏi nhật ký, bản chất sinh điểm của mô hình không đổi.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 10 -->
+  <article class="problem" id="b10">
+    <h2>Bài 10. Khoảng chờ ngẫu nhiên trước khi gọi lại API</h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $J \sim U(20, 40)$, miền giá trị $[20, 40]$ (đơn vị: <em>ms</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Mật độ và các đặc trưng:</span>
+      $$f_J(t) = \begin{cases} \dfrac{1}{40 - 20} = \dfrac{1}{20} = 0{,}05\text{ ms}^{-1}, & 20 \le t \le 40, \\ 0, & \text{ngoài } [20, 40]. \end{cases}$$
+      $$\mathbb{E}(J) = \frac{20 + 40}{2} = 30\text{ ms}, \qquad \text{Var}(J) = \frac{(40 - 20)^2}{12} = \frac{100}{3} \approx 33{,}333333\text{ ms}^2, \qquad \text{SD}(J) = \frac{10}{\sqrt{3}} \approx 5{,}773503\text{ ms}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) CDF trên toàn trục và tỷ lệ đạt quy cách $[15, 32]$ ms:</span>
+      $$F_J(t) = \begin{cases} 0, & t < 20, \\ \dfrac{t - 20}{20}, & 20 \le t \le 40, \\ 1, & t > 40. \end{cases}$$
+      <ul>
+        <li><strong>Bằng CDF:</strong> $P(15 \le J \le 32) = F_J(32) - F_J(15) = \frac{32 - 20}{20} - 0 = \frac{12}{20} = 0{,}6$ ($60\%$).</li>
+        <li><strong>Bằng diện tích hình học:</strong> Miền giao $[15, 32] \cap [20, 40] = [20, 32]$ là hình chữ nhật đáy $32 - 20 = 12\text{ ms}$, cao $0{,}05\text{ ms}^{-1} \implies \text{Diện tích} = 12 \times 0{,}05 = 0{,}6$.</li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Phác họa mật độ và giải thích đoạn $[15, 20)$:</span>
+      <div class="svg-wrap">
+        <svg width="460" height="175" viewBox="0 0 460 175" xmlns="http://www.w3.org/2000/svg" style="max-width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:6px;">
+          <!-- Axes -->
+          <line x1="45" y1="135" x2="435" y2="135" stroke="#334155" stroke-width="1.5"/>
+          <line x1="55" y1="20" x2="55" y2="142" stroke="#334155" stroke-width="1.5"/>
+          <!-- Rejected/zero zone [15,20) dashed -->
+          <rect x="115" y="131" width="55" height="4" fill="#94a3b8"/>
+          <!-- Accepted region [20,32] -->
+          <rect x="170" y="55" width="132" height="80" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+          <!-- Remaining [32,40] -->
+          <rect x="302" y="55" width="88" height="80" fill="#f1f5f9" stroke="#0f4c5c" stroke-width="1.5"/>
+          <!-- Top PDF line -->
+          <line x1="170" y1="55" x2="390" y2="55" stroke="#0f4c5c" stroke-width="2.5"/>
+          <!-- Labels -->
+          <text x="50" y="59" font-size="11" text-anchor="end" fill="#1e293b">0.05</text>
+          <text x="50" y="139" font-size="11" text-anchor="end" fill="#1e293b">0</text>
+          <text x="115" y="151" font-size="11" text-anchor="middle" fill="#64748b">15</text>
+          <text x="170" y="151" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="bold">20</text>
+          <text x="302" y="151" font-size="11" text-anchor="middle" fill="#0284c7" font-weight="bold">32</text>
+          <text x="390" y="151" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="bold">40</text>
+          <text x="425" y="151" font-size="11" fill="#334155">t (ms)</text>
+          <text x="62" y="28" font-size="11" fill="#334155">f_J(t)</text>
+          <text x="236" y="98" font-size="12" text-anchor="middle" fill="#0369a1" font-weight="bold">Đạt: 0.60</text>
+          <text x="142" y="124" font-size="10" text-anchor="middle" fill="#64748b">f=0</text>
+        </svg>
+      </div>
+      Đoạn $[15, 20)$ nằm ngoài miền giá trị $[20, 40]$ của biến $J$ (tại đó $f_J(t) = 0$, biến cố $\{15 \le J < 20\}$ không bao giờ xảy ra) nên không đóng góp xác suất.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Xác suất tại một điểm và đổi đơn vị sang giây:</span>
+      $P(J = 30) = 0$ (biến ngẫu nhiên liên tục). Khi đổi sang giây ($J_{\text{s}} = 10^{-3}J_{\text{ms}}$): kỳ vọng nhân hệ số $10^{-3}$ ($\mathbb{E}(J_{\text{s}}) = 0{,}03\text{ s}$) và phương sai nhân hệ số $(10^{-3})^2 = 10^{-6}$ ($\text{Var}(J_{\text{s}}) = \frac{1}{3}\cdot 10^{-4}\text{ s}^2$).
+    </div>
+  </article>
+
+  <!-- BÀI 11 -->
+  <article class="problem" id="b11">
+    <h2>Bài 11. Độ trễ chuẩn và sai số định vị của robot</h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $T \sim N(420, 30^2)$ ($\mu_T = 420\text{ ms}, \sigma_T = 30\text{ ms}$); $D = 2 + \epsilon$ với $\epsilon \sim N(0, 0{,}0025)$ ($\text{m}^2$).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Tính xác suất độ trễ:</span>
+      $$P(T > 480) = P\left(\frac{T - 420}{30} > \frac{480 - 420}{30}\right) = P(Z > 2) = 1 - \Phi(2) \approx 1 - 0{,}977250 = 0{,}022750,$$
+      $$P(420 < T < 480) = P(0 < Z < 2) = \Phi(2) - \Phi(0) \approx 0{,}977250 - 0{,}5 = 0{,}477250.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Tìm ngưỡng $q$ sao cho $P(T > q) = 0{,}90$:</span>
+      $$P(T > q) = 0{,}90 \iff P(T \le q) = 0{,}10 \iff \frac{q - 420}{30} = \Phi^{-1}(0{,}10) \approx -1{,}281552 \implies q \approx 381{,}553453\text{ ms}.$$
+      <strong>Vì sao không dùng phân vị $0{,}90$:</strong> Phân vị $0{,}90$ ($q_{0{,}90} \approx 458{,}45\text{ ms}$) có $90\%$ lượt <em>nhỏ hơn</em> ngưỡng (chỉ $10\%$ vượt qua), ngược với yêu cầu $90\%$ lượt <em>vượt quá</em> ngưỡng nên ta phải lấy phân vị $0{,}10$ ở đuôi trái.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Phân phối và SD của $D$:</span>
+      Phép tịnh tiến bảo toàn tính chuẩn nên $D = 2 + \epsilon \sim N(2, 0{,}0025)$ (m).
+      $$\text{SD}(\epsilon) = \sqrt{0{,}0025} = 0{,}05\text{ m}, \qquad \text{SD}(D) = \text{SD}(\epsilon) = 0{,}05\text{ m}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Xác suất sai số không quá $0{,}1\text{ m}$:</span>
+      Biến cố $|D - 2| \le 0{,}1 \iff 1{,}9 \le D \le 2{,}1\text{ m}$:
+      $$P(|D - 2| \le 0{,}1) = P\left(\left|\frac{\epsilon}{0{,}05}\right| \le \frac{0{,}1}{0{,}05}\right) = P(|Z| \le 2) = 2\Phi(2) - 1 \approx 0{,}954500\ (95{,}45\%).$$
+      Kết luận này chỉ đúng <strong>trong phạm vi mô hình chuẩn giả định</strong> (cảm biến không chệch và không có nhiễu ngoại lai đột biến).
+    </div>
+  </article>
+
+  <!-- BÀI 12 -->
+  <article class="problem" id="b12">
+    <h2>Bài 12. Thời gian chờ API và tính không nhớ</h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $X \ge 0$ (thời gian chờ tới yêu cầu tiếp theo, đơn vị: <em>giây</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Kiểm tra CDF, tìm mật độ và nhận diện phân phối:</span>
+      <ul>
+        <li><strong>Tính chất CDF:</strong> (1) $F_X(x) = 0$ với $x < 0$ và tăng ngặt trên $[0, +\infty)$ vì $e^{-x/4}$ giảm ngặt; (2) $\lim_{x \to -\infty} F_X(x) = 0$ và $\lim_{x \to +\infty} F_X(x) = 1$; (3) Liên tục phải (và liên tục tại $x=0$ vì $\lim_{x \to 0^+} (1 - e^{-x/4}) = 0 = F_X(0)$).</li>
+        <li><strong>Mật độ trên toàn trục $\mathbb{R}$:</strong>
+          $$f_X(x) = F'_X(x) = \begin{cases} \dfrac{1}{4}e^{-x/4}, & x > 0, \\ 0, & x < 0 \end{cases}$$
+          (tại $x=0$ gán $1/4$ hoặc $0$ không ảnh hưởng xác suất). Đây là phân phối mũ $X \sim \text{Exp}(\lambda = 1/4 = 0{,}25\text{ giây}^{-1})$.
+        </li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Mômen và hàm sống sót:</span>
+      $$\mathbb{E}(X) = \frac{1}{\lambda} = 4\text{ giây}, \qquad \text{Var}(X) = \frac{1}{\lambda^2} = 16\text{ giây}^2, \qquad \text{SD}(X) = 4\text{ giây},$$
+      $$\text{Hàm sống sót: } S(t) = P(X > t) = 1 - F_X(t) = e^{-\lambda t} = e^{-t/4} \quad (t \ge 0).$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Tính xác suất và đối chiếu tích phân:</span>
+      <ul>
+        <li>$P(X > 8) = S(8) = e^{-8/4} = e^{-2} \approx 0{,}135335$. Đối chiếu: $\int_8^{\infty} \frac{1}{4}e^{-x/4}\,dx = \left.-e^{-x/4}\right|_8^{\infty} = e^{-2} \approx 0{,}135335$.</li>
+        <li>$P(2 < X < 6) = F_X(6) - F_X(2) = e^{-0{,}5} - e^{-1{,}5} \approx 0{,}606531 - 0{,}223130 = 0{,}383401$. Đối chiếu: $\int_2^6 \frac{1}{4}e^{-x/4}\,dx = \left.-e^{-x/4}\right|_2^6 = e^{-0{,}5} - e^{-1{,}5} \approx 0{,}383401$.</li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Tính không nhớ:</span>
+      Xác suất có yêu cầu trong $2$ giây đầu là $P(X \le 2) = 1 - e^{-0{,}5} \approx 0{,}393469$. Xác suất có yêu cầu trong $2$ giây tiếp theo sau khi đã chờ hơn $8$ giây là $P(X \le 10 \mid X > 8) = 1 - \frac{e^{-10/4}}{e^{-8/4}} = 1 - e^{-0{,}5} \approx 0{,}393469$ (hai giá trị bằng nhau).
+      <strong>Chứng minh ($s, t \ge 0$):</strong>
+      $$P(X > s + t \mid X > s) = \frac{P(X > s + t)}{P(X > s)} = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(X > t).$$
+      <div class="conclusion">
+        Tính không nhớ là <strong>giả thiết lý tưởng của phân phối mũ</strong> (tốc độ đến $\lambda$ không đổi theo thời gian). Thời gian chờ API thực tế thường vi phạm tính chất này do nhịp gửi batch định kỳ, lưu lượng thay đổi theo khung giờ hoặc nghẽn hàng đợi.
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== PHẦN D ==================== -->
+  <div id="part-d" class="part-title">PHẦN D. ĐỊNH LÝ GIỚI HẠN TRUNG TÂM VÀ THIẾT KẾ HỆ THỐNG</div>
+
+  <!-- BÀI 13 -->
+  <article class="problem" id="b13">
+    <h2>Bài 13. Một lượt, tổng một lô và trung bình một lô</h2>
+    <div class="setup">
+      <strong>Giả thiết:</strong> $X_i \stackrel{\text{i.i.d.}}{\sim} \text{Exp}(\lambda = 1/4)$, $\mu = 4\text{ s}$, $\sigma = 4\text{ s}$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Xác suất chính xác một lượt và mômen của $S_n, \overline{X}_n$:</span>
+      $$P(3{,}8 < X_1 < 4{,}3) = F_X(4{,}3) - F_X(3{,}8) = e^{-3{,}8/4} - e^{-4{,}3/4} = e^{-0{,}95} - e^{-1{,}075} \approx 0{,}045443.$$
+      Công thức chính xác: $\mathbb{E}(S_n) = 4n\text{ s}$, $\text{SD}(S_n) = 4\sqrt{n}\text{ s}$; $\mathbb{E}(\overline{X}_n) = 4\text{ s}$, $\text{SD}(\overline{X}_n) = \frac{4}{\sqrt{n}}\text{ s}$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Xấp xỉ CLT cho tổng $S_{100}$:</span>
+      Với $n = 100$: $\mathbb{E}(S_{100}) = 400\text{ s}$, $\text{SD}(S_{100}) = 40\text{ s}$, nên $S_{100} \approx N(400, 40^2)$.
+      $$P(S_{100} \le 360) \approx \Phi\left(\frac{360 - 400}{40}\right) = \Phi(-1) \approx 0{,}158655,$$
+      $$P(S_{100} \le 240) \approx \Phi\left(\frac{240 - 400}{40}\right) = \Phi(-4) \approx 0{,}000032\ (3{,}167 \times 10^{-5}).$$
+      Ngưỡng $240$ nằm xa tâm hơn ($4\text{ SD}$ dưới tâm so với $1\text{ SD}$). Không nên coi các chữ số ở đuôi xa ($z = -4$) là độ chính xác bảo đảm vì sai số tương đối của xấp xỉ CLT tại đuôi xa của phân phối lệch phải là rất lớn.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Xấp xỉ trung bình $\overline{X}_{100}$ và $\overline{X}_{25}$:</span>
+      <ul>
+        <li>Với $n = 100$ ($\text{SE} = 4/\sqrt{100} = 0{,}4\text{ s}$):
+          $$P(3{,}8 < \overline{X}_{100} < 4{,}3) \approx \Phi\left(\frac{4{,}3 - 4}{0{,}4}\right) - \Phi\left(\frac{3{,}8 - 4}{0{,}4}\right) = \Phi(0{,}75) - \Phi(-0{,}5) \approx 0{,}773373 - 0{,}308538 = 0{,}464835.$$
+        </li>
+        <li>Với $n = 25$ ($\text{SE} = 4/\sqrt{25} = 0{,}8\text{ s}$):
+          $$P(3{,}8 < \overline{X}_{25} < 4{,}3) \approx \Phi\left(\frac{4{,}3 - 4}{0{,}8}\right) - \Phi\left(\frac{3{,}8 - 4}{0{,}8}\right) = \Phi(0{,}375) - \Phi(-0{,}25) \approx 0{,}646170 - 0{,}401294 = 0{,}244876.$$
+        </li>
+      </ul>
+      So với câu a ($0{,}045443$), xác suất rơi vào khoảng $(3{,}8; 4{,}3)$ tăng vọt khi $n$ tăng ($4{,}54\% \to 24{,}49\% \to 46{,}48\%$) vì phân phối của $\overline{X}_n$ co cụm ngày càng chặt quanh $\mu = 4$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Phát biểu CLT và phân biệt chính xác – xấp xỉ:</span>
+      <div class="conclusion">
+        Biến chuẩn tắc hóa $Z_n = \frac{S_n - n\mu}{\sigma\sqrt{n}} = \frac{\overline{X}_n - \mu}{\sigma/\sqrt{n}} \xrightarrow{d} N(0,1)$ dưới giả thiết $X_i$ i.i.d. và $0 < \sigma^2 < \infty$. Khi $n$ tăng, phân phối của <strong>từng $X_i$ cá thể không biến thành chuẩn</strong> (vẫn là $\text{Exp}(1/4)$). Các công thức $\mathbb{E}(S_n) = n\mu$, $\text{SD}(\overline{X}_n) = \sigma/\sqrt{n}$ là <strong>đẳng thức chính xác</strong> với mọi $n \ge 1$, còn xác suất tính qua $\Phi(\cdot)$ là <strong>xấp xỉ CLT</strong>.
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 14 -->
+  <article class="problem" id="b14">
+    <h2>Bài 14. Dự phòng mô-đun cho một trạm AI hoạt động liên tục <span class="badge">NÂNG CAO</span></h2>
+    <div class="setup">
+      <strong>Khai báo biến:</strong> $L_i \ge 0$ i.i.d., $\mu = 80\text{ giờ}$, $\sigma = 24\text{ giờ}$ (chưa biết dạng phân phối). Tổng số mô-đun là $n$ (gồm $1$ chiếc lắp ban đầu và $n-1$ chiếc dự phòng).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Thiết lập điều kiện theo CLT:</span>
+      Tổng tuổi thọ $S_n = \sum_{i=1}^n L_i$ có $\mathbb{E}(S_n) = 80n\text{ giờ}$, $\text{SD}(S_n) = 24\sqrt{n}\text{ giờ}$. Theo CLT, $S_n \approx N(80n, (24\sqrt{n})^2)$:
+      $$P(S_n \ge 1600) = P\left(\frac{S_n - 80n}{24\sqrt{n}} \ge \frac{1600 - 80n}{24\sqrt{n}}\right) \approx \Phi\left(\frac{80n - 1600}{24\sqrt{n}}\right) \ge 0{,}95 \iff \frac{10n - 200}{3\sqrt{n}} \ge z_{0{,}95} \approx 1{,}644854.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Tìm số mô-đun ở mức $95\%$:</span>
+      Đặt $u = \sqrt{n} > 0$: $10u^2 - 4{,}934561u - 200 \ge 0 \implies u \ge 4{,}725665 \implies n \ge 22{,}331908$.
+      Kiểm tra hai số nguyên kề ngưỡng:
+      <ul>
+        <li>$n = 22$: $z = \frac{80(22)-1600}{24\sqrt{22}} \approx 1{,}421338 \implies \Phi(z) \approx 0{,}922391 < 0{,}95$ (không đạt).</li>
+        <li>$n = 23$: $z = \frac{80(23)-1600}{24\sqrt{23}} \approx 2{,}085144 \implies \Phi(z) \approx 0{,}981473 \ge 0{,}95$ (đạt).</li>
+      </ul>
+      Biểu thức chuẩn hóa $g(n) = \frac{10}{3}\sqrt{n} - \frac{200}{3\sqrt{n}}$ tăng theo $n$ vì tổng kỳ vọng $80n$ tăng nhanh hơn độ lệch chuẩn $24\sqrt{n}$. Cần tổng $n = 23$ mô-đun, tức <strong>$22$ mô-đun dự phòng</strong>.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Nâng mức tin cậy lên $99\%$ ($z_{0{,}99} \approx 2{,}326348$):</span>
+      $$\frac{10n - 200}{3\sqrt{n}} \ge 2{,}326348 \iff 10u^2 - 6{,}979044u - 200 \ge 0 \implies u \ge 4{,}834682 \implies n \ge 23{,}374146.$$
+      Kiểm tra kề ngưỡng: $n = 23$ cho $\Phi(2{,}085144) \approx 0{,}981473 < 0{,}99$; $n = 24$ cho $z = \frac{80(24)-1600}{24\sqrt{24}} \approx 2{,}721655 \implies \Phi(z) \approx 0{,}996752 \ge 0{,}99$. Cần tổng $n = 24$ mô-đun (<strong>$23$ mô-đun dự phòng</strong>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Cận bảo đảm Chebyshev ở mức $95\%$:</span>
+      Với $n > 20$ ($80n > 1600$):
+      $$P(S_n < 1600) \le P(|S_n - 80n| \ge 80n - 1600) \le \frac{576n}{(80n - 1600)^2} = \frac{9n}{100(n-20)^2} \le 0{,}05 \iff 5n^2 - 209n + 2000 \ge 0.$$
+      Giải bất phương trình: $n \ge \frac{209 + \sqrt{3681}}{10} \approx 26{,}967125$.
+      Kiểm tra kề ngưỡng: $n = 26 \implies \frac{9(26)}{3600} = 0{,}065 > 0{,}05$; $n = 27 \implies \frac{9(27)}{4900} \approx 0{,}049592 \le 0{,}05$.
+      <div class="conclusion">
+        Chebyshev yêu cầu tổng $n = 27$ mô-đun (<strong>$26$ mô-đun dự phòng</strong>), nhiều hơn CLT ($n = 23$) $4$ mô-đun. Kết quả Chebyshev là <strong>cận bảo đảm toán học</strong> cho mọi phân phối tuổi thọ, còn kết quả CLT là <strong>xấp xỉ chuẩn</strong> (có thể hơi thiếu an toàn nếu phân phối tuổi thọ thực tế có đuôi trái nặng). Cả hai đều giả định các mô-đun hỏng độc lập và thời gian thay thế bằng $0$.
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== PHẦN E ==================== -->
+  <div id="part-e" class="part-title">PHẦN E. PYTHON: MÔ PHỎNG VÀ ĐỐI CHIẾU</div>
+
+  <!-- BÀI 15 -->
+  <article class="problem" id="b15">
+    <h2>Bài 15. Python: nhìn thấy mô hình hộp và định lý giới hạn trung tâm</h2>
+
+    <div class="sub-item">
+      <span class="sub-label">Mã nguồn hoàn chỉnh (NumPy, pandas, SciPy, plotnine):</span>
+      <pre><code>import numpy as np
+import pandas as pd
+from scipy.stats import norm
+from plotnine import (
+    ggplot, aes, after_stat, geom_density, geom_histogram,
+    geom_line, labs, theme_minimal
+)
+
+# Cau hinh bo sinh ngau nhien
+rng = np.random.default_rng(2026)
+B = 5000
+
+# a) Mang 12 the Bai 6 va cac mo men ly thuyet cua hop (ddof=0)
+box = np.array([0, 0, 1, 1, 1, 2, 2, 2, 3, 4, 4, 4])
+mu_box = box.mean()
+var_box = box.var(ddof=0)
+sd_box = box.std(ddof=0)
+print(f"Box: mu = {mu_box:.4f}, var = {var_box:.4f}, sd = {sd_box:.6f}")
+
+# b) Mo phong co hoan lai cho n = 16 va n = 64
+rows = []
+density_frames = []
+
+for n in [16, 64]:
+    samples = rng.choice(box, size=(B, n), replace=True)
+    totals = samples.sum(axis=1)
+    means = samples.mean(axis=1)
+
+    rows.append({
+        "n": n, "Statistic": "Sum (S_n)",
+        "Emp_Mean": totals.mean(), "Theo_Mean": n * mu_box,
+        "Emp_SD": totals.std(ddof=0), "Theo_SD": sd_box * np.sqrt(n)
+    })
+    rows.append({
+        "n": n, "Statistic": "Mean (X_bar_n)",
+        "Emp_Mean": means.mean(), "Theo_Mean": mu_box,
+        "Emp_SD": means.std(ddof=0), "Theo_SD": sd_box / np.sqrt(n)
+    })
+    density_frames.append(pd.DataFrame({"mean": means, "n_group": f"n = {n}"}))
+
+summary_table = pd.DataFrame(rows)
+print(summary_table.to_string(index=False))
+summary_table.to_csv("ps07_box_summary.csv", index=False)
+
+# c) Ve hai duong mat do thuc nghiem cua trung binh mau tren cung truc ngang
+df_means = pd.concat(density_frames, ignore_index=True)
+p_density = (
+    ggplot(df_means, aes(x="mean", color="n_group", fill="n_group"))
+    + geom_density(alpha=0.25, size=1.0)
+    + labs(
+        title="Mat do thuc nghiem cua trung binh mau tu hop 12 the (B = 5000)",
+        x="Trung binh mau", y="Mat do", color="Co mau", fill="Co mau"
+    )
+    + theme_minimal()
+)
+p_density.save("ps07_box_means_density.png", width=7, height=4, dpi=150)
+
+# d) Mo phong CLT cho n = 30 bien mu Exp(lambda = 1/4) => scale = 4.0
+n_exp = 30
+scale_exp = 4.0
+exp_samples = rng.exponential(scale=scale_exp, size=(B, n_exp))
+exp_means = exp_samples.mean(axis=1)
+z_scores = (exp_means - scale_exp) / (scale_exp / np.sqrt(n_exp))
+
+df_z = pd.DataFrame({"z": z_scores})
+grid = np.linspace(-4, 4, 300)
+df_norm = pd.DataFrame({"z": grid, "density": norm.pdf(grid)})
+
+p_clt = (
+    ggplot(df_z, aes(x="z", y=after_stat("density")))
+    + geom_histogram(bins=40, fill="#5eead4", color="#0f4c5c", alpha=0.75)
+    + geom_line(data=df_norm, mapping=aes(x="z", y="density"), color="#b5651d", size=1.1, inherit_aes=False)
+    + labs(
+        title="Kiem chung CLT: Trung binh chuan tac hoa cua 30 bien mu (scale = 4)",
+        x="Z", y="Mat do"
+    )
+    + theme_minimal()
+)
+p_clt.save("ps07_clt_exp_z.png", width=7, height=4, dpi=150)
+</code></pre>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">Giải thích kỹ thuật &amp; nhận xét tổng hợp:</span>
+      <ul>
+        <li><strong>Lựa chọn <code>ddof=0</code> (câu a):</strong> Mảng 12 thẻ biểu diễn <em>toàn bộ không gian mẫu đồng khả năng</em> của biến ngẫu nhiên gốc (mỗi phần tử mang xác suất $1/12$), không phải mẫu rút ngẫu nhiên, nên tính phương sai tổng thể với mẫu số $N = 12$ (<code>ddof=0</code>) cho kết quả khớp tuyệt đối với Bài 6 ($\mu = 2$, $\sigma^2 = 2$, $\sigma = \sqrt{2} \approx 1{,}414214$).</li>
+        <li><strong>Hình dạng đồ thị mật độ (câu c):</strong> Trong <code>plotnine</code>, <code>geom_density()</code> mặc định chuẩn hóa diện tích dưới mỗi đường mật độ theo từng nhóm bằng $1$. Đường ứng với $n = 64$ hẹp và nhọn cao hơn gấp đôi so với $n = 16$ vì sai số chuẩn giảm một nửa: $\text{SE}(\overline{X}_{64}) = \sqrt{2}/8 \approx 0{,}1768$ so với $\text{SE}(\overline{X}_{16}) = \sqrt{2}/4 \approx 0{,}3536$.</li>
+        <li><strong>Tham số mô phỏng CLT (câu d):</strong> Trong <code>rng.exponential(scale=4.0, ...)</code>, tham số <code>scale</code> là kỳ vọng $1/\lambda = 4\text{ giây}$; <code>axis=1</code> gộp ngang qua $30$ cột của từng hàng (mỗi hàng là một lô $30$ lượt); mẫu số chuẩn tắc hóa phải là $\text{SE}(\overline{X}_{30}) = 4/\sqrt{30} \approx 0{,}730297$ (không dùng $\sigma = 4$ của một lượt đơn lẻ).</li>
+        <li><strong>Nhận xét phân biệt cốt lõi (câu e):</strong>
+          <div class="conclusion">
+            Cỡ mẫu $n$ là số quan sát trong <em>một lô</em>, trực tiếp quyết định sai số chuẩn $\text{SE} = \sigma/\sqrt{n}$ và mức độ tiệm cận chuẩn của CLT; trong khi $B = 5000$ là số lần lặp mô phỏng Monte Carlo, chỉ giúp đường biểu diễn thực nghiệm mượt hơn chứ không làm thu hẹp $\text{SE}$. Các mômen lý thuyết ($\mu, \sigma/\sqrt{n}$) là hằng số toán học cố định của phân phối, còn các thống kê mô phỏng là biến ngẫu nhiên dao động nhẹ quanh giá trị lý thuyết tùy theo <code>seed</code>. Biểu đồ mô phỏng số cung cấp trực quan thực nghiệm trên một mẫu hữu hạn, hoàn toàn không thay thế được chứng minh toán học vốn khẳng định chân lý tổng quát cho mọi trường hợp thỏa mãn giả thiết. Một sai lầm phổ biến khiến mã vẫn chạy trơn tru nhưng sai cơ chế là dùng <code>axis=0</code> thay vì <code>axis=1</code> (tính trung bình dọc theo $5000$ lô thay vì ngang qua $n$ quan sát của một lô), hoặc truyền tốc độ $\lambda = 0{,}25$ vào tham số <code>scale</code> của hàm sinh phân phối mũ.
+          </div>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ==================== PHẦN F ==================== -->
+  <div id="part-f" class="part-title">PHẦN F. CHỨNG MINH KỲ VỌNG VÀ PHƯƠNG SAI</div>
+
+  <!-- BÀI 16 -->
+  <article class="problem" id="b16">
+    <h2>Bài 16. Chứng minh mômen siêu bội khi lấy mẫu kiểm thử AI</h2>
+    <div class="setup">
+      <strong>Thiết lập:</strong> $X \sim \text{Hypergeom}(N, K, n)$ với $N \ge 2$, $0 \le K \le N$, $0 \le n \le N$, $p = K/N$.
+      Xếp ngẫu nhiên thứ tự $n$ phần tử được chọn; đặt $I_i = 1$ nếu phần tử thứ $i$ cần suy luận nhiều bước và $I_i = 0$ nếu ngược lại ($1 \le i \le n$).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Biểu diễn $X$ và chứng minh $\mathbb{E}(X) = np$:</span>
+      Ta có $X = \sum_{i=1}^n I_i$. Do tính đối xứng khi hoán vị ngẫu nhiên toàn bộ $N$ phần tử, xác suất để phần tử ở vị trí $i$ thuộc nhóm $K$ phần tử đặc biệt bằng đúng tỷ lệ ban đầu:
+      $$\mathbb{E}(I_i) = P(I_i = 1) = \frac{K}{N} = p \quad (\forall i = 1, \dots, n).$$
+      Áp dụng tính tuyến tính của kỳ vọng (<strong>không cần giả thiết các $I_i$ độc lập</strong>):
+      $$\mathbb{E}(X) = \mathbb{E}\left(\sum_{i=1}^n I_i\right) = \sum_{i=1}^n \mathbb{E}(I_i) = np = \frac{nK}{N}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Tính $\mathbb{E}(I_i I_j)$ với $n \ge 2$ và $i \ne j$:</span>
+      Tích $I_i I_j = 1 \iff I_i = 1$ và $I_j = 1$. Số cặp có thứ tự tại hai vị trí $(i, j)$ lấy không hoàn lại từ $N$ phần tử là $N(N-1)$, trong đó số cặp mà cả hai đều thuộc $K$ phần tử suy luận nhiều bước là $K(K-1)$. Vì mọi cặp có thứ tự đồng khả năng:
+      $$\mathbb{E}(I_i I_j) = P(I_i = 1, I_j = 1) = \frac{K(K-1)}{N(N-1)}.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Tính $\text{Var}(I_i)$ và $\text{Cov}(I_i, I_j)$:</span>
+      Vì $I_i \in \{0,1\} \implies I_i^2 = I_i$, nên $\mathbb{E}(I_i^2) = \mathbb{E}(I_i) = p$ và $\text{Var}(I_i) = p - p^2 = p(1-p)$.
+      Với $i \ne j$, thay $p = K/N$:
+      $$\begin{aligned}
+      \text{Cov}(I_i, I_j) &= \mathbb{E}(I_i I_j) - \mathbb{E}(I_i)\mathbb{E}(I_j) = \frac{K(K-1)}{N(N-1)} - \frac{K^2}{N^2} \\
+      &= \frac{K}{N}\left(\frac{K-1}{N-1} - \frac{K}{N}\right) = \frac{K}{N} \cdot \frac{N(K-1) - K(N-1)}{N(N-1)} \\
+      &= \frac{K}{N} \cdot \frac{K - N}{N(N-1)} = -\frac{K}{N}\left(1 - \frac{K}{N}\right)\frac{1}{N-1} = -\frac{p(1-p)}{N-1}.
+      \end{aligned}$$
+      <strong>Giải thích dấu:</strong> Khi $0 < K < N$, ta có $0 < p < 1 \implies \text{Cov}(I_i, I_j) < 0$. Do lấy không hoàn lại, nếu lượt $i$ đã rút trúng một yêu cầu suy luận nhiều bước ($I_i = 1$), tỷ lệ yêu cầu loại này còn lại giảm từ $K/N$ xuống $(K-1)/(N-1)$, làm giảm xác suất $I_j = 1$ (tương quan âm).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Chứng minh $\text{Var}(X)$ và kiểm tra biên:</span>
+      Có $n$ số hạng $\text{Var}(I_i)$ và $\binom{n}{2} = \frac{n(n-1)}{2}$ cặp $(i,j)$ với $1 \le i < j \le n$:
+      $$\text{Var}(X) = \sum_{i=1}^n \text{Var}(I_i) + 2\sum_{1 \le i < j \le n} \text{Cov}(I_i, I_j) = np(1-p) + 2\cdot\frac{n(n-1)}{2}\left(-\frac{p(1-p)}{N-1}\right) = np(1-p)\left(1 - \frac{n-1}{N-1}\right) = np(1-p)\frac{N-n}{N-1}.$$
+      <strong>Kiểm tra biên:</strong>
+      <ul>
+        <li>$n = 0$: $X \equiv 0 \implies \text{Var}(X) = 0$; công thức cho $0$ (khớp).</li>
+        <li>$n = 1$: Lấy $1$ phần tử là $\text{Bernoulli}(p)$, $\text{Var}(X) = p(1-p)$; công thức có $\frac{N-1}{N-1} = 1 \implies p(1-p)$ (khớp).</li>
+        <li>$n = N$: Chọn toàn bộ hộp nên $X \equiv K$ hằng số $\implies \text{Var}(X) = 0$; công thức có $N - N = 0$ (khớp).</li>
+        <li>$K = 0$ hoặc $K = N$: $p \in \{0,1\} \implies p(1-p) = 0 \implies \text{Var}(X) = 0$ (mọi phần tử giống nhau, khớp).</li>
+      </ul>
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">e) Áp dụng số $N = 50, K = 20, n = 10$ ($p = 20/50 = 0{,}4$):</span>
+      <div class="conclusion">
+        Với lấy mẫu không hoàn lại: $\mathbb{E}(X) = 10(0{,}4) = 4\text{ yêu cầu}$, $\text{Var}(X) = 10(0{,}4)(0{,}6)\frac{50-10}{50-1} = 2{,}4 \cdot \frac{40}{49} = \frac{96}{49} \approx 1{,}959184$. Nếu lấy mẫu có hoàn lại ($\text{Binomial}(10, 0{,}4)$), kỳ vọng vẫn bằng $4$ nhưng phương sai lớn hơn: $\text{Var}(X_{\text{repl}}) = 2{,}4$. Hệ số hiệu chỉnh $\frac{N-n}{N-1} = \frac{40}{49} \approx 0{,}816327$ phản ánh mức giảm phương sai nhờ tương quan âm giữa các lượt chọn; hệ số này tiến gần $1$ khi kích thước mẫu rất nhỏ so với tổng thể ($n \ll N$, thường $n/N \le 0{,}05$).
+      </div>
+    </div>
+  </article>
+
+  <!-- BÀI 17 -->
+  <article class="problem" id="b17">
+    <h2>Bài 17. Chứng minh mômen Poisson cho hàng đợi GPU</h2>
+    <div class="setup">
+      <strong>Thiết lập:</strong> $X \sim \text{Poisson}(\lambda)$ ($\lambda > 0$), $P(X = k) = e^{-\lambda}\frac{\lambda^k}{k!}$ với $k = 0, 1, 2, \dots$ (đơn vị: <em>yêu cầu/phút</em>).
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">a) Kiểm tra tính hợp lệ của PMF:</span>
+      Với $\lambda > 0$, rõ ràng $P(X = k) = e^{-\lambda}\frac{\lambda^k}{k!} > 0$ ($\forall k \ge 0$) và:
+      $$\sum_{k=0}^{\infty} P(X = k) = e^{-\lambda}\sum_{k=0}^{\infty} \frac{\lambda^k}{k!} = e^{-\lambda} \cdot e^{\lambda} = 1.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">b) Chứng minh $\mathbb{E}(X) = \lambda$:</span>
+      Tách số hạng $k = 0$ (bằng $0$) và đặt chỉ số mới $j = k - 1$ ($j = 0, 1, 2, \dots$):
+      $$\mathbb{E}(X) = \sum_{k=0}^{\infty} k e^{-\lambda}\frac{\lambda^k}{k!} = \sum_{k=1}^{\infty} e^{-\lambda}\frac{\lambda^k}{(k-1)!} = \lambda e^{-\lambda}\sum_{k=1}^{\infty} \frac{\lambda^{k-1}}{(k-1)!} = \lambda e^{-\lambda}\sum_{j=0}^{\infty} \frac{\lambda^j}{j!} = \lambda e^{-\lambda} e^{\lambda} = \lambda.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">c) Mômen giai thừa bậc hai $\mathbb{E}[X(X-1)]$:</span>
+      Tại $k = 0$ và $k = 1$, nhân tử $k(k-1) = 0$ nên tổng bắt đầu từ $k = 2$. Đặt chỉ số mới $m = k - 2$ ($m = 0, 1, 2, \dots$):
+      $$\mathbb{E}[X(X-1)] = \sum_{k=2}^{\infty} k(k-1) e^{-\lambda}\frac{\lambda^k}{k!} = \sum_{k=2}^{\infty} e^{-\lambda}\frac{\lambda^k}{(k-2)!} = \lambda^2 e^{-\lambda}\sum_{k=2}^{\infty} \frac{\lambda^{k-2}}{(k-2)!} = \lambda^2 e^{-\lambda}\sum_{m=0}^{\infty} \frac{\lambda^m}{m!} = \lambda^2.$$
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">d) Chứng minh $\text{Var}(X) = \lambda$ và trường hợp $\lambda = 0$:</span>
+      Sử dụng $X^2 = X(X-1) + X$:
+      $$\mathbb{E}(X^2) = \mathbb{E}[X(X-1)] + \mathbb{E}(X) = \lambda^2 + \lambda \implies \text{Var}(X) = \mathbb{E}(X^2) - [\mathbb{E}(X)]^2 = (\lambda^2 + \lambda) - \lambda^2 = \lambda.$$
+      Nếu cho phép $\lambda = 0$ với $P(X=0) = 1$, $X$ trở thành biến hằng $X \equiv 0$ (không có yêu cầu nào đến); khi đó $\mathbb{E}(X) = 0 = \lambda$ và $\text{Var}(X) = 0 = \lambda$, hoàn toàn nhất quán về mặt giới hạn $\lambda \to 0^+$.
+    </div>
+
+    <div class="sub-item">
+      <span class="sub-label">e) Áp dụng $\lambda = 4$ và nhận xét thứ nguyên:</span>
+      Với $\lambda = 4$: $\mathbb{E}(X) = 4\text{ yêu cầu}$, $\text{Var}(X) = 4\text{ yêu cầu}^2$, $\text{SD}(X) = \sqrt{4} = 2\text{ yêu cầu}$.
+      Với chi phí $C = 3 + 2X$:
+      $$\mathbb{E}(C) = 3 + 2\mathbb{E}(X) = 3 + 2(4) = 11\text{ tín dụng}, \qquad \text{Var}(C) = 2^2\text{Var}(X) = 4(4) = 16\text{ tín dụng}^2 \quad (\text{SD}(C) = 4\text{ tín dụng}).$$
+      <div class="conclusion">
+        <strong>Nhận xét:</strong> “Kỳ vọng bằng phương sai” ($\mathbb{E}(X) = \text{Var}(X) = \lambda$) <strong>không</strong> buộc $\text{SD}(X)$ bằng kỳ vọng: về mặt số học, $\text{SD}(X) = \sqrt{\lambda}$ chỉ bằng $\lambda$ khi $\lambda \in \{0, 1\}$ (tại $\lambda = 4$ thì $\text{SD}(X) = 2 \ne 4$); đồng thời về thứ nguyên, phương sai mang đơn vị bình phương ($\text{yêu cầu}^2$) nên sự trùng nhau về giá trị số của kỳ vọng và phương sai chỉ xảy ra trên thang đếm gốc, không bất biến khi đổi đơn vị.
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  Bộ môn Xác suất Thống kê – UET.MAT1052 | Trường Đại học Công nghệ – ĐHQGHN (VNU-UET)
+</footer>
+
+</body>
+</html>
