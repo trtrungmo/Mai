@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề thi thử vấn đáp – Airbnb Florence (Nhóm 10)</title>
+<style>
+:root{--bg:#0f1218;--card:#181d27;--line:#2a3140;--tx:#e6e9ef;--mut:#9aa4b5;--acc:#6ea8ff;--ok:#5fd39a;--warn:#f0b35a;--bad:#ff7b7b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:1.5rem;margin:.2rem 0}
+.sub{color:var(--mut);margin:0 0 16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:8px}
+.rubric div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.9rem;color:var(--mut)}
+.rubric b{color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{background:#232a38;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#0b1220;border-color:var(--acc)}
+.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:99px;background:#222b3d;color:var(--acc);margin-bottom:6px}
+.q h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+.q p{margin:.3rem 0}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;color:var(--warn)}
+.timer.over{color:var(--bad)}
+.ans{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.ans.show{display:block}
+.lv{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;margin:8px 0}
+.lv span{color:var(--acc);font-weight:700}
+.note{color:var(--warn);font-size:.9rem;margin-top:8px}
+.self{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;color:var(--mut)}
+.self label{cursor:pointer}
+.sum{font-size:1.05rem}
+.warn{border-color:#5a4a2a}
+.warn h2{color:var(--warn);font-size:1rem;margin:.1rem 0 .4rem}
+.warn li{margin:.25rem 0}
+code{background:#222b3d;padding:1px 6px;border-radius:5px;font-size:.88em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Đề thi thử vấn đáp – Airbnb Florence</h1>
+<p class="sub">UET.DSE2049 · Nhóm 10 · Vai trò của Mai: Phân tích dữ liệu &amp; KPI · Vấn đáp 30/11–02/12/2026</p>
+
+<div class="box">
+<b>Cách tập.</b> Bấm giờ 90 giây, trả lời thành tiếng, không xem tài liệu, rồi mới bấm <i>Xem đáp án mẫu</i> và tự chấm. Mức cao chỉ tính khi các mức dưới cũng đúng.
+<div class="rubric">
+<div><b>1</b> Trả lời đúng điều được hỏi</div>
+<div><b>2</b> Giải thích được vì sao</div>
+<div><b>3</b> Dẫn số liệu, hình, quyết định hoặc code của nhóm</div>
+<div><b>4</b> Nêu giới hạn, hệ quả nếu làm khác, cách kiểm tra hay cách sửa</div>
+</div>
+</div>
+
+<div class="box warn">
+<h2>Kiểm tra trước khi vào phòng vấn (mình thấy trong repo)</h2>
+<ul>
+<li><code>docs/LLM_PART.md</code> ghi Accuracy 0,97 / Macro-F1 0,795 (sau chuẩn hóa) và 0,87 / 0,578 (Gemini gốc), nhưng <code>report.pdf</code> Bảng 4 ghi 0,98 / 0,830 và 0,88 / 0,583. Khi dẫn số, dùng số trong báo cáo và hỏi bạn Đức bản nào mới nhất.</li>
+<li>README mô tả KPI 02 có thể gồm hai mốc có giá, còn <code>kpi_02.py</code> và báo cáo chỉ tính mốc cuối (2026-06-26). Nên nói theo code.</li>
+<li>Số ở mục 5.2–5.4 của báo cáo (Q1 9.873/13.472 listing, giá trung vị 179,64 EUR…) là dữ liệu toàn thành phố, chưa qua QA. Số của mẫu 1.000 listing là loại khác, đừng trộn.</li>
+</ul>
+</div>
+
+<div class="box">
+<div class="bar" id="tabs"></div>
+<div class="bar" id="filters"></div>
+<div class="bar">
+<button id="allAns">Hiện/ẩn tất cả đáp án</button>
+<span class="sum" id="sum"></span>
+</div>
+</div>
+
+<div id="list"></div>
+</div>
+
+<script>
+const T = {1:"Câu 1 · Kể một việc của mình",2:"Câu 2 · Hỏi sâu vào việc của mình",3:"Câu 3 · Đọc kết quả phần của bạn khác",4:"Câu 4 · Khái niệm của môn trên dữ liệu nhóm",5:"Câu 5 · Tình huống trong quy trình"};
+const Q = [
+{t:1,q:"Nêu một việc bạn đã trực tiếp làm trong bài tập lớn. Việc đó giải quyết vấn đề gì và được kiểm tra bằng cách nào?",
+ a:["Mình phụ trách phân tích và KPI: tính 8 chỉ số theo năm quận Q1–Q5 trong <code>src/kpi/</code>, cụ thể là gắn mã quận cho từng listing bằng <code>add_district_code</code> trong <code>areas.py</code>.",
+ "Dữ liệu chỉ có tên khu <code>neighbourhood_cleansed</code>, còn KPI và bản đồ cần cùng một hệ quy chiếu là năm quận hành chính của bên đặt hàng (chính quyền thành phố).",
+ "Hàm ánh xạ năm tên (Centro Storico, Campo di Marte, Gavinana Galluzzo, Isolotto Legnaia, Rifredi) sang Q1–Q5 và ném <code>ValueError</code> nếu gặp tên lạ, nên không có listing nào bị rơi khỏi KPI mà không báo. Đối chiếu: báo cáo ghi Q1 chiếm khoảng 73% nguồn cung (9.873/13.472) ở mốc hè.",
+ "Giới hạn: lỗi chính tả hoặc tên khu đổi giữa các mốc sẽ làm pipeline dừng thay vì chạy tiếp, mình chọn dừng vì thà báo lỗi còn hơn KPI lệch âm thầm. Kiểm tra thêm bằng cách cộng số listing năm quận so với tổng."]},
+{t:1,q:"Nhóm có tám vùng A01–A08 và năm quận Q1–Q5. Hai cách chia này dùng để làm gì, vì sao không dùng một?",
+ a:["A01–A08 là vùng chữ nhật trong sheet phân công, dùng để chia mẫu 1.000 listing (khoảng 120–130 listing mỗi vùng) và kiểm tra đầu vào. Q1–Q5 là quận hành chính, dùng để tổng hợp KPI và vẽ bản đồ.",
+ "Bên đặt hàng quản lý theo quận, không theo ô chữ nhật, nên KPI phải theo Q1–Q5 mới đọc được khi ra quyết định.",
+ "README ghi rõ: khâu kiểm tra đầu vào giữ nguyên A01–A08, mã quận suy ra từ <code>neighbourhood_cleansed</code>. Ranh giới bản đồ lấy từ <code>neighbourhoods.geojson</code>.",
+ "Hệ quả: mẫu 1.000 listing không đại diện toàn Florence và nhóm nhỏ như Q3 có ít review LLM hơn (báo cáo đã ghi). Nếu dùng A01–A08 cho KPI thì kết quả không gắn được với đơn vị hành chính nào."]},
+{t:2,q:"KPI 03 đo tỷ lệ ngày calendar ở trạng thái available trong 90 ngày. Vì sao nhóm không gọi nó là tỷ lệ lấp đầy, và nếu gọi như vậy thì sai ở đâu?",
+ a:["Vì ngày không available có thể là đã có khách đặt, cũng có thể là chủ nhà tự khóa lịch. Dữ liệu calendar không phân biệt được hai trường hợp, nên chỉ nói được mức mở đặt phòng.",
+ "Công thức: số ngày <code>available == True</code> chia số ngày calendar hợp lệ trong cửa sổ [snapshot, snapshot + 90 ngày) theo từng quận.",
+ "Số của nhóm: Q1 có 60,19% (tháng 12), 39,62% (tháng 03), 52,40% (tháng 06). Cả năm quận thấp nhất ở mốc tháng 03.",
+ "Nếu gọi là lấp đầy thì sẽ kết luận quá mức rằng tháng 03 đông khách nhất. Cách kiểm tra: đối chiếu với số review mới hoặc nguồn dữ liệu đặt phòng, nhưng nhóm không có. Cửa sổ 90 ngày cũng không trùng quý lịch nên không nên so với số liệu quý của nơi khác."]},
+{t:2,q:"KPI 05 dùng ngưỡng host có từ 2 listing, KPI 07 dùng ngưỡng 3 listing. Vì sao tách hai chỉ số, và có kết luận được là host doanh nghiệp không?",
+ a:["Không kết luận được. Đây chỉ là chỉ báo quy mô host, báo cáo nói rõ không xác nhận tư cách doanh nghiệp.",
+ "Hai ngưỡng cho hai mức tập trung: từ 2 căn trở lên là host có nhiều hơn một căn, từ 3 căn trở lên là mức tập trung rõ hơn. Cả hai dùng cột <code>calculated_host_listings_count</code>, nếu cột thiếu thì đếm listing theo <code>host_id</code> trong tập đang phân tích.",
+ "Số của nhóm (toàn thành phố, mốc hè): Q1 là 74,93% listing thuộc host từ 2 căn và 62,49% từ 3 căn, trong khi Q2–Q5 lần lượt 52,69%–58,72% và 38,55%–45,22%.",
+ "Giới hạn: một cá nhân cho thuê ba căn nhà thừa kế và một công ty quản lý ba căn đều rơi vào cùng nhóm. Nếu đếm lại <code>host_id</code> trong mẫu 1.000 listing thay vì dùng cột gốc thì có thể đếm thiếu, vì mẫu không chứa hết listing của mỗi host."]},
+{t:3,q:"Bảng 4 báo cáo Accuracy 0,98 sau chuẩn hóa nhưng luôn đoán lớp đa số đã được 0,96. Con số 0,98 có thuyết phục không?",
+ a:["Chưa đủ thuyết phục nếu chỉ nhìn Accuracy. Nhãn tay lệch mạnh: 96 positive, 2 mixed, 2 negative, nên luôn đoán positive đã đạt 0,96.",
+ "Vì vậy phải đọc Macro-F1 (trung bình F1 của ba lớp): luôn đoán đa số chỉ được 0,327, Gemini gốc 0,583, sau chuẩn hóa 0,830.",
+ "Quy tắc chuẩn hóa đặt ∆ = số khía cạnh khen trừ số khía cạnh chê: ∆ &gt; 0 là positive, ∆ &lt; 0 là negative, ∆ = 0 là mixed. Nó sửa 10 ca Gemini gán nhầm mixed và còn 2 lỗi. F1 lớp mixed chỉ 0,500.",
+ "Giới hạn: quy tắc được chỉnh sau khi nhìn lỗi trên chính 100 nhãn này nên mức tăng là lạc quan, mỗi lớp thiểu số chỉ có 2 mẫu nên rất nhiễu, và chưa có nhãn tay cho 9 khía cạnh. Cách sửa: gán thêm nhãn tay độc lập, ưu tiên review mixed và negative."]},
+{t:3,q:"Bảng 2 (tác động QA) ghi giá trung bình mốc cuối giảm từ 220,93 xuống 206,08 EUR sau khi winsorize 33 listing. Con số này tính thế nào và cho biết gì?",
+ a:["Giảm (220,93 − 206,08) / 220,93 ≈ 6,7%. Do 33 listing có giá ngoài ngưỡng bị kéo về ngưỡng, nên giá trung bình giảm.",
+ "Ngưỡng tính trên log(giá) theo từng loại phòng: ngoài [Q1 − 1,5·IQR, Q3 + 1,5·IQR]. Nhóm dưới 10 giá hợp lệ dùng ngưỡng dự phòng 5.000 EUR. Chia theo loại phòng vì mẫu có 875 nhà nguyên căn và 125 phòng riêng, giá hai loại khác hẳn nhau.",
+ "Winsorize chỉ kéo giá về ngưỡng chứ không xóa dòng, nên mẫu vẫn đủ 1.000 listing. Độ phủ giá vẫn 98,0% vì 20 listing thiếu giá được gắn cờ, không điền.",
+ "Giới hạn: chỉ xử lý ở mốc cuối vì hai mốc giữa thiếu giá hoàn toàn. Kết quả này khác giá trung vị toàn thành phố (Q1 179,64 EUR) vì đó là dữ liệu nguồn chưa qua QA."]},
+{t:4,q:"Có 20 listing thiếu giá ở mốc cuối và hai mốc giữa thiếu giá hoàn toàn. Khi tính KPI giá, bạn xử lý chỗ trống thế nào, và nếu điền giá trung bình vào thì kết quả đổi ra sao?",
+ a:["Giữ là NaN, gắn cờ, và loại khỏi phép tính khi lấy trung vị (code <code>kpi_02.py</code> dùng <code>dropna</code> rồi lọc giá &gt; 0). Nhóm không nội suy giá của mốc bị khuyết.",
+ "Vì giá thiếu không phải ngẫu nhiên hoàn toàn: hai mốc giữa thiếu cả snapshot, nên điền sẽ bịa ra một chuỗi thời gian không có thật.",
+ "Số của nhóm: độ phủ giá mốc cuối 98,0%, KPI 02 chỉ dùng mốc cuối, mỗi quận có kèm cỡ mẫu <code>n_price</code>.",
+ "Nếu điền trung bình thì trung vị gần như không đổi nhưng khoảng Q25–Q75 bị co lại vì thêm nhiều giá trị bằng nhau, và quận có nhiều ô trống sẽ bị kéo về trung bình toàn thành phố. Điền 0 còn tệ hơn, trung vị sẽ giảm giả tạo."]},
+{t:4,q:"Vì sao KPI 02 và KPI 04 dùng trung vị chứ không dùng trung bình? Nêu bằng chứng từ dữ liệu của nhóm.",
+ a:["Trung vị ít bị giá trị cực đoan kéo lệch, phù hợp với giá thuê có đuôi dài và điểm đánh giá dồn sát mức tối đa.",
+ "Bằng chứng ở giá: chỉ 33 listing bị winsorize đã làm giá trung bình mốc cuối giảm 6,7%, từ 220,93 xuống 206,08 EUR, trong khi trung vị vốn ít nhạy với giá cực đoan hơn (mình chưa đo mức chênh cụ thể, nên đừng nêu số nếu chưa kiểm). Ở điểm đánh giá, thang màu heatmap KPI 04 phải thu hẹp về 4,8–4,9 mới thấy chênh lệch.",
+ "KPI 04 chỉ lấy <code>review_scores_rating</code> hợp lệ trong [1, 5], bỏ các listing chưa có review (50, 30, 25, 25 listing ở bốn mốc).",
+ "Giới hạn: trung vị che mất đuôi, nên nhóm vẽ thêm khoảng Q25–Q75 cho giá và boxplot cho điểm. Quận nhỏ (dưới 30 review) được đánh dấu cỡ mẫu nhỏ, đây chỉ là nhắc, không phải kiểm định."]},
+{t:5,q:"Bạn A chạy lại toàn bộ quy trình trên máy khác và được 4.986 review sau làm sạch, trong khi máy bạn ra 5.000. Bạn kiểm tra bước nào trước, và bằng cách nào?",
+ a:["Kiểm tra bước nạp dữ liệu (ingestion) trước, vì QA của nhóm chỉ gắn cờ review chứ không xóa. Báo cáo ghi QA giữ nguyên 5.000 review mỗi mốc, nên mất 14 dòng chỉ có thể xảy ra trước hoặc trong lúc lọc theo ID.",
+ "Cách kiểm tra: (1) so số dòng của <code>selected_reviews.csv</code> trên hai máy và so SHA-256 của hai tệp ID với <code>input_manifest.json</code>; (2) kiểm tra cache <code>data/processed/clean/</code> cũ chưa xóa khi đổi quy tắc; (3) xem bước <code>drop_duplicates_keep_first</code> theo <code>id</code> có bỏ dòng không; (4) xem lỗi mã hóa hoặc ký tự xuống dòng trong cột comments làm CSV bị đọc lệch.",
+ "Chạy <code>python run_pipeline.py --stage ingestion</code> rồi so danh sách <code>id</code> hai bên để tìm đúng 14 review khác nhau.",
+ "Giới hạn: nếu hai máy khác phiên bản pandas hoặc hệ điều hành (Windows/Linux) thì cách đọc có thể khác. Cách sửa: khóa phiên bản trong <code>requirements.txt</code>, ghi số dòng kỳ vọng vào test."]},
+{t:5,q:"Giám khảo chạy lại pipeline trên máy sạch, không có GEMINI_API_KEY. Điều gì xảy ra với phần LLM và vì sao nhóm thiết kế như vậy?",
+ a:["Pipeline vẫn chạy được: nó đọc lại kết quả từ cache <code>data/processed/llm_cache_florence_assigned.jsonl</code>, không gọi mạng.",
+ "Mỗi kết quả có khóa SHA-256 của (review_id, văn bản, model, prompt_version). Mục đích là tái lập kết quả, không tốn tiền, và tránh kết quả đổi giữa các lần chạy.",
+ "Chi tiết: nhóm chuyển đầu vào sang <code>comments_clean</code> nên 305 review phải gọi lại. Nếu cache không khớp (đổi văn bản, model hoặc prompt) thì khóa đổi, chế độ offline chỉ chạy được khi đủ cache khớp.",
+ "Giới hạn: nếu ai đó sửa bước làm sạch văn bản mà không cập nhật cache thì sẽ báo thiếu cache chứ không âm thầm dùng kết quả cũ. Chi phí chạy lại toàn thành phố ước tính khoảng 278,53 USD với 1.108.421 review, nên nhóm không chạy hết."]}
+];
+
+Q.forEach((x,i)=>{x.d = i%2===0?1:2});
+const DK = {1:"Đề 1 · Tổng hợp A",2:"Đề 2 · Tổng hợp B",3:"Đề 3 · Thu thập & QA",4:"Đề 4 · Kỹ thuật & tích hợp",5:"Đề 5 · Hình & báo cáo",6:"Đề 6 · LLM & đánh giá"};
+Q.push(
+/* ===== Đề 3: Thu thập & QA ===== */
+{d:3,t:1,q:"Nêu một việc trong khâu nạp dữ liệu mà bạn có thể giải thích và chạy lại được. Nó chặn loại lỗi nào?",
+ a:["Hàm <code>read_selection</code> trong <code>src/ingestion/selection.py</code>: lọc listing và review theo danh sách ID được giao cho đúng cặp Lớp + Nhóm (UET.DSE2049 7, nhóm 10), thay vì để nhóm tự chọn mẫu.",
+ "Đề yêu cầu dùng đúng ID được giao, nên code phải chặn sai sót ngay đầu vào: thiếu cột lớp/nhóm, ID rỗng hoặc trùng, thiếu <code>analysis_area</code> đều ném <code>ValueError</code>. <code>normalize_ids</code> bỏ khoảng trắng và đuôi <code>.0</code> do CSV đọc ID thành số thực.",
+ "Kiểm tra bằng <code>test_filter_ids_and_analysis_area</code> và <code>validate_inputs</code> (ghi <code>reports/input_validation.csv</code>). Kết quả: 1.000 listing và 5.000 review mỗi mốc.",
+ "Giới hạn: lọc đúng ID chỉ bảo đảm đúng tập, không bảo đảm tập đó đại diện cho thị trường Florence."]},
+{d:3,t:2,q:"Vì sao nhóm chọn gắn cờ phần lớn lỗi chứ không xóa dòng? Nếu xóa thì KPI đổi thế nào?",
+ a:["Vì xóa dòng làm cỡ mẫu mỗi mốc khác nhau, khó so sánh qua bốn mốc và khó truy lại lý do. Gắn cờ giữ nguyên 1.000 listing, 365.000 dòng calendar, 5.000 review mỗi mốc.",
+ "Mỗi quy tắc lưu cờ vào <code>data/processed/qa_flags/</code> và ghi sự kiện vào <code>qa_report.csv</code> (điều kiện, lý do, hành động, số dòng ảnh hưởng, KPI trước/sau).",
+ "Số của nhóm: calendar bị gắn cờ 531, 93, 168 dòng ở mốc 1, 2, 4; giá ngoại lai bị kéo về ngưỡng (winsorize) 33 listing nhưng không xóa; 20 listing thiếu giá chỉ gắn cờ.",
+ "Giới hạn: giữ dòng lỗi nghĩa là KPI phải tự loại đúng bằng điều kiện (ví dụ giá &gt; 0, bỏ NaN). Nếu xóa 33 listing giá cao thì Q1 mất đúng phân khúc đắt, trung vị bị kéo xuống."]},
+{d:3,t:3,q:"Bảng 2 ghi review chứa HTML giảm từ 16,2% xuống 0,0%, 810 trên 5.000 review mỗi mốc. Con số này tính thế nào và vì sao giống nhau ở cả bốn mốc?",
+ a:["16,2% = 810 / 5.000. Đó là tỷ lệ review có thẻ HTML trước khi làm sạch, còn 0,0% là tỷ lệ trong cột <code>comments_clean</code> sau khi bỏ thẻ và chuẩn hóa khoảng trắng.",
+ "Giống nhau ở bốn mốc vì báo cáo ghi mẫu dùng cùng một tập 5.000 review cho cả bốn mốc.",
+ "Quy tắc nằm ở <code>src/qa/text_quality.py</code>: cờ <code>REVIEW_CONTAINS_HTML</code>, <code>AUTO_GENERATED_CANCEL_REVIEW</code> và review dưới 3 từ. Cột <code>comments</code> gốc được giữ để đo tác động, LLM dùng <code>comments_clean</code>.",
+ "Hệ quả: đổi văn bản đầu vào làm khóa cache LLM đổi, nên 305 review phải gọi lại. Cách kiểm tra: đếm lại bằng regex thẻ HTML trên cột gốc và cột sạch."]},
+{d:3,t:4,q:"Quy tắc trùng lặp dùng khóa (id, last_scraped) cho listing, (listing_id, date) cho calendar. Vì sao chọn khóa như vậy và kết quả là gì?",
+ a:["Khóa phải là thứ định danh một bản ghi. Một listing có thể xuất hiện ở nhiều lần cào nên chỉ dùng <code>id</code> sẽ coi bản hợp lệ là trùng. Một ngày calendar của một listing chỉ nên có một dòng.",
+ "Xử lý: <code>drop_duplicates_keep_first</code> và lưu cờ trùng hoặc xung đột giá trị trên cùng khóa. Review dùng <code>id</code>.",
+ "Kết quả trong <code>qa_report.csv</code> và <code>eda_summary.csv</code>: 0 dòng trùng ở listing, calendar, review của cả bốn mốc, nên số dòng trước và sau bằng nhau.",
+ "Giới hạn: giữ bản đầu tiên là quy ước, không chắc bản đầu đúng hơn. Với trường hợp xung đột giá trị cần xem lại nguồn. Nếu khóa sai (thiếu last_scraped) thì có thể xóa nhầm dữ liệu hợp lệ."]},
+{d:3,t:5,q:"Giảng viên đổi một mốc snapshot hoặc đổi danh sách ID rồi bạn chạy lại. Hệ thống có dùng lại dữ liệu đã làm sạch cũ không?",
+ a:["Không. Cache ở <code>data/processed/clean/</code> có <code>input_manifest.json</code> ghi thành phố, các mốc và SHA-256 của hai tệp ID. Khi manifest không khớp, bước nạp báo lỗi thay vì dùng cache cũ.",
+ "Mục đích: tránh KPI tính trên dữ liệu của lần chạy khác. Có test <code>test_clean_manifest_fails_on_new_snapshot_or_selection</code>.",
+ "Cũng vì lý do này báo cáo ghi: khi đổi quy tắc QA phải chủ động chạy lại. Cách làm: <code>python run_pipeline.py --config configs/florence.yaml --stage qa</code> rồi chạy tiếp kpi.",
+ "Giới hạn: manifest không bắt được việc sửa code QA mà giữ nguyên ID và mốc, nên sau khi sửa quy tắc vẫn phải tự chạy lại."]},
+/* ===== Đề 4: Kỹ thuật & tích hợp ===== */
+{d:4,t:1,q:"Nêu một quyết định kiến trúc của nhóm và vì sao nó giúp các bạn làm song song được.",
+ a:["Hai hợp đồng dữ liệu trong <code>src/core/models.py</code>: <code>PipelineContext</code> (cấu hình, đường dẫn, cờ vận hành, phạm vi) và <code>DataBundle</code> (ba bảng listings, calendar, reviews của bốn mốc). Mọi module QA, KPI, LLM, viz nhận cùng hai đối tượng này.",
+ "Nhờ vậy mỗi người viết module riêng (ví dụ <code>kpi_01.py</code> đến <code>kpi_08.py</code>) mà không cần biết bên trong module khác.",
+ "Mỗi module nhận bản sao sâu qua <code>bundle.isolated_copy()</code>, tránh sửa nhầm dữ liệu dùng chung. Có test <code>test_bundle_copy_does_not_mutate_original</code>.",
+ "Giới hạn: sao chép sâu tốn bộ nhớ nên calendar phải được nạp tối thiểu cột và theo khối."]},
+{d:4,t:2,q:"Vì sao nhóm đọc calendar theo khối 100.000 dòng và chỉ nạp cột cần thiết? Nếu đọc cả file thì sao?",
+ a:["Mỗi mốc calendar nguồn có gần 5 triệu dòng (mốc cuối: 4.930.420 dòng, bốn mốc cộng lại khoảng 18,5 triệu), nạp hết cả bốn mốc dễ tràn RAM máy cá nhân 8–16GB.",
+ "Cấu hình <code>io.chunksize: 100000</code> trong <code>florence.yaml</code>; cột cần thêm cho KPI phải khai báo ở <code>io.calendar_columns</code>. Mẫu phân công chỉ giữ 365.000 dòng calendar mỗi mốc sau khi lọc theo ID.",
+ "Có test <code>test_calendar_streamed_with_minimal_chunks</code> kiểm tra đọc theo khối nhỏ vẫn cho kết quả đúng.",
+ "Giới hạn: khối nhỏ làm chậm hơn. Nếu đọc cả file thì có thể hết bộ nhớ, và kết quả vẫn đúng nhưng không chạy được trên máy giám khảo."]},
+{d:4,t:3,q:"Trong eda_summary.csv, calendar mốc cuối có orphan_listing_id = 13.140 trong khi hai mốc giữa là 0. Bạn đọc con số này thế nào?",
+ a:["Theo tên cột, đây là số listing_id ở calendar không khớp với listings cùng mốc. Mình sẽ nói rõ: mình đọc theo tên cột và sẽ mở code EDA để xác nhận cách đếm (đếm dòng hay đếm ID) trước khi khẳng định.",
+ "Số liệu thuộc dữ liệu nguồn toàn thành phố (calendar 4.930.420 dòng), không phải mẫu 1.000 listing đã lọc theo ID, nên không làm thay đổi KPI của mẫu.",
+ "Mốc 1 cũng có 2.920 ID mồ côi, còn mốc 2–3 bằng 0, cho thấy file nguồn mỗi mốc có độ đồng bộ khác nhau.",
+ "Cách kiểm tra: lấy tập listing_id của calendar trừ tập id của listings cùng mốc, đếm duy nhất. Hệ quả nếu bỏ qua: KPI toàn thành phố ghép calendar với listing bằng <code>merge how=left</code> sẽ có dòng không gắn được quận."]},
+{d:4,t:4,q:"Vì sao file đầu ra được ghi qua .part rồi mới đổi tên? Khái niệm này liên quan gì đến tái lập?",
+ a:["Đây là ghi nguyên tử (atomic write): ghi vào <code>tên.part</code> rồi đổi tên khi xong, trong <code>src/core/io.py</code>. Nếu chương trình chết giữa chừng thì không để lại CSV cụt trông như hoàn chỉnh.",
+ "Nếu không, lần chạy sau (hoặc bước KPI) có thể đọc file dở dang và cho KPI sai mà không báo lỗi.",
+ "Cùng mục tiêu tái lập, nhóm còn dùng <code>seed: 42</code>, cache LLM khóa SHA-256, cache clean có manifest và <code>.python-version</code>.",
+ "Giới hạn: ghi nguyên tử không chống được dữ liệu cũ còn trong thư mục, nên phải đi kèm manifest hoặc dọn file cũ."]},
+{d:4,t:5,q:"Pytest chạy được trên máy bạn nhưng fail trên GitHub Actions. Bạn kiểm tra gì trước?",
+ a:["Xem workflow <code>.github/workflows/tests.yml</code>: chạy Ubuntu, Python theo <code>.python-version</code>, cài <code>requirements.txt</code>, chạy <code>pytest -q</code> và ingestion với <code>fixture.yaml --offline</code>.",
+ "Nguyên nhân hay gặp: dữ liệu thật nằm trong <code>data/raw/</code> bị <code>.gitignore</code> loại, nên CI chỉ có fixture; khác phiên bản thư viện hoặc Python; khác hệ điều hành (đường dẫn, xuống dòng, mã hóa trên Windows).",
+ "Nhóm đã chủ ý tách fixture khỏi dữ liệu thật: <code>test_reference_validation_rejects_fixture_as_real</code> bảo đảm không nhận fixture là dữ liệu thật.",
+ "Cách sửa: tái hiện bằng môi trường sạch theo README, ghim phiên bản trong requirements, và đọc log CI để biết test nào fail."]},
+/* ===== Đề 5: Hình & báo cáo ===== */
+{d:5,t:1,q:"Nêu một lựa chọn của bạn về hình vẽ và cách bạn kiểm tra nó đúng.",
+ a:["Mỗi biểu đồ xuất thành một PDF vector riêng, không xuất PNG, chữ dùng font TrueType nhúng. Hình mẫu phân công nằm ở <code>figures/assigned/</code>, toàn thành phố ở <code>figures/full/</code>, mỗi thư mục có <code>manifest.json</code>.",
+ "Lý do: PDF vector phóng to không vỡ, chữ chọn được, và tách thư mục để không lẫn số liệu mẫu với số liệu toàn thành phố.",
+ "Ghi chú phạm vi, cỡ mẫu n và ngày snapshot nằm ngay trên hình; dữ liệu thiếu để xám hoặc N/A, không thay bằng 0. Chạy lại bằng <code>--stage viz</code>.",
+ "Giới hạn: hình toàn thành phố dùng dữ liệu chưa qua QA của mẫu, nên không nói là tập sạch tương đương."]},
+{d:5,t:2,q:"Heatmap KPI 04 thu hẹp thang màu về 4,8–4,9. Vì sao làm vậy, và rủi ro là gì?",
+ a:["Điểm trung vị của các quận chênh nhau rất ít, nên thang 1–5 sẽ cho một màu gần như đồng nhất. Thu hẹp để nhìn rõ chênh lệch nhỏ.",
+ "Rủi ro: thang hẹp làm chênh lệch trông lớn hơn thực tế. Vì vậy nhãn trên hình ghi rõ thang đã thu hẹp, mỗi ô ghi điểm hai chữ số thập phân và cỡ mẫu.",
+ "Nhóm vẽ thêm boxplot toàn thang 1–5 và vùng 4–5 phóng to cho cùng dữ liệu. Thang sẽ mở rộng nếu dữ liệu ra ngoài khoảng 4,8–4,9.",
+ "Cách kiểm tra: đối chiếu số trong ô với bảng <code>kpi_*.csv</code>."]},
+{d:5,t:3,q:"Hình 1 (KPI 01) cho biết gì về nhà nguyên căn theo quận? Kết luận được đến đâu?",
+ a:["Ở mốc 2026-06-26, Q1 Centro Storico có tỷ trọng nhà nguyên căn cao nhất: 85,91% (n = 9.873), còn Q2–Q5 trong khoảng 72,57%–80,00%. Mốc tháng 03, Q1 là 88,69%.",
+ "Số này là dữ liệu toàn thành phố, màu chỉ để so sánh, không phải đánh giá tốt hay xấu, màu xám là không có dữ liệu.",
+ "Giá trị này chỉ nói về cơ cấu loại phòng, không nói về quy mô: Q1 chiếm khoảng 73% nguồn cung (9.873/13.472).",
+ "Giới hạn: không kết luận được tác động đến quỹ nhà ở dân cư; chênh lệch giữa mốc có thể do thay đổi phạm vi thu thập (nguồn cung tháng 03 giảm 17%–23%)."]},
+{d:5,t:4,q:"Boxplot điểm đánh giá của nhóm vẽ các điểm ngoài râu. Những điểm đó có phải lỗi dữ liệu không? Giải thích cách tính râu.",
+ a:["Không mặc nhiên là lỗi. Đó chỉ là ngoại lệ theo quy tắc boxplot.",
+ "Hộp là Q25–Q75, vạch đậm là trung vị, râu kéo đến điểm xa nhất nằm trong [Q25 − 1,5·IQR, Q75 + 1,5·IQR]. Điểm ngoài khoảng đó vẫn được vẽ.",
+ "Điểm đánh giá dồn sát 5 nên IQR hẹp, một listing 4,2 dễ thành điểm ngoài râu dù hoàn toàn hợp lệ. Điểm lỗi thật (ngoài [1, 5]) thì QA đã chặn từ trước.",
+ "Cách xử lý: tách ngoại lệ thống kê và lỗi dữ liệu, xem cỡ mẫu của quận trước khi diễn giải."]},
+{d:5,t:5,q:"Bạn sửa một KPI và chỉ muốn vẽ lại bản đồ. Làm thế nào, và hình cũ được xử lý ra sao?",
+ a:["Chạy <code>python run_pipeline.py --config configs/florence.yaml --stage kpi</code> rồi <code>--stage viz --only spatial</code>. Cả hai không tải lại dữ liệu và không gọi API.",
+ "Pipeline chỉ dọn hình cũ do nó quản lý (<code>spatial_*</code>, <code>temporal_*</code>, <code>llm_*</code>) sau khi tất cả bộ vẽ của phạm vi đó chạy thành công, nên nếu vẽ lỗi thì hình cũ không bị mất.",
+ "Chạy riêng một module bằng <code>--only</code> không dọn cả thư mục. File làm tay và <code>.gitkeep</code> được giữ.",
+ "Giới hạn: do không dọn khi dùng <code>--only</code>, có thể còn hình cũ trong thư mục, cần xem <code>manifest.json</code> để biết hình nào thuộc lần chạy mới."]},
+/* ===== Đề 6: LLM & đánh giá ===== */
+{d:6,t:1,q:"Nêu một việc trong phần LLM bạn đã làm, nó chặn lỗi gì và kiểm tra bằng cách nào?",
+ a:["Chọn mẫu LLM: <code>sampling.py</code> lấy đúng 1.000 review đánh dấu x ở cột Mẫu LLM tại snapshot cuối, không tự chọn ngẫu nhiên, và đọc 100 nhãn tay.",
+ "Lý do: đề giao sẵn tập review, nếu tự lấy mẫu thì kết quả không đối chiếu được với nhãn tay.",
+ "Code ném lỗi nếu mẫu lặp ID, thiếu review trong snapshot, nhãn tay dưới 100, ID lặp hoặc không trùng tập đánh dấu x, hoặc nhãn ngoài positive/mixed/negative. Đầu vào là <code>comments_clean</code>.",
+ "Giới hạn: mẫu 1.000 review không đại diện toàn thị trường, và 100 nhãn tay chỉ có 96 positive, 2 mixed, 2 negative."]},
+{d:6,t:2,q:"Vì sao ép Gemini trả JSON theo schema rồi còn kiểm tra lại phía code?",
+ a:["Để chặn mô hình bịa <code>review_id</code> hoặc trả nhãn và khía cạnh ngoài danh mục (9 khía cạnh: location, cleanliness, host, amenity, noise, safety, ambience, environment, price).",
+ "Schema (<code>responseSchema</code>) giảm lỗi nhưng không đảm bảo tuyệt đối, nên <code>validate_prediction</code> kiểm tra lại. Có test từ chối ID sai, nhãn sai và khía cạnh ngoài schema.",
+ "Thiết lập: lô 10 review, nhiệt độ 0, prompt <code>florence-9-aspects-v1</code>, mỗi kết quả ghi vào cache JSONL. Văn bản review coi là dữ liệu không tin cậy, chỉ gán khía cạnh khi có bằng chứng.",
+ "Giới hạn: nhiệt độ 0 vẫn không bảo đảm giống hệt giữa các lần gọi, vì vậy mới cần cache để tái lập."]},
+{d:6,t:3,q:"Hình 4 cho thấy tiếng ồn có 41 lượt chê và 131 lượt khen, kết luận là phần chê chiếm 23,8%. Con số này tính thế nào và đọc được gì?",
+ a:["41 / (41 + 131) = 41/172 ≈ 23,8%. Mẫu số là tổng lượt khen và chê về khía cạnh tiếng ồn, không phải trên 1.000 review.",
+ "Mỗi review chỉ đếm một lần cho mỗi khía cạnh ở mỗi phía, nhưng một review có thể nhắc nhiều khía cạnh và nằm ở cả hai phía.",
+ "Phàn nàn nhiều nhất là tiện nghi (83 lượt) và tiếng ồn (41), nên gợi ý ưu tiên kiểm tra hai mục này. Vị trí nhận 834 khen và chỉ 13 chê.",
+ "Giới hạn: chỉ phản ánh mẫu được giao, chưa đủ để kết luận nguyên nhân hay khái quát toàn thành phố, và chưa có nhãn tay để đo độ đúng của phần khía cạnh."]},
+{d:6,t:4,q:"Baseline từ điển dùng để làm gì, và điểm yếu của nó so với LLM là gì?",
+ a:["Baseline là mốc so sánh đơn giản không cần mạng, để biết LLM có thật sự hơn một cách làm rẻ hay không.",
+ "Nó dò 15 từ tích cực, 14 từ tiêu cực và từ khóa khía cạnh trên toàn review. Chỉ có từ tích cực thì gán positive, chỉ tiêu cực thì negative, có cả hai hoặc không có thì gán mixed.",
+ "Điểm yếu: không xét phạm vi từng câu và không hiểu phủ định hay ngữ cảnh, ví dụ khen vị trí nhưng chê tiếng ồn sẽ thành mixed chung chung.",
+ "Cách kiểm tra: chạy cả baseline và LLM trên 100 nhãn tay, so Accuracy và Macro-F1. Nhóm còn dùng thêm mốc luôn đoán lớp đa số (0,960 / 0,327) làm đối chứng."]},
+{d:6,t:5,q:"Giá token tăng hoặc nhóm đổi model, chi phí và cache bị ảnh hưởng thế nào? Công thức ước tính chi phí toàn thành phố là gì?",
+ a:["Chi phí ước tính C = (T_in·p_in + T_out·p_out) / 10^6 nhân số review. Với 1.108.421 review, 136,39 token vào và 84,15 token ra, đơn giá 0,30 và 2,50 USD mỗi triệu token, kết quả ≈ 278,53 USD.",
+ "Nếu đơn giá token ra tăng gấp đôi lên 5,00, phép tính của mình ra khoảng 512 USD, vì phần token ra là thành phần chi phí lớn nhất.",
+ "Đổi model hoặc prompt_version làm khóa SHA-256 đổi, nên hệ thống tự gọi lại toàn bộ. Cache cũ không bị dùng nhầm, nhưng phải trả tiền gọi lại và kết quả có thể khác.",
+ "Giới hạn: ước tính giả định độ dài review, prompt, cách gom lô và đơn giá không đổi, chưa tính lượt thử lại, và các số này đo trên mẫu 305 review gọi lại sau khi chuẩn hóa."]}
+);
+
+const state = Q.map(()=>({s:[false,false,false,false],open:false,t:90,run:null}));
+let filter = 0, deck = 1;
+const $ = s=>document.querySelector(s);
+
+function fmt(n){return Math.floor(n/60)+":"+String(Math.abs(n%60)).padStart(2,"0")}
+function render(){
+  $("#tabs").innerHTML = Object.keys(DK).map(k=>'<button data-d="'+k+'" class="'+(+k===deck?"on":"")+'">'+DK[k]+'</button>').join("");
+  $("#filters").innerHTML = '<button data-f="0" class="'+(filter===0?"on":"")+'">Tất cả</button>' +
+    [1,2,3,4,5].map(i=>'<button data-f="'+i+'" class="'+(filter===i?"on":"")+'">Câu '+i+'</button>').join("");
+  $("#list").innerHTML = Q.map((x,i)=>{
+    if(x.d!==deck||(filter&&x.t!==filter)) return "";
+    const st=state[i];
+    return '<div class="box q" data-i="'+i+'"><span class="tag">'+T[x.t]+'</span><h3>'+x.q+'</h3>'+
+    '<div class="bar"><span class="timer'+(st.t<0?" over":"")+'" id="tm'+i+'">'+(st.t<0?"-":"")+fmt(Math.abs(st.t))+'</span>'+
+    '<button data-a="start">'+(st.run?"Tạm dừng":"Bấm giờ 90s")+'</button><button data-a="reset">Đặt lại</button>'+
+    '<button data-a="toggle">'+(st.open?"Ẩn đáp án":"Xem đáp án mẫu")+'</button></div>'+
+    '<div class="ans'+(st.open?" show":"")+'">'+
+    ["Trả lời đúng điều được hỏi","Giải thích vì sao","Dẫn số liệu, hình, quyết định, code","Giới hạn, hệ quả, cách kiểm tra"].map((l,k)=>
+      '<div class="lv"><span>'+(k+1)+'</span><div><b style="color:var(--mut);font-size:.8rem">'+l+'</b><br>'+x.a[k]+'</div></div>').join("")+
+    '<div class="self">Tự chấm: '+[1,2,3,4].map(k=>'<label><input type="checkbox" data-k="'+(k-1)+'" '+(st.s[k-1]?"checked":"")+'> Mức '+k+'</label>').join("")+'</div></div></div>';
+  }).join("");
+  summary();
+}
+function summary(){
+  let tot=0;state.forEach((st,i)=>{if(Q[i].d!==deck)return;let m=0;for(let k=0;k<4;k++){if(!st.s[k])break;m=k+1}tot+=m});
+  $("#sum").textContent="Điểm tự chấm: "+tot+" / "+(Q.filter(x=>x.d===deck).length*4);
+}
+document.addEventListener("click",e=>{
+  const d=e.target.closest("[data-d]");
+  if(d){deck=+d.dataset.d;filter=0;render();return}
+  const f=e.target.closest("[data-f]");
+  if(f){filter=+f.dataset.f;render();return}
+  const b=e.target.closest("[data-a]");
+  if(!b)return;
+  const i=+b.closest(".q").dataset.i, st=state[i];
+  if(b.dataset.a==="toggle"){st.open=!st.open;render()}
+  if(b.dataset.a==="reset"){clearInterval(st.run);st.run=null;st.t=90;render()}
+  if(b.dataset.a==="start"){
+    if(st.run){clearInterval(st.run);st.run=null}
+    else st.run=setInterval(()=>{st.t--;const el=document.getElementById("tm"+i);
+      if(el){el.textContent=(st.t<0?"-":"")+fmt(Math.abs(st.t));el.classList.toggle("over",st.t<0)}},1000);
+    render();
+  }
+});
+document.addEventListener("change",e=>{
+  const c=e.target.closest("[data-k]");
+  if(!c)return;
+  state[+c.closest(".q").dataset.i].s[+c.dataset.k]=c.checked;summary();
+});
+$("#allAns").onclick=()=>{const ix=Q.map((x,i)=>i).filter(i=>Q[i].d===deck);const o=!ix.every(i=>state[i].open);ix.forEach(i=>state[i].open=o);render()};
+render();
+</script>
+</body>
+</html>
