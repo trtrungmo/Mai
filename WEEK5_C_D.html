@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải bài tập Xác suất Thống kê - Phần C & D</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #2c3e50; padding-bottom: 10px; text-align: center; }
+        h2 { color: #c0392b; margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { color: #2980b9; margin-top: 25px; }
+        .theory-box { background-color: #e8f4f8; border-left: 5px solid #3498db; padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        .theory-box h4 { margin-top: 0; color: #2980b9; font-size: 1.1em; }
+        .solution-box { margin-bottom: 30px; padding: 20px; background-color: #fff; border: 1px solid #e0e0e0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        ul { margin-top: 5px; }
+        p { margin-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 0.95em; }
+        table, th, td { border: 1px solid #bdc3c7; }
+        th, td { padding: 10px; text-align: center; }
+        th { background-color: #f2f6f8; }
+        .highlight { font-weight: bold; color: #d35400; }
+    </style>
+</head>
+<body>
+
+    <h1>GIẢI CHI TIẾT BÀI TẬP XÁC SUẤT TRONG DỰ ÁN AI</h1>
+
+    <!-- ======================== PHẦN C ======================== -->
+    <h2>PHẦN C - XÁC SUẤT CÓ ĐIỀU KIỆN</h2>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 10)</h4>
+            <ul>
+                <li><strong>Xác suất có điều kiện:</strong> Khả năng xảy ra biến cố B khi đã biết biến cố A xảy ra được định nghĩa là <code>P(B|A) = P(A &cap; B) / P(A)</code>, với P(A) > 0[cite: 1, 4]. Mọi xác suất có điều kiện cần chỉ rõ nhóm kết quả ở mẫu số[cite: 1].</li>
+                <li><strong>Lấy mẫu có hoàn lại (độc lập):</strong> Không gian mẫu ở mỗi lần thử không đổi, các biến cố độc lập. Khi đó <code>P(B|A) = P(B)</code>.</li>
+                <li><strong>Lấy mẫu không hoàn lại (phụ thuộc):</strong> Phép thử sau bị thay đổi không gian mẫu và phân bố dựa trên kết quả của phép thử trước[cite: 1].</li>
+            </ul>
+        </div>
+        <h3>Bài 10: Lấy prompt có hoàn lại và không hoàn lại</h3>
+        <p><strong>Phép thử:</strong> Có 5 prompt mã {0,1,2,3,4}. Chọn 2 lần. A = {mã lần đầu là số chẵn} = {0,2,4}. B = {mã lần hai ít nhất bằng 2} = {2,3,4}[cite: 4].</p>
+        <p><strong>a) Không hoàn lại: tính P(B | mã lần đầu là 0)</strong><br>
+        Khi lần đầu lấy mã 0, tập còn lại 4 mã: {1,2,3,4}. Để B xảy ra (mã &ge; 2), có 3 lựa chọn là {2,3,4}.<br>
+        Vậy P(B | L1=0) = 3 / 4.</p>
+        <p><strong>b) Không hoàn lại: tính P(B | mã lần đầu là 2)</strong><br>
+        Khi lần đầu lấy mã 2, tập còn lại 4 mã: {0,1,3,4}. Để B xảy ra (mã &ge; 2), có 2 lựa chọn là {3,4}.<br>
+        Vậy P(B | L1=2) = 2 / 4 = 1 / 2.</p>
+        <p><strong>c) Có hoàn lại và độc lập: tính P(B | A)</strong><br>
+        Do lấy có hoàn lại và độc lập, kết quả lần 1 không ảnh hưởng lần 2. P(B|A) chính bằng xác suất biên của B.<br>
+        Tập mã {0,1,2,3,4}, mã &ge; 2 có 3 lựa chọn. Vậy P(B | A) = P(B) = 3 / 5.</p>
+        <p><strong>d) Không hoàn lại: tính P(B | A)</strong><br>
+        Mẫu số P(A): Trong 5 mã, có 3 mã chẵn {0,2,4} &rarr; P(A) = 3/5.<br>
+        Tử số P(A &cap; B): Phân tách A thành 3 trường hợp độc lập của lần 1: 0, 2, và 4.<br>
+        - L1 = 0: XS = 1/5. L2 &ge; 2 (chọn từ {1,2,3,4}) có XS = 3/4 &rarr; Giao = (1/5) &times; (3/4) = 3/20.<br>
+        - L1 = 2: XS = 1/5. L2 &ge; 2 (chọn từ {0,1,3,4}) có XS = 2/4 &rarr; Giao = (1/5) &times; (2/4) = 2/20.<br>
+        - L1 = 4: XS = 1/5. L2 &ge; 2 (chọn từ {0,1,2,3}) có XS = 2/4 &rarr; Giao = (1/5) &times; (2/4) = 2/20.<br>
+        Tổng P(A &cap; B) = 3/20 + 2/20 + 2/20 = 7/20.<br>
+        &rarr; <strong>P(B | A) = P(A &cap; B) / P(A) = (7/20) / (3/5) = 7 / 12.</strong><br>
+        <em>Giải thích:</em> Phải xét cả ba khả năng 0, 2, 4 vì việc mã chẵn rút ra ở lần 1 có thuộc tập đích của B (mã &ge; 2) hay không sẽ làm thay đổi số lượng mã đạt yêu cầu còn lại cho lần 2 (tỉ lệ thành công lần 2 khác nhau tùy thuộc lần 1 rút được số chẵn nào).</p>
+        <p><strong>e) Không hoàn lại: tính P(B)</strong><br>
+        P(B) = P(L1 chẵn &cap; B) + P(L1 lẻ &cap; B).<br>
+        - L1 lẻ {1,3} (XS = 2/5): L1=1 (còn lại {0,2,3,4}, B có XS 3/4). L1=3 (còn lại {0,1,2,4}, B có XS 2/4).<br>
+        P(L1 lẻ &cap; B) = (1/5 &times; 3/4) + (1/5 &times; 2/4) = 5/20.<br>
+        Tổng P(B) = 7/20 (từ câu d) + 5/20 = 12/20 = 3/5.<br>
+        <em>So sánh & Kết luận:</em> P(B) không hoàn lại = 3/5, bằng với trường hợp có hoàn lại. Tuy nhiên P(B|A) = 7/12 &ne; P(B). Từ đó rút ra, việc xác suất biên không đổi KHÔNG đủ để suy ra hai lần chọn là độc lập.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 11)</h4>
+            <ul>
+                <li><strong>Bảng xác suất kết hợp (Joint Probability Table):</strong> Mỗi ô trong bảng thể hiện xác suất giao của hai biến cố <code>P(X &cap; Y)</code>.</li>
+                <li><strong>Xác suất biên (Marginal Probability):</strong> Xác suất của một biến cố đơn lẻ, tính bằng cách lấy tổng các xác suất kết hợp dọc theo hàng hoặc cột tương ứng.</li>
+                <li><strong>Điều kiện hóa theo dòng/cột:</strong> Để tính xác suất có điều kiện, ta lấy ô giao chia cho xác suất biên của hàng (hoặc cột) tương ứng đóng vai trò làm điều kiện[cite: 1, 4].</li>
+            </ul>
+        </div>
+        <h3>Bài 11: Cùng một bảng, hai hướng điều kiện</h3>
+        <p><strong>Dữ liệu:</strong> Bảng phân phối % của Chế độ (Fast, Reasoning) và Đầu ra (Short, Medium, Long)[cite: 4]. Biến cố N = Đầu ra ngắn (Short), R = Chế độ suy luận (Reasoning)[cite: 4].</p>
+        <p><strong>a) Tính P(N) và P(R)</strong><br>
+        P(N) là tổng xác suất cột Short: P(N) = 18% + 15% = 33% = 0.33.<br>
+        P(R) là tổng xác suất hàng Reasoning: P(R) = 15% + 12% + 8% = 35% = 0.35.</p>
+        <p><strong>b) Tính P(R|N) và P(N|R)</strong><br>
+        - P(R|N) = P(R &cap; N) / P(N). Lấy giá trị ô (Reasoning, Short) chia cho P(N):<br>
+        P(R|N) = 15% / 33% = 15 / 33 = 5 / 11 &approx; 45.45%.<br>
+        - P(N|R) = P(R &cap; N) / P(R). Lấy giá trị ô (Reasoning, Short) chia cho P(R):<br>
+        P(N|R) = 15% / 35% = 15 / 35 = 3 / 7 &approx; 42.86%.</p>
+        <p><strong>c) Diễn giải ý nghĩa</strong><br>
+        - <code>P(R|N) = 5/11</code>: Biết rằng đầu ra là ngắn, xác suất yêu cầu đó dùng chế độ suy luận nhiều bước là 5/11. Nhóm yêu cầu làm mẫu số là <strong>toàn bộ các yêu cầu có đầu ra ngắn (Short)</strong>.<br>
+        - <code>P(N|R) = 3/7</code>: Biết rằng chế độ suy luận nhiều bước được dùng, xác suất đầu ra của nó ngắn là 3/7. Nhóm yêu cầu làm mẫu số là <strong>toàn bộ các yêu cầu dùng chế độ suy luận (Reasoning)</strong>.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 12)</h4>
+            <ul>
+                <li><strong>Quy tắc nhân xác suất cho dãy biến cố:</strong> Nếu lấy mẫu không hoàn lại liên tiếp nhiều lần, xác suất xảy ra chuỗi kết quả <code>A1, A2, A3...</code> là: <code>P(A1 &cap; A2 &cap; A3) = P(A1) &times; P(A2|A1) &times; P(A3|A1 &cap; A2)</code>.</li>
+                <li>Sau mỗi bước không hoàn lại, không gian mẫu (tổng số phần tử) giảm đi 1, và số phần tử thỏa mãn điều kiện cũng giảm đi 1 (nếu bước trước vừa lấy trúng loại đó)[cite: 1, 4].</li>
+            </ul>
+        </div>
+        <h3>Bài 12: Kiểm tra ảnh theo đúng thứ tự</h3>
+        <p><strong>Phép thử:</strong> Có 7 ảnh hiếm (H) và 5 ảnh thông thường (T). Chọn ngẫu nhiên 4 ảnh không hoàn lại[cite: 4].<br>
+        Yêu cầu: Tính xác suất chuỗi kết quả (H1, H2, T3, T4).</p>
+        <p><strong>Xác suất ở từng bước:</strong><br>
+        - Bước 1 (chọn H): Trong 12 ảnh, có 7 H. &rarr; Xác suất = 7/12.<br>
+        - Bước 2 (chọn H): Còn 11 ảnh, trong đó có 6 H. &rarr; Xác suất = 6/11.<br>
+        - Bước 3 (chọn T): Còn 10 ảnh, trong đó số T vẫn là 5. &rarr; Xác suất = 5/10.<br>
+        - Bước 4 (chọn T): Còn 9 ảnh, trong đó có 4 T. &rarr; Xác suất = 4/9.</p>
+        <p><strong>Áp dụng quy tắc nhân:</strong><br>
+        Xác suất = (7/12) &times; (6/11) &times; (5/10) &times; (4/9) = 840 / 11880 = 7 / 99 &approx; 0.0707.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 13)</h4>
+            <ul>
+                <li><strong>Tính độc lập của các phép thử:</strong> Xác suất hợp của các phép chọn độc lập bằng tích xác suất từng phép chọn.</li>
+                <li><strong>Tính đối xứng (Symmetry):</strong> Nếu các biến ngẫu nhiên độc lập và có cùng phân bố (đồng khả năng), mọi thứ tự sắp xếp độ lớn giữa chúng (nếu không có số trùng) đều có xác suất xảy ra bằng nhau (không ưu tiên biến nào)[cite: 4].</li>
+            </ul>
+        </div>
+        <h3>Bài 13: Ba agent và thứ tự ưu tiên</h3>
+        <p><strong>Phép thử:</strong> A, B, C chọn độc lập mã ưu tiên {1,2,3,4,5}. K = {3 mã đôi một khác nhau}, T = {mã A < mã B < mã C}[cite: 4].</p>
+        <p><strong>a) Tính P(K) bằng cách xét lần lượt</strong><br>
+        - Agent A chọn: Bất kỳ mã nào trong 5 mã &rarr; XS = 5/5.<br>
+        - Agent B chọn: Khác mã của A &rarr; Còn 4 lựa chọn &rarr; XS = 4/5.<br>
+        - Agent C chọn: Khác mã của A và B &rarr; Còn 3 lựa chọn &rarr; XS = 3/5.<br>
+        P(K) = (5/5) &times; (4/5) &times; (3/5) = 12 / 25 = 0.48.</p>
+        <p><strong>b) Thứ tự lớn nhỏ khi biết K, tính P(T|K)</strong><br>
+        Khi biết K (3 mã đôi một khác nhau), ta có 3 số nguyên phân biệt. Số cách hoán vị vị trí của 3 agent vào 3 số này là 3! = 6 thứ tự (A&lt;B&lt;C, A&lt;C&lt;B, B&lt;A&lt;C,...).<br>
+        Vì ba agent chọn độc lập đồng khả năng nên không có sự ưu tiên nào, 6 thứ tự này mang <em>tính đối xứng</em> và đồng khả năng xảy ra. T chỉ là 1 trong 6 thứ tự đó.<br>
+        &rarr; P(T | K) = 1 / 6.</p>
+        <p><strong>c) Tính P(T). Vì sao trả lời 1/6 ngay là sai?</strong><br>
+        Biến cố T (A &lt; B &lt; C) hàm ý chắc chắn rằng 3 mã phải khác nhau. Nghĩa là T &sub; K, do đó T &cap; K = T.<br>
+        Theo công thức nhân: P(T) = P(T &cap; K) = P(T|K) &times; P(K) = (1/6) &times; (12/25) = 2 / 25 = 0.08.<br>
+        <em>Giải thích:</em> Trả lời ngay 1/6 là chưa đúng vì con số 1/6 chỉ đúng khi ta <strong>đã loại trừ</strong> trường hợp các agent chọn trùng mã nhau. Nếu không có điều kiện K, toàn bộ không gian mẫu (125 kết quả) có chứa các bộ trùng lặp (như 2,2,4), lúc này thứ tự A &lt; B &lt; C không thể được hình thành.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 14)</h4>
+            <ul>
+                <li><strong>Không gian mẫu thu hẹp:</strong> Khi tính <code>P(B|A)</code> bằng phương pháp đếm cổ điển, ta dùng số phần tử của biến cố điều kiện (<code>|A|</code>) làm tập mẫu số mới, và phần giao thỏa mãn (<code>|A &cap; B|</code>) làm tử số[cite: 1, 5].</li>
+                <li><strong>Nguyên lý Tổ hợp:</strong> Số cách chọn k phần tử từ n phần tử là <code>C(n,k)</code>.</li>
+            </ul>
+        </div>
+        <h3>Bài 14: Biết một prompt cụ thể hay biết có prompt đối kháng?</h3>
+        <p><strong>Dữ kiện:</strong> Tập 20 prompt, gồm 4 prompt đối kháng (ĐK) và 16 prompt thường. Chọn ngẫu nhiên 2 prompt. p<sub>*</sub> là 1 prompt ĐK cụ thể[cite: 5].</p>
+        <p><strong>a) Tính P(B | A<sub>*</sub>)</strong><br>
+        Biến cố A<sub>*</sub>: Cặp chọn chứa p<sub>*</sub>. Để tạo 1 cặp chứa p<sub>*</sub>, ta lấy p<sub>*</sub> ghép với 1 prompt bất kỳ trong 19 prompt còn lại. Số lượng cặp làm mẫu số: |A<sub>*</sub>| = 19 cặp.<br>
+        Biến cố B &cap; A<sub>*</sub>: Cả hai đều đối kháng và có chứa p<sub>*</sub>. Tức là ta phải chọn p<sub>*</sub> và 1 prompt từ 3 prompt ĐK còn lại. Số cặp đạt yêu cầu (tử số) = 3 cặp.<br>
+        &rarr; P(B | A<sub>*</sub>) = 3 / 19.</p>
+        <p><strong>b) Tính P(B | A)</strong><br>
+        Biến cố A: Cặp chọn có ít nhất 1 prompt ĐK. Ta tính bằng tổng số cặp trừ đi số cặp không có prompt ĐK nào.<br>
+        Tổng số cặp có thể lấy: C(20, 2) = 190 cặp.<br>
+        Số cặp hoàn toàn KHÔNG có ĐK (chọn 2 từ 16 prompt thường): C(16, 2) = (16&times;15)/2 = 120 cặp.<br>
+        Số cặp có ít nhất 1 ĐK (mẫu số): |A| = 190 - 120 = 70 cặp.<br>
+        Biến cố B &cap; A chính là B (vì 2 prompt ĐK thì thỏa mãn điều kiện ít nhất 1). Số cặp có đúng 2 prompt ĐK (tử số) là: C(4, 2) = (4&times;3)/2 = 6 cặp.<br>
+        &rarr; P(B | A) = 6 / 70 = 3 / 35.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 15)</h4>
+            <ul>
+                <li><strong>Bảng tần số chéo (Cross-Tabulation):</strong> Thể hiện tần số xuất hiện đồng thời của 2 biến phân loại. Để tìm xác suất có điều kiện, ta lấy tần số ô giao chia cho tổng tần số hàng (hoặc cột) tương ứng làm điều kiện[cite: 5].</li>
+            </ul>
+        </div>
+        <h3>Bài 15: Hai mô hình trả lời cùng một tập câu hỏi</h3>
+        <p><strong>Bảng dữ liệu 400 câu:</strong>[cite: 5]<br>
+        - S dưới 8, L dưới 8: 144<br>
+        - S dưới 8, L trên 8: 96<br>
+        - S trên 8, L dưới 8: 120<br>
+        - S trên 8, L trên 8: 40<br>
+        Tổng: L dưới 8 = 144+120 = 264; L trên 8 = 96+40 = 136. Tổng cả bảng = 400.</p>
+        <p><strong>a) Tính xác suất L nhận dưới 8 điểm</strong><br>
+        P(L &lt; 8) = Tổng cột (L dưới 8) / 400 = 264 / 400 = 0.66 (66%).</p>
+        <p><strong>b) Tính xác suất S nhận trên 8, biết L nhận trên 8</strong><br>
+        Điều kiện: L &gt; 8 (mẫu số là tổng số câu L &gt; 8, tức là 136 câu).<br>
+        Tử số: Giao (S &gt; 8 và L &gt; 8) = 40 câu.<br>
+        P(S &gt; 8 | L &gt; 8) = 40 / 136 = 5 / 17 &approx; 0.2941.</p>
+        <p><strong>c) Tính xác suất S nhận trên 8, biết L nhận dưới 8</strong><br>
+        Điều kiện: L &lt; 8 (mẫu số là 264 câu).<br>
+        Tử số: Giao (S &gt; 8 và L &lt; 8) = 120 câu.<br>
+        P(S &gt; 8 | L &lt; 8) = 120 / 264 = 5 / 11 &approx; 0.4545.</p>
+        <p><strong>d) So sánh và nhận xét</strong><br>
+        Ta thấy <code>P(S &gt; 8 | L &lt; 8) = 0.4545 > P(S &gt; 8 | L &gt; 8) = 0.2941</code>.<br>
+        <em>Nhận xét:</em> Trong phạm vi tập 400 câu hỏi này, mô hình S hoạt động hiệu quả hơn đối với những câu mà mô hình L làm kém. Khi mô hình L không đạt trên 8 điểm, khả năng mô hình S đạt điểm cao lại tăng lên so với khi mô hình L làm tốt. Điều này chứng tỏ sự "phân hóa ngược" thế mạnh giữa hai mô hình.</p>
+    </div>
+
+
+    <!-- ======================== PHẦN D ======================== -->
+    <h2>PHẦN D - ĐỘC LẬP</h2>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 16)</h4>
+            <ul>
+                <li><strong>Định nghĩa hai biến cố độc lập:</strong> A và B độc lập khi và chỉ khi <code>P(A &cap; B) = P(A) &times; P(B)</code>[cite: 5, 6]. Nếu đẳng thức này đúng, sự xuất hiện của biến cố này không làm thay đổi xác suất của biến cố kia. Không nên phỏng đoán sự độc lập chỉ qua ngôn ngữ mô tả.</li>
+            </ul>
+        </div>
+        <h3>Bài 16: Hai biến cố cùng phụ thuộc một chuỗi có độc lập không?</h3>
+        <p><strong>Phép thử:</strong> Chọn Text (T) hoặc Image (I) độc lập 3 lượt, mỗi lượt XS = 1/2[cite: 5]. Không gian mẫu 8 kết quả đồng khả năng: TTT, TTI, TIT, ITT, TII, ITI, IIT, III.</p>
+        <p><strong>Kiểm tra độc lập qua phép tính:</strong><br>
+        - Biến cố A (Image nhiều nhất 1 lần): Nghĩa là chọn Image 0 hoặc 1 lần. Tập A = {TTT, TTI, TIT, ITT}.<br>
+        |A| = 4 &rarr; P(A) = 4/8 = 1/2.<br>
+        - Biến cố B (Chuỗi có cả 2 nhánh): Nghĩa là không phải toàn T cũng không phải toàn I. Tập B loại đi TTT và III, gồm 6 kết quả.<br>
+        |B| = 6 &rarr; P(B) = 6/8 = 3/4.<br>
+        - Biến cố A &cap; B: Image nhiều nhất 1 lần VÀ phải có cả 2 loại nhánh. Tức là Image không thể xuất hiện 0 lần (vì nếu 0 lần là TTT, không thỏa B). Bắt buộc Image xuất hiện đúng 1 lần.<br>
+        Tập A &cap; B = {TTI, TIT, ITT}. |A &cap; B| = 3 &rarr; P(A &cap; B) = 3/8.<br>
+        <strong>Đánh giá:</strong> Ta xét tích P(A) &times; P(B) = (1/2) &times; (3/4) = 3/8. Giá trị này bằng chính xác P(A &cap; B).<br>
+        <em>Kết luận:</em> Hai biến cố A và B là <strong>độc lập</strong>. (Chỉ tính toán lý thuyết mới khẳng định được, không thể suy luận cảm tính từ việc chúng cùng dùng một chuỗi phép thử).</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 17)</h4>
+            <ul>
+                <li><strong>Độc lập của biến cố phần bù:</strong> Nếu A và B độc lập thì (A và B&#773;), (A&#773; và B), (A&#773; và B&#773;) cũng là những cặp biến cố độc lập[cite: 1, 5]. Do đó P(B&#773; | A&#773;) = P(B&#773;).</li>
+                <li><strong>Xác suất ít nhất một:</strong> Thường được tính bằng phần bù: <code>1 - P(Không có cái nào)</code>.</li>
+            </ul>
+        </div>
+        <h3>Bài 17: Hai công cụ của một trợ lý</h3>
+        <p><strong>Dữ kiện:</strong> Truy xuất tài liệu (A) thành công P(A)=0.65; Thực thi mã (B) thành công P(B)=0.80. A và B độc lập[cite: 5].</p>
+        <p><strong>a) Biết truy xuất thất bại, tính xác suất thực thi mã thất bại</strong><br>
+        Vì A và B độc lập nên sự thất bại của A không ảnh hưởng tới B. P(B&#773; | A&#773;) = P(B&#773;) = 1 - 0.80 = 0.20.</p>
+        <p><strong>b) Xác suất có ít nhất một công cụ thành công</strong><br>
+        Sử dụng biến cố đối (cả hai cùng thất bại): P(A&#773; &cap; B&#773;) = P(A&#773;) &times; P(B&#773;) = (1 - 0.65) &times; 0.20 = 0.35 &times; 0.20 = 0.07.<br>
+        P(Ít nhất 1 thành công) = 1 - P(A&#773; &cap; B&#773;) = 1 - 0.07 = 0.93.</p>
+        <p><strong>c) Biết ít nhất 1 thành công, xác suất chỉ công cụ truy xuất (A) thành công</strong><br>
+        - Tử số: Biến cố "Chỉ A thành công" (A thành công và B thất bại). Do độc lập: P(A &cap; B&#773;) = P(A) &times; P(B&#773;) = 0.65 &times; 0.20 = 0.13.<br>
+        - Mẫu số: Biến cố "Ít nhất 1 công cụ thành công", xác suất = 0.93.<br>
+        Xác suất cần tìm = 0.13 / 0.93 = 13 / 93 &approx; 0.1398.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 18, 19)</h4>
+            <ul>
+                <li>Hệ thống gồm n thành phần độc lập. Quy tắc nhân phân phối đối xứng cho các biến cố độc lập kết hợp công thức bù[cite: 5, 6].</li>
+                <li>Phân phối nhị thức cơ bản: Tính xác suất có đúng k thành công trong n phép thử độc lập <code>P(X=k) = C(n,k) * p^k * (1-p)^(n-k)</code>.</li>
+            </ul>
+        </div>
+        <h3>Bài 18: Bốn bản sao dịch vụ: ít nhất một hay cả bốn?</h3>
+        <p><strong>Dữ kiện:</strong> 4 bản sao phản hồi độc lập, mỗi bản sao có xác suất phản hồi thành công là 0.96[cite: 5].</p>
+        <p><strong>a) Xác suất ít nhất một bản sao phản hồi được</strong><br>
+        Biến cố đối là "Cả 4 bản sao đều không phản hồi".<br>
+        P(Cả 4 không phản hồi) = (1 - 0.96)<sup>4</sup> = 0.04<sup>4</sup> = 0.00000256.<br>
+        P(Ít nhất 1 phản hồi) = 1 - 0.00000256 = 0.99999744.</p>
+        <p><strong>b) Xác suất ít nhất một bản sao không phản hồi được</strong><br>
+        Biến cố đối là "Cả 4 bản sao đều phản hồi".<br>
+        P(Cả 4 phản hồi) = 0.96<sup>4</sup> &approx; 0.84934656.<br>
+        P(Ít nhất 1 không phản hồi) = 1 - 0.84934656 = 0.15065344.</p>
+        
+        <h3>Bài 19: Ba đoạn mã do mô hình sinh ra</h3>
+        <p><strong>Dữ kiện:</strong> 3 đoạn mã, mỗi đoạn vượt kiểm thử với XS = 0.80, độc lập nhau[cite: 6].</p>
+        <p><strong>a) Cả ba đoạn đều vượt qua:</strong> P = 0.80<sup>3</sup> = 0.512.</p>
+        <p><strong>b) Ít nhất một đoạn không vượt qua:</strong> Là phần bù của (a). P = 1 - 0.512 = 0.488.</p>
+        <p><strong>c) Đúng một đoạn vượt qua:</strong> Chọn 1 đoạn để vượt (3 cách), 2 đoạn kia trượt. P = 3 &times; 0.80<sup>1</sup> &times; 0.20<sup>2</sup> = 3 &times; 0.8 &times; 0.04 = 0.096.</p>
+        <p><strong>d) Nhiều nhất một đoạn vượt qua:</strong> Là tổng XS của đúng 0 đoạn vượt và đúng 1 đoạn vượt.<br>
+        P(0 đoạn vượt) = 0.20<sup>3</sup> = 0.008.<br>
+        Tổng P = 0.008 + 0.096 (từ câu c) = 0.104.</p>
+        <p><strong>e) Biết ít nhất 1 đoạn vượt, xác suất cả 3 đều vượt:</strong><br>
+        - Tử số: P(Cả 3 vượt) = 0.512.<br>
+        - Mẫu số: P(Ít nhất 1 vượt) = 1 - P(0 vượt) = 1 - 0.008 = 0.992.<br>
+        Xác suất = 0.512 / 0.992 = 16 / 31 &approx; 0.5161.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng (Bài 20)</h4>
+            <ul>
+                <li><strong>Biến cố độc lập trong bảng tần số:</strong> Hai thuộc tính (biến cố) độc lập khi tỷ lệ thỏa mãn thuộc tính này ở mọi nhóm của thuộc tính kia là như nhau, dẫn đến <code>P(A &cap; B) = P(A) * P(B)</code>[cite: 6].</li>
+                <li><strong>Biến cố xung khắc:</strong> Hai biến cố xung khắc không bao giờ cùng xảy ra (giao của chúng bằng 0). Độc lập và xung khắc là hai khái niệm hoàn toàn khác nhau.</li>
+            </ul>
+        </div>
+        <h3>Bài 20: Chọn số còn thiếu để hai biến cố độc lập</h3>
+        <p><strong>Dữ kiện:</strong> Năm 1: 6 dùng, 9 không. Năm 2: 8 dùng, z không[cite: 6]. Chọn đều 1 sinh viên.</p>
+        <p><strong>a) Lập bảng hai chiều:</strong></p>
+        <table>
+            <tr>
+                <th></th>
+                <th>Sử dụng công cụ (D)</th>
+                <th>Không sử dụng (K)</th>
+                <th>Tổng dòng</th>
+            </tr>
+            <tr>
+                <th>Sinh viên năm 1 (N1)</th>
+                <td>6</td>
+                <td>9</td>
+                <td>15</td>
+            </tr>
+            <tr>
+                <th>Sinh viên năm 2 (N2)</th>
+                <td>8</td>
+                <td>z</td>
+                <td>8 + z</td>
+            </tr>
+            <tr>
+                <th>Tổng cột</th>
+                <td>14</td>
+                <td>9 + z</td>
+                <td>23 + z</td>
+            </tr>
+        </table>
+        
+        <p><strong>b) Tìm z để hai biến cố "năm thứ nhất" và "sử dụng công cụ" độc lập:</strong><br>
+        Theo định nghĩa, ta cần: P(N1 &cap; D) = P(N1) &times; P(D).<br>
+        Gọi tổng số sinh viên là M = 23 + z. Từ bảng ta có:<br>
+        - P(N1 &cap; D) = 6 / M<br>
+        - P(N1) = 15 / M<br>
+        - P(D) = 14 / M<br>
+        Lập phương trình: 6 / M = (15 / M) &times; (14 / M)<br>
+        Nhân hai vế với M (do M > 0), ta có: 6 = 210 / M &rarr; M = 210 / 6 = 35.<br>
+        Vì M = 23 + z = 35 &rarr; <strong>z = 12</strong>.</p>
+        
+        <p><strong>c) Kiểm tra bằng các tỉ lệ:</strong><br>
+        Tỉ lệ dùng công cụ ở sinh viên năm 1: 6 / 15 = 40%.<br>
+        Tỉ lệ dùng công cụ ở sinh viên năm 2 (với z=12, tổng năm hai là 20): 8 / 20 = 40%.<br>
+        Vì tỉ lệ là bằng nhau, việc thuộc năm học nào không ảnh hưởng đến khả năng dùng công cụ, chứng tỏ hai biến cố độc lập.<br>
+        <em>Hai biến cố có xung khắc không?</em> KHÔNG. Hai biến cố này có phần giao khác rỗng (có tận 6 bạn vừa là năm thứ nhất vừa sử dụng công cụ). Do đó chúng không thể xung khắc.</p>
+    </div>
+
+</body>
+</html>
