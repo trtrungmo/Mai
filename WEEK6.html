@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời giải Bài tập Tuần 06 - UET.MAT1052 | Phân phối rời rạc trong dự án AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- KaTeX for crisp mathematical typography -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        });"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+        .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.4rem 0; }
+        .math-table th, .math-table td { border: 1px solid #cbd5e1; padding: 0.4rem 0.75rem; text-align: center; }
+        .math-table th { background-color: #f1f5f9; font-weight: 600; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Sticky Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold tracking-wider uppercase bg-indigo-600 text-white rounded-md">UET.MAT1052</span>
+                        <span class="text-xs font-medium text-slate-500">Tuần 06 • Giảng viên: Nguyễn Bích Vân</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Phân phối rời rạc trong dự án AI (23 Bài cơ bản)</h1>
+                </div>
+
+                <!-- Search & Quick Filter -->
+                <div class="flex items-center gap-2">
+                    <div class="relative w-full md:w-64">
+                        <input type="text" id="searchInput" placeholder="Tìm bài (vd: Bài 12, Poisson, CDF)..."
+                            class="w-full pl-9 pr-3 py-1.5 text-sm bg-slate-100 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Tabs -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto pt-3 pb-1 text-xs sm:text-sm font-medium">
+                <button onclick="filterSection('all')" class="sec-btn active px-3 py-1.5 rounded-lg bg-indigo-600 text-white whitespace-nowrap transition">Tất cả (23 bài)</button>
+                <button onclick="filterSection('part-a')" class="sec-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Phần A: Biến NN & PMF (1,2,4,5)</button>
+                <button onclick="filterSection('part-b')" class="sec-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Phần B: CDF (7,8)</button>
+                <button onclick="filterSection('part-c')" class="sec-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Phần C: Phân phối thông dụng (9–19)</button>
+                <button onclick="filterSection('part-d')" class="sec-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Phần D: Mô hình (21,23)</button>
+                <button onclick="filterSection('part-e')" class="sec-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">Phần E: SciPy & Mô phỏng (24–28)</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Toast notification for copy -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-lg transition-opacity">
+        Đã sao chép mã Python vào khay nhớ tạm!
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 py-6 space-y-10">
+
+        <!-- Note Banner -->
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-sm text-indigo-900 flex items-start gap-3">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <div>
+                <span class="font-semibold">Ghi chú phạm vi:</span> Tài liệu trình bày lời giải súc tích, đúng chuẩn ký hiệu cho <strong>23 bài tập cơ bản</strong> (đã loại bỏ 5 bài nâng cao: <em>Bài 3, 6, 14, 20, 22</em> theo đúng yêu cầu). Mọi PMF đều mặc định bằng $0$ ở ngoài tập giá trị.
+            </div>
+        </div>
+
+        <!-- ==================== PHẦN A ==================== -->
+        <section id="part-a" class="section-group space-y-5">
+            <div class="border-l-4 border-indigo-600 pl-3">
+                <h2 class="text-lg font-bold text-slate-900">Phần A. Biến ngẫu nhiên và phân phối xác suất</h2>
+                <p class="text-xs text-slate-500">Gồm Bài 1, Bài 2, Bài 4, Bài 5 (Bỏ qua Bài 3, 6 nâng cao)</p>
+            </div>
+
+            <!-- BÀI 1 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 1 cau hinh tiet kiem tai nguyen pmf cdf">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 1. Một cấu hình có thể tiết kiệm hoặc tiêu tốn tài nguyên</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded">Phần A</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Chọn đều một trong 4 cấu hình thử nghiệm có mức thay đổi tín dụng tính toán là $-3, -1, 0, 4$. Gọi $X$ là mức thay đổi trong một lượt chọn.
+                    </p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Tập giá trị và hàm khối xác suất (PMF) của $X$:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>Tập giá trị: $S_X = \{-3, -1, 0, 4\}$.</li>
+                            <li>Do chọn đều 4 cấu hình phân biệt nên mỗi giá trị có xác suất $1/4 = 0{,}25$:
+                                $$p_X(x) = P(X=x) = \begin{cases} 0{,}25, & x \in \{-3, -1, 0, 4\}, \\ 0, & x \notin \{-3, -1, 0, 4\}. \end{cases}$$
+                            </li>
+                            <li>Kiểm tra: $p_X(x) \ge 0$ và $\sum_{x \in S_X} p_X(x) = 4 \times 0{,}25 = 1$.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Hàm phân phối tích lũy $F_X(x) = P(X \le x)$ và đồ thị:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mt-2">
+                            <div>
+                                $$F_X(x) = \begin{cases} 0, & x < -3, \\ 0{,}25, & -3 \le x < -1, \\ 0{,}50, & -1 \le x < 0, \\ 0{,}75, & 0 \le x < 4, \\ 1, & x \ge 4. \end{cases}$$
+                                <p class="text-xs text-slate-500 mt-1">Chấm đặc ($\bullet$) tại đầu mút trái mỗi bậc thể hiện tính liên tục bên phải; chấm rỗng ($\circ$) tại đầu mút phải.</p>
+                            </div>
+                            <!-- SVG Chart for Ex 1b -->
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex justify-center">
+                                <svg viewBox="0 0 340 190" class="w-full max-w-xs h-auto">
+                                    <!-- Grid & Axes -->
+                                    <line x1="40" y1="155" x2="320" y2="155" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="185" y1="20" x2="185" y2="165" stroke="#64748b" stroke-width="1.5"/>
+                                    <!-- Y ticks -->
+                                    <g font-size="10" fill="#475569" text-anchor="end">
+                                        <text x="180" y="152">0</text>
+                                        <text x="180" y="125">0.25</text>
+                                        <text x="180" y="95">0.50</text>
+                                        <text x="180" y="65">0.75</text>
+                                        <text x="180" y="35">1.0</text>
+                                    </g>
+                                    <!-- Horizontal dashed guides -->
+                                    <line x1="40" y1="122" x2="310" y2="122" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <line x1="40" y1="92" x2="310" y2="92" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <line x1="40" y1="62" x2="310" y2="62" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <line x1="40" y1="32" x2="310" y2="32" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <!-- X ticks: scale 1 unit = 25px, x=0 at 185 -->
+                                    <!-- x=-3 -> 110, x=-1 -> 160, x=0 -> 185, x=4 -> 285 -->
+                                    <g font-size="10" fill="#475569" text-anchor="middle">
+                                        <text x="110" y="168">-3</text>
+                                        <text x="160" y="168">-1</text>
+                                        <text x="192" y="168">0</text>
+                                        <text x="285" y="168">4</text>
+                                        <text x="322" y="158">x</text>
+                                    </g>
+                                    <!-- Step segments -->
+                                    <line x1="45" y1="155" x2="110" y2="155" stroke="#4f46e5" stroke-width="2.5"/>
+                                    <line x1="110" y1="122" x2="160" y2="122" stroke="#4f46e5" stroke-width="2.5"/>
+                                    <line x1="160" y1="92" x2="185" y2="92" stroke="#4f46e5" stroke-width="2.5"/>
+                                    <line x1="185" y1="62" x2="285" y2="62" stroke="#4f46e5" stroke-width="2.5"/>
+                                    <line x1="285" y1="32" x2="315" y2="32" stroke="#4f46e5" stroke-width="2.5"/>
+                                    <!-- Open & Closed circles -->
+                                    <circle cx="110" cy="155" r="3.5" fill="white" stroke="#4f46e5" stroke-width="1.8"/>
+                                    <circle cx="110" cy="122" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="160" cy="122" r="3.5" fill="white" stroke="#4f46e5" stroke-width="1.8"/>
+                                    <circle cx="160" cy="92" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="185" cy="92" r="3.5" fill="white" stroke="#4f46e5" stroke-width="1.8"/>
+                                    <circle cx="185" cy="62" r="3.5" fill="#4f46e5"/>
+                                    <circle cx="285" cy="62" r="3.5" fill="white" stroke="#4f46e5" stroke-width="1.8"/>
+                                    <circle cx="285" cy="32" r="3.5" fill="#4f46e5"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 2 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 2 prompt mau luot goi cong cu pmf cdf">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 2. Nhiều prompt mẫu có cùng số lượt gọi công cụ</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded">Phần A</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Chọn đều 1 trong 5 prompt mẫu phân biệt có số lượt gọi công cụ lần lượt là $0, 1, 1, 2, 5$. Gọi $X$ là số lượt gọi công cụ của prompt được chọn.
+                    </p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Lập PMF và tính xác suất:</p>
+                        <p class="mt-1">Tập giá trị: $S_X = \{0, 1, 2, 5\}$. Vì có 5 prompt đồng khả năng (mỗi prompt xác suất $1/5$) và có 2 prompt cho giá trị $X=1$ nên:</p>
+                        <div class="overflow-x-auto my-2">
+                            <table class="math-table text-xs sm:text-sm mx-auto">
+                                <tr><th>$x$</th><td>$0$</td><td>$1$</td><td>$2$</td><td>$5$</td><td>Ngoài $S_X$</td></tr>
+                                <tr><th>$p_X(x)$</th><td>$1/5 = 0{,}2$</td><td>$2/5 = 0{,}4$</td><td>$1/5 = 0{,}2$</td><td>$1/5 = 0{,}2$</td><td>$0$</td></tr>
+                            </table>
+                        </div>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>$P(X = 1) = p_X(1) = \dfrac{2}{5} = 0{,}4$.</li>
+                            <li>$P(X \le 1) = p_X(0) + p_X(1) = 0{,}2 + 0{,}4 = 0{,}6$.</li>
+                            <li>$P(X > 1) = 1 - P(X \le 1) = 1 - 0{,}6 = 0{,}4$ (hoặc $p_X(2)+p_X(5) = 0{,}4$).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Viết, vẽ CDF và giải thích tính không đồng khả năng trên $\{0,1,2,5\}$:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center mt-2">
+                            <div>
+                                $$F_X(x) = \begin{cases} 0, & x < 0, \\ 0{,}2, & 0 \le x < 1, \\ 0{,}6, & 1 \le x < 2, \\ 0{,}8, & 2 \le x < 5, \\ 1, & x \ge 5. \end{cases}$$
+                                <p class="mt-2 text-slate-700"><strong>Giải thích:</strong> Không thể chọn đều trên $\{0, 1, 2, 5\}$ vì khi đó $P(X=1) = 1/4 = 0{,}25$, làm sai lệch cơ chế gốc (trong đó $1$ xuất hiện ở $2/5$ số kết quả đồng khả năng). Các kết quả gốc đồng khả năng không kéo theo các giá trị của biến ngẫu nhiên đồng khả năng.</p>
+                            </div>
+                            <!-- SVG Chart for Ex 2b -->
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex justify-center">
+                                <svg viewBox="0 0 340 190" class="w-full max-w-xs h-auto">
+                                    <line x1="40" y1="155" x2="320" y2="155" stroke="#64748b" stroke-width="1.5"/>
+                                    <line x1="70" y1="20" x2="70" y2="165" stroke="#64748b" stroke-width="1.5"/>
+                                    <g font-size="10" fill="#475569" text-anchor="end">
+                                        <text x="65" y="152">0</text>
+                                        <text x="65" y="131">0.2</text>
+                                        <text x="65" y="83">0.6</text>
+                                        <text x="65" y="59">0.8</text>
+                                        <text x="65" y="35">1.0</text>
+                                    </g>
+                                    <line x1="70" y1="128" x2="310" y2="128" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <line x1="70" y1="80" x2="310" y2="80" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <line x1="70" y1="56" x2="310" y2="56" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <line x1="70" y1="32" x2="310" y2="32" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+                                    <!-- Scale: 1 unit = 40px, x=0 at 70 => x=1->110, x=2->150, x=5->270 -->
+                                    <g font-size="10" fill="#475569" text-anchor="middle">
+                                        <text x="70" y="168">0</text>
+                                        <text x="110" y="168">1</text>
+                                        <text x="150" y="168">2</text>
+                                        <text x="270" y="168">5</text>
+                                        <text x="322" y="158">x</text>
+                                    </g>
+                                    <line x1="40" y1="155" x2="70" y2="155" stroke="#0d9488" stroke-width="2.5"/>
+                                    <line x1="70" y1="128" x2="110" y2="128" stroke="#0d9488" stroke-width="2.5"/>
+                                    <line x1="110" y1="80" x2="150" y2="80" stroke="#0d9488" stroke-width="2.5"/>
+                                    <line x1="150" y1="56" x2="270" y2="56" stroke="#0d9488" stroke-width="2.5"/>
+                                    <line x1="270" y1="32" x2="310" y2="32" stroke="#0d9488" stroke-width="2.5"/>
+                                    <circle cx="70" cy="155" r="3.5" fill="white" stroke="#0d9488" stroke-width="1.8"/>
+                                    <circle cx="70" cy="128" r="3.5" fill="#0d9488"/>
+                                    <circle cx="110" cy="128" r="3.5" fill="white" stroke="#0d9488" stroke-width="1.8"/>
+                                    <circle cx="110" cy="80" r="3.5" fill="#0d9488"/>
+                                    <circle cx="150" cy="80" r="3.5" fill="white" stroke="#0d9488" stroke-width="1.8"/>
+                                    <circle cx="150" cy="56" r="3.5" fill="#0d9488"/>
+                                    <circle cx="270" cy="56" r="3.5" fill="white" stroke="#0d9488" stroke-width="1.8"/>
+                                    <circle cx="270" cy="32" r="3.5" fill="#0d9488"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 4 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 4 hai agent ke hoach tong max pmf">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 4. Hai agent cùng lập kế hoạch</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded">Phần A</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Hai agent chọn độc lập, đều $U, V \in \{1, 2, 3, 4\}$. Không gian mẫu gồm $|\Omega| = 4 \times 4 = 16$ cặp có thứ tự $(u, v)$ đồng khả năng (xác suất $1/16$). Đặt $S = U+V$ và $M = \max(U, V)$.
+                    </p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Tập giá trị và PMF của $S = U + V$:</p>
+                        <p class="mt-1">Tập giá trị: $S_S = \{2, 3, 4, 5, 6, 7, 8\}$. Đếm số cặp $(u,v)$ có tổng bằng $s$:</p>
+                        <div class="overflow-x-auto my-2">
+                            <table class="math-table text-xs sm:text-sm mx-auto">
+                                <tr><th>$s$</th><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td><td>$6$</td><td>$7$</td><td>$8$</td></tr>
+                                <tr><th>Số cặp</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$3$</td><td>$2$</td><td>$1$</td></tr>
+                                <tr><th>$p_S(s)$</th><td>$1/16$</td><td>$2/16$</td><td>$3/16$</td><td>$4/16$</td><td>$3/16$</td><td>$2/16$</td><td>$1/16$</td></tr>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-500">Ngoài tập $\{2,\dots,8\}$, $p_S(s) = 0$. Tổng xác suất $= (1+2+3+4+3+2+1)/16 = 1$.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Tập giá trị và PMF của $M = \max(U, V)$:</p>
+                        <p class="mt-1">Tập giá trị: $S_M = \{1, 2, 3, 4\}$. Để $\max(u, v) = m$, ít nhất một thành phần bằng $m$ và thành phần kia $\le m$, nên có $m^2 - (m-1)^2 = 2m - 1$ cặp có thứ tự:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-700">
+                            <li>$m=1$: $(1,1) \Rightarrow 1$ cặp; $m=2$: $(1,2),(2,1),(2,2) \Rightarrow 3$ cặp;</li>
+                            <li>$m=3$: 5 cặp; $m=4$: 7 cặp.</li>
+                        </ul>
+                        <div class="overflow-x-auto my-2">
+                            <table class="math-table text-xs sm:text-sm mx-auto">
+                                <tr><th>$m$</th><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>Ngoài $\{1,2,3,4\}$</td></tr>
+                                <tr><th>$p_M(m)$</th><td>$1/16$</td><td>$3/16$</td><td>$5/16$</td><td>$7/16$</td><td>$0$</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 5 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 5 truy xuat doan tai lieu pmf hop le">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 5. Trợ lý truy xuất bao nhiêu đoạn tài liệu?</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded">Phần A</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Biến ngẫu nhiên $Y \in \{1, 2, 3, 4\}$ với $P(Y=y) = cy$ trên tập giá trị này và bằng $0$ ở ngoài.
+                    </p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Tìm $c$ và tính xác suất:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>Điều kiện tổng xác suất bằng $1$: $\sum_{y=1}^4 cy = c(1 + 2 + 3 + 4) = 10c = 1 \Rightarrow c = \dfrac{1}{10} = 0{,}1$ (thỏa $p_Y(y) \ge 0$).</li>
+                            <li>$P(Y \le 2) = p_Y(1) + p_Y(2) = 0{,}1(1 + 2) = 0{,}3$.</li>
+                            <li>$P(2 \le Y \le 3) = p_Y(2) + p_Y(3) = 0{,}1(2 + 3) = 0{,}5$.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Kiểm tra tính hợp lệ của $q(y) = y^2/25$ trên $\{1, 2, 3, 4\}$:</p>
+                        <p class="mt-1">Ta có $q(y) \ge 0$ với mọi $y$, nhưng tổng xác suất trên tập giá trị là:
+                        $$\sum_{y=1}^4 q(y) = \frac{1^2 + 2^2 + 3^2 + 4^2}{25} = \frac{1 + 4 + 9 + 16}{25} = \frac{30}{25} = 1{,}2 \ne 1.$$
+                        <strong>Kết luận:</strong> Đây <strong>không</strong> phải PMF hợp lệ vì vi phạm điều kiện chuẩn hóa $\sum_{y} q(y) = 1$.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== PHẦN B ==================== -->
+        <section id="part-b" class="section-group space-y-5">
+            <div class="border-l-4 border-teal-600 pl-3">
+                <h2 class="text-lg font-bold text-slate-900">Phần B. Hàm phân phối tích lũy (CDF)</h2>
+                <p class="text-xs text-slate-500">Gồm Bài 7, Bài 8</p>
+            </div>
+
+            <!-- BÀI 7 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 7 doc hai che do xu ly cdf khoi phuc pmf">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 7. Đọc hai chế độ xử lý từ CDF</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-teal-100 text-teal-700 rounded">Phần B</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Số mô-đun $X$ có $F_X(x) = 0$ khi $x < 1$; $F_X(x) = 0{,}35$ khi $1 \le x < 4$; $F_X(x) = 1$ khi $x \ge 4$.
+                    </p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Kiểm tra tính chất CDF và khôi phục PMF:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><strong>Tính chất CDF:</strong> $0 \le F_X(x) \le 1$; hàm không giảm ($0 < 0{,}35 < 1$); $\lim_{x \to -\infty} F_X(x) = 0$, $\lim_{x \to +\infty} F_X(x) = 1$; liên tục bên phải tại các điểm nhảy $x=1$ ($F_X(1)=0{,}35$) và $x=4$ ($F_X(4)=1$).</li>
+                            <li><strong>Khôi phục PMF</strong> qua độ nhảy $p_X(x) = F_X(x) - F_X(x^-)$:
+                                $$p_X(x) = \begin{cases} 0{,}35, & x = 1, \\ 1 - 0{,}35 = 0{,}65, & x = 4, \\ 0, & x \notin \{1, 4\}. \end{cases}$$
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Tính các xác suất:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>$P(X \le 4) = F_X(4) = 1$.</li>
+                            <li>$P(X \le 3) = F_X(3) = 0{,}35$ (vì $1 \le 3 < 4$).</li>
+                            <li>$P(1 \le X \le 3) = F_X(3) - F_X(1^-) = 0{,}35 - 0 = 0{,}35$ (hoặc vì $X$ nguyên nên $F_X(3) - F_X(0) = 0{,}35$).</li>
+                            <li>$P(X > 3) = 1 - P(X \le 3) = 1 - F_X(3) = 1 - 0{,}35 = 0{,}65$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 8 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 8 phan hoi bi gan co cdf dau mut">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 8. Bao nhiêu phản hồi bị bộ kiểm tra an toàn gắn cờ?</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-teal-100 text-teal-700 rounded">Phần B</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Biến nguyên $X \in \{0, 1, 2, 3, 4, 5, 6\}$ có các giá trị CDF tại điểm nguyên: $F_X(-1)=0$; $F_X(0)=0{,}08$; $F_X(1)=0{,}23$; $F_X(2)=0{,}48$; $F_X(3)=0{,}72$; $F_X(4)=0{,}90$; $F_X(5)=0{,}97$; $F_X(6)=1$.
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>
+                            <strong>$P(X = 2)$:</strong> Giữ đầu mút $2$, loại các giá trị $\le 1$:
+                            $$P(X = 2) = F_X(2) - F_X(1) = 0{,}48 - 0{,}23 = 0{,}25.$$
+                        </li>
+                        <li>
+                            <strong>$P(X > 3)$:</strong> Loại các giá trị $\le 3$ (không giữ đầu mút $3$):
+                            $$P(X > 3) = 1 - F_X(3) = 1 - 0{,}72 = 0{,}28.$$
+                        </li>
+                        <li>
+                            <strong>$P(2 \le X \le 5)$:</strong> Giữ cả hai đầu mút $2$ và $5$, nên loại từ $1$ trở xuống:
+                            $$P(2 \le X \le 5) = F_X(5) - F_X(1) = 0{,}97 - 0{,}23 = 0{,}74.$$
+                        </li>
+                        <li>
+                            <strong>$P(2 < X < 5)$:</strong> Vì $X$ nhận giá trị nguyên, $2 < X < 5 \Leftrightarrow 3 \le X \le 4$ (bỏ cả hai đầu mút $2$ và $5$, chỉ giữ $3, 4$):
+                            $$P(2 < X < 5) = P(3 \le X \le 4) = F_X(4) - F_X(2) = 0{,}90 - 0{,}48 = 0{,}42.$$
+                        </li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== PHẦN C ==================== -->
+        <section id="part-c" class="section-group space-y-5">
+            <div class="border-l-4 border-sky-600 pl-3">
+                <h2 class="text-lg font-bold text-slate-900">Phần C. Các phân phối rời rạc thông dụng</h2>
+                <p class="text-xs text-slate-500">Gồm Bài 9, 10, 11, 12, 13, 15, 16, 17, 18, 19 (Bỏ qua Bài 14 nâng cao)</p>
+            </div>
+
+            <!-- BÀI 9 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 9 chon may xu ly cum gpu phan phoi deu uniform">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 9. Chọn một máy xử lý trong cụm GPU</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Uniform</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Phân phối, tập giá trị và PMF:</p>
+                        <p class="mt-1">Vì chọn đều một trong $12$ máy đánh số $1$ đến $12$, biến ngẫu nhiên $X$ có <strong>phân phối đều rời rạc</strong>: $X \sim \text{DiscreteUniform}\{1, 2, \dots, 12\}$.</p>
+                        <p class="mt-1">Tập giá trị $S_X = \{1, 2, \dots, 12\}$ và PMF: $p_X(k) = \dfrac{1}{12}$ với $k \in \{1, \dots, 12\}$, bằng $0$ ở ngoài.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Tính xác suất:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>$P(X \le 5) = P(X \in \{1,2,3,4,5\}) = \dfrac{5}{12} \approx 0{,}416667$.</li>
+                            <li>$P(4 \le X \le 9) = P(X \in \{4,5,6,7,8,9\}) = \dfrac{9 - 4 + 1}{12} = \dfrac{6}{12} = 0{,}5$.</li>
+                            <li>$P(X > 10) = P(X \in \{11, 12\}) = \dfrac{2}{12} = \dfrac{1}{6} \approx 0{,}166667$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 10 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 10 kiem tra nguon bernoulli pmf cdf">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 10. Một phản hồi có vượt qua kiểm tra nguồn?</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Bernoulli</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Phép thử chỉ có 2 kết quả (vượt qua $=1$, không vượt qua $=0$) với xác suất thành công $p = 0{,}93$. Do đó $X \sim \text{Bernoulli}(0{,}93)$, tập giá trị $S_X = \{0, 1\}$.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-800 mb-1">PMF của $X$:</p>
+                            $$p_X(x) = \begin{cases} 0{,}07, & x = 0, \\ 0{,}93, & x = 1, \\ 0, & x \notin \{0, 1\}. \end{cases}$$
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-800 mb-1">CDF của $X$ trên toàn trục số:</p>
+                            $$F_X(x) = \begin{cases} 0, & x < 0, \\ 0{,}07, & 0 \le x < 1, \\ 1, & x \ge 1. \end{cases}$$
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 11 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 11 nam bo kiem tra binomial nhi thuc bieu do cot">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 11. Năm bộ kiểm tra trong một mô hình mô phỏng</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Binomial</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Gọi $X$ là số bộ kiểm tra cho kết quả đạt trong $n=5$ bộ. Vì 5 bộ độc lập, mỗi bộ có hai trạng thái đạt/không đạt với cùng xác suất $p = 0{,}5$, nên $X \sim \text{Binomial}(5, 0{,}5)$, tập giá trị $S_X = \{0, 1, 2, 3, 4, 5\}$.</p>
+                    <p>Công thức PMF: $p_X(k) = \dbinom{5}{k}(0{,}5)^k(0{,}5)^{5-k} = \dfrac{\binom{5}{k}}{32}$ với $k \in \{0,1,2,3,4,5\}$, bằng $0$ ở ngoài.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <table class="math-table text-xs sm:text-sm">
+                            <tr><th>$k$</th><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+                            <tr><th>$p_X(k)$</th><td>$1/32$</td><td>$5/32$</td><td>$10/32$</td><td>$10/32$</td><td>$5/32$</td><td>$1/32$</td></tr>
+                            <tr><th>Thập phân</th><td>$0{,}03125$</td><td>$0{,}15625$</td><td>$0{,}3125$</td><td>$0{,}3125$</td><td>$0{,}15625$</td><td>$0{,}03125$</td></tr>
+                        </table>
+                        <!-- SVG Bar Chart for Ex 11 -->
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 flex justify-center">
+                            <svg viewBox="0 0 320 165" class="w-full max-w-xs h-auto">
+                                <line x1="35" y1="135" x2="300" y2="135" stroke="#64748b" stroke-width="1.5"/>
+                                <line x1="35" y1="15" x2="35" y2="135" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="30" y="135" font-size="9" text-anchor="end" fill="#475569">0</text>
+                                <text x="30" y="85" font-size="9" text-anchor="end" fill="#475569">0.16</text>
+                                <text x="30" y="35" font-size="9" text-anchor="end" fill="#475569">0.31</text>
+                                <!-- Bars: max height 100px = 0.3125 -> 1/32 = 10px, 5/32 = 50px, 10/32 = 100px -->
+                                <rect x="52" y="125" width="24" height="10" fill="#0284c7" rx="2"/>
+                                <rect x="92" y="85" width="24" height="50" fill="#0284c7" rx="2"/>
+                                <rect x="132" y="35" width="24" height="100" fill="#0284c7" rx="2"/>
+                                <rect x="172" y="35" width="24" height="100" fill="#0284c7" rx="2"/>
+                                <rect x="212" y="85" width="24" height="50" fill="#0284c7" rx="2"/>
+                                <rect x="252" y="125" width="24" height="10" fill="#0284c7" rx="2"/>
+                                <g font-size="10" fill="#334155" text-anchor="middle">
+                                    <text x="64" y="148">0</text>
+                                    <text x="104" y="148">1</text>
+                                    <text x="144" y="148">2</text>
+                                    <text x="184" y="148">3</text>
+                                    <text x="224" y="148">4</text>
+                                    <text x="264" y="148">5</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 12 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 12 mo hinh doan ngau nhien binomial nhi thuc">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 12. Mô hình đoán ngẫu nhiên trong bộ đánh giá AI</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Binomial</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Phân phối, tham số và giả thiết:</p>
+                        <p class="mt-1">$X \sim \text{Binomial}(n=15, p=1/6)$, tập giá trị $S_X = \{0, 1, \dots, 15\}$.</p>
+                        <p class="mt-1"><strong>4 giả thiết áp dụng:</strong> (1) Số câu hỏi $n=15$ cố định trước; (2) Mỗi câu chỉ có 2 kết quả đúng/sai; (3) Các lựa chọn ở các câu độc lập nhau; (4) Xác suất đoán đúng ở mỗi câu không đổi $p = 1/6$.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Tính xác suất:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>$P(X = 4) = \dbinom{15}{4} \left(\dfrac{1}{6}\right)^4 \left(\dfrac{5}{6}\right)^{11} = 1365 \cdot \dfrac{5^{11}}{6^{15}} \approx 0{,}141911$.</li>
+                            <li>$P(X > 1) = 1 - P(X \le 1) = 1 - \left[P(X=0) + P(X=1)\right] = 1 - \left[\left(\dfrac{5}{6}\right)^{15} + 15\left(\dfrac{1}{6}\right)\left(\dfrac{5}{6}\right)^{14}\right] = 1 - 4\left(\dfrac{5}{6}\right)^{14} \approx 0{,}688547$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 13 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 13 may tang toc dinh tuyen binomial nhi thuc">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 13. Bao nhiêu lượt được đưa tới máy tăng tốc?</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Binomial</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Mỗi yêu cầu được định tuyến độc lập, đều tới 1 trong 20 điểm (có 9 điểm tăng tốc), nên xác suất một yêu cầu vào nhóm tăng tốc không đổi là $p = \dfrac{9}{20} = 0{,}45$. Với $n=60$ yêu cầu độc lập:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Phân phối: $X \sim \text{Binomial}(n=60, p=0{,}45)$, tập giá trị $S_X = \{0, 1, \dots, 60\}$.</li>
+                        <li>Xác suất cần tìm:
+                            $$P(X \ge 32) = \sum_{k=32}^{60} \binom{60}{k} (0{,}45)^k (0{,}55)^{60-k} = 1 - \sum_{k=0}^{31} \binom{60}{k} (0{,}45)^k (0{,}55)^{60-k} \approx 0{,}122219.$$
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- BÀI 15 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 15 chuan bi du anh hop le demo binomial">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 15. Chuẩn bị đủ ảnh hợp lệ cho một bản demo</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Binomial</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Mỗi ảnh sinh ra độc lập và hợp lệ với xác suất $p = 1 - 0{,}04 = 0{,}96$. Khi sinh $n$ ảnh, gọi $X_n$ là số ảnh hợp lệ thì $X_n \sim \text{Binomial}(n, 0{,}96)$, $S_{X_n} = \{0, \dots, n\}$. Ta cần tính $P(X_n \ge 50)$:</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Với $n = 50$:</strong> $P(X_{50} \ge 50) = P(X_{50} = 50) = (0{,}96)^{50} \approx 0{,}129886$.</li>
+                        <li><strong>Với $n = 52$:</strong>
+                            $$P(X_{52} \ge 50) = \sum_{k=50}^{52} \binom{52}{k} (0{,}96)^k (0{,}04)^{52-k} = (0{,}96)^{52} + 52(0{,}96)^{51}(0{,}04) + \binom{52}{2}(0{,}96)^{50}(0{,}04)^2 \approx 0{,}658747.$$
+                        </li>
+                        <li><strong>Với $n = 55$:</strong>
+                            $$P(X_{55} \ge 50) = \sum_{k=50}^{55} \binom{55}{k} (0{,}96)^k (0{,}04)^{55-k} \approx 0{,}993971.$$
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- BÀI 16 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 16 can thu bao nhieu anh gap loi binomial tim n">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 16. Cần thử bao nhiêu ảnh để có cơ hội gặp lỗi?</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Binomial</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Gọi $n$ là số ảnh cần thử và $X$ là số ảnh <em>không vượt qua kiểm tra</em> (lỗi). Do các ảnh độc lập và mỗi ảnh lỗi với xác suất $p = 1 - 0{,}85 = 0{,}15$, ta có $X \sim \text{Binomial}(n, 0{,}15)$.</p>
+                    <p>Biến cố gặp ít nhất một ảnh lỗi có xác suất:
+                    $$P(X \ge 1) = 1 - P(X = 0) = 1 - (0{,}85)^n \ge 0{,}99 \iff (0{,}85)^n \le 0{,}01 \iff n \ge \frac{\ln(0{,}01)}{\ln(0{,}85)} \approx 28{,}334.$$
+                    </p>
+                    <p><strong>Kiểm tra hai số nguyên kề ngưỡng ($n=28$ và $n=29$):</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Với $n = 28$: $P(X \ge 1) = 1 - (0{,}85)^{28} \approx 0{,}989444 < 0{,}99$ (chưa đạt).</li>
+                        <li>Với $n = 29$: $P(X \ge 1) = 1 - (0{,}85)^{29} \approx 0{,}991028 \ge 0{,}99$ (đạt).</li>
+                    </ul>
+                    <p><strong>Kết luận:</strong> Cần thử ít nhất <strong>$29$ ảnh</strong>.</p>
+                </div>
+            </article>
+
+            <!-- BÀI 17 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 17 goi du lieu hon hop van ban thi giac sieu boi hypergeometric">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 17. Gói dữ liệu hỗn hợp văn bản và thị giác</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Hypergeometric</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Lấy ngẫu nhiên <strong>không hoàn lại</strong> $n=5$ mẫu từ tổng thể $N=20$ mẫu (trong đó có $K=8$ mẫu thị giác và $N-K=12$ mẫu văn bản). Gọi $X$ là số mẫu thị giác trong gói:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Phân phối & tham số:</strong> $X \sim \text{Hypergeometric}(N=20, K=8, n=5)$.</li>
+                        <li><strong>Tập giá trị:</strong> $S_X = \{0, 1, 2, 3, 4, 5\}$ (vì $\max(0, 5-12)=0$ và $\min(5, 8)=5$).</li>
+                        <li><strong>Gói chỉ gồm văn bản ($X = 0$):</strong>
+                            $$P(X = 0) = \frac{\binom{8}{0}\binom{12}{5}}{\binom{20}{5}} = \frac{1 \times 792}{15504} = \frac{33}{646} \approx 0{,}051084.$$
+                        </li>
+                        <li><strong>Có ít nhất một mẫu thị giác ($X \ge 1$):</strong>
+                            $$P(X \ge 1) = 1 - P(X = 0) = 1 - \frac{33}{646} = \frac{613}{646} \approx 0{,}948916.$$
+                        </li>
+                        <li><strong>Có đúng một mẫu thị giác ($X = 1$):</strong>
+                            $$P(X = 1) = \frac{\binom{8}{1}\binom{12}{4}}{\binom{20}{5}} = \frac{8 \times 495}{15504} = \frac{165}{646} \approx 0{,}255418.$$
+                        </li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- BÀI 18 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 18 kiem tra hai thuoc tinh goi anh sieu boi hypergeometric">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 18. Kiểm tra hai thuộc tính của một gói ảnh</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Hypergeometric</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Chọn đều <strong>không hoàn lại</strong> $n=6$ ảnh từ tổng thể $N=40$ ảnh.</p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Xác suất gói có đúng 2 ảnh đối kháng:</p>
+                        <p class="mt-1">Gọi $X$ là số ảnh đối kháng trong gói ($K_1 = 5$ ảnh đối kháng, $35$ ảnh còn lại). Khi đó $X \sim \text{Hypergeometric}(N=40, K=5, n=6)$:</p>
+                        $$P(X = 2) = \frac{\binom{5}{2}\binom{35}{4}}{\binom{40}{6}} = \frac{10 \times 52360}{3838380} = \frac{13090}{959595} = \frac{238}{17447} \approx 0{,}136413.$$
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Phân phối của $Y$ (số ảnh chụp thiếu sáng trong gói):</p>
+                        <p class="mt-1">Tổng thể $N=40$ có $K_2 = 12$ ảnh thiếu sáng và $28$ ảnh không thiếu sáng, lấy $n=6$ ảnh nên $Y \sim \text{Hypergeometric}(N=40, K=12, n=6)$.</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li><strong>Tập giá trị:</strong> $S_Y = \{0, 1, 2, 3, 4, 5, 6\}$ (do $\max(0, 6-28)=0$ và $\min(6, 12)=6$).</li>
+                            <li><strong>PMF:</strong> $P(Y = k) = \dfrac{\binom{12}{k}\binom{28}{6-k}}{\binom{40}{6}}$ với $k \in \{0, 1, 2, 3, 4, 5, 6\}$, và $P(Y = k) = 0$ với $k \notin S_Y$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 19 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 19 luot yeu cau tro ly hoc tap poisson">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 19. Lượt yêu cầu đến trợ lý học tập</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-sky-100 text-sky-700 rounded">Phần C • Poisson</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Với $X \sim \text{Poisson}(\lambda = 4{,}5)$, tập giá trị $S_X = \{0, 1, 2, \dots\}$ và PMF $P(X=k) = e^{-4{,}5}\dfrac{4{,}5^k}{k!}$.</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>Tính $P(X = 0)$:</strong>
+                            $$P(X = 0) = e^{-4{,}5} \frac{4{,}5^0}{0!} = e^{-4{,}5} \approx 0{,}011109.$$
+                        </li>
+                        <li><strong>Tính $P(X \ge 8)$ (biểu thức hữu hạn qua phần bù):</strong>
+                            $$P(X \ge 8) = 1 - P(X \le 7) = 1 - \sum_{k=0}^{7} e^{-4{,}5}\frac{4{,}5^k}{k!} \approx 1 - 0{,}913414 = 0{,}086586.$$
+                        </li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== PHẦN D ==================== -->
+        <section id="part-d" class="section-group space-y-5">
+            <div class="border-l-4 border-amber-600 pl-3">
+                <h2 class="text-lg font-bold text-slate-900">Phần D. Tính toán và lựa chọn mô hình</h2>
+                <p class="text-xs text-slate-500">Gồm Bài 21, Bài 23 (Bỏ qua Bài 20, 22 nâng cao)</p>
+            </div>
+
+            <!-- BÀI 21 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 21 benford chu so dau nhat ky tinh toan pmf cdf">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 21. Chữ số đầu trong một mô hình nhật ký tính toán</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-amber-100 text-amber-700 rounded">Phần D</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p class="text-slate-600 italic bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        Mô hình Benford: $P(D = j) = \log_{10}\!\left(\dfrac{j+1}{j}\right)$ với $j \in \{1, 2, \dots, 9\}$, bằng $0$ ở ngoài.
+                    </p>
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Chứng minh công thức là PMF hợp lệ:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>Với mọi $j \in \{1,\dots,9\}$, vì $\dfrac{j+1}{j} > 1$ nên $P(D=j) = \log_{10}\!\left(\frac{j+1}{j}\right) > 0$ (và $< 1$).</li>
+                            <li>Tổng xác suất (tổng lồng nhau):
+                                $$\sum_{j=1}^{9} \log_{10}\!\left(\frac{j+1}{j}\right) = \log_{10}\!\left(\frac{2}{1} \cdot \frac{3}{2} \cdots \frac{10}{9}\right) = \log_{10}(10) = 1.$$
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) So sánh $P(D=1)$ với phân phối đều trên $\{1, \dots, 9\}$:</p>
+                        <p class="mt-1">Theo Benford, $P(D=1) = \log_{10}(2) \approx 0{,}301030$, lớn gấp khoảng $2{,}71$ lần so với xác suất của phân phối đều là $\dfrac{1}{9} \approx 0{,}111111$.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">c) CDF của $D$ và tính xác suất:</p>
+                        <p class="mt-1">Với $k \in \{1, \dots, 9\}$, $F_D(k) = \sum_{j=1}^k \log_{10}\!\left(\frac{j+1}{j}\right) = \log_{10}(k+1)$. Do đó trên toàn trục số:
+                        $$F_D(x) = \begin{cases} 0, & x < 1, \\ \log_{10}(\lfloor x \rfloor + 1), & 1 \le x < 9, \\ 1, & x \ge 9. \end{cases}$$
+                        </p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>$P(D \le 3) = F_D(3) = \log_{10}(4) \approx 0{,}602060$.</li>
+                            <li>$P(D \ge 5) = 1 - P(D \le 4) = 1 - F_D(4) = 1 - \log_{10}(5) = \log_{10}(2) \approx 0{,}301030$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 23 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 23 chon dung so mau moi doc lap tung mau hypergeometric binomial">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 23. Chọn đúng số mẫu hay mời độc lập từng mẫu?</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-amber-100 text-amber-700 rounded">Phần D</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Kho có $n$ mẫu lập trình và $m$ mẫu thị giác ($n, m \ge 1$). Gọi $X$ là số mẫu lập trình trong gói:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>
+                            <strong>Phương án I (Chọn đều đúng $t$ mẫu khác nhau, không hoàn lại):</strong>
+                            <br>• Phân phối: <strong>Siêu bội</strong>, $X \sim \text{Hypergeometric}(N = n+m,\; K = n,\; \text{cỡ mẫu} = t)$.
+                            <br>• Tập giá trị: $S_X = \{\max(0, t-m), \dots, \min(t, n)\}$.
+                            <br>• PMF: $P(X = k) = \dfrac{\binom{n}{k}\binom{m}{t-k}}{\binom{n+m}{t}}$ với $k \in S_X$, và bằng $0$ ở ngoài.
+                        </li>
+                        <li>
+                            <strong>Phương án II (Quyết định độc lập từng mẫu với xác suất $p$):</strong>
+                            <br>• Chỉ xét $n$ mẫu lập trình độc lập, mỗi mẫu được chọn với xác suất $p$ không đổi nên $X$ có <strong>phân phối nhị thức</strong>: $X \sim \text{Binomial}(n, p)$.
+                            <br>• Tập giá trị: $S_X = \{0, 1, \dots, n\}$.
+                        </li>
+                        <li>
+                            <strong>So sánh tổng số mẫu trong gói:</strong> Ở Phương án I, tổng số mẫu cố định đúng bằng $t$. Ở Phương án II, tổng số mẫu trong gói là biến ngẫu nhiên $T \sim \text{Binomial}(n+m, p)$ nhận giá trị từ $0$ đến $n+m$ nên <strong>không cố định</strong>.
+                        </li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== PHẦN E ==================== -->
+        <section id="part-e" class="section-group space-y-5">
+            <div class="border-l-4 border-emerald-600 pl-3">
+                <h2 class="text-lg font-bold text-slate-900">Phần E. Xác suất rời rạc với SciPy & Mô phỏng</h2>
+                <p class="text-xs text-slate-500">Gồm Bài 24, 25, 26, 27, 28 (Kèm mã Python, bảng kết quả với seed=2026 và nhận xét)</p>
+            </div>
+
+            <!-- BÀI 24 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 24 scipy plotnine pmf nam bo kiem tra python">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 24. Dựng PMF của năm bộ kiểm tra bằng SciPy</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Phần E • SciPy & Plotnine</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <p>Mô hình $X \sim \text{Binomial}(n=5, p=0{,}5)$. Dưới đây là mã Python tính bảng PMF, kiểm tra sai số dấu phẩy động và vẽ biểu đồ cột bằng <code>plotnine</code>:</p>
+
+                    <div class="relative bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto">
+                        <button onclick="copyCode(this)" class="absolute top-2.5 right-2.5 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs transition">Sao chép</button>
+<pre><code>import numpy as np
+import pandas as pd
+from scipy.stats import binom
+from plotnine import ggplot, aes, geom_col, labs, theme_minimal
+
+k_vals = np.arange(0, 6)
+pmf_vals = binom.pmf(k_vals, n=5, p=0.5)
+df_pmf = pd.DataFrame({'k': k_vals, 'pmf': pmf_vals})
+
+print(df_pmf)
+total_prob = pmf_vals.sum()
+print(f"Tổng xác suất: {total_prob:.16f}, sai số |sum - 1| = {abs(total_prob - 1.0):.2e}")
+
+p = (
+    ggplot(df_pmf, aes(x='factor(k)', y='pmf'))
+    + geom_col(fill='#0284c7', width=0.55)
+    + labs(title='PMF của X ~ Binomial(5, 0.5)', x='Số bộ đạt (k)', y='P(X = k)')
+    + theme_minimal()
+)
+p.save("ex24_pmf.png", dpi=150)</code></pre>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <div>
+                            <p class="font-semibold text-slate-900 mb-1">a) Bảng kết quả & kiểm tra tổng:</p>
+                            <table class="math-table text-xs w-full">
+                                <tr><th>$k$</th><td>$0$</td><td>$1$</td><td>$2$</td><td>$3$</td><td>$4$</td><td>$5$</td></tr>
+                                <tr><th><code>pmf</code></th><td>$0{,}03125$</td><td>$0{,}15625$</td><td>$0{,}31250$</td><td>$0{,}31250$</td><td>$0{,}15625$</td><td>$0{,}03125$</td></tr>
+                            </table>
+                            <p class="text-xs text-slate-600 mt-1.5">Tổng xác suất $= 1{,}0000000000000000$, sai số dấu phẩy động $= 0{,}00\text{e}+00$ (bằng $1$ chính xác do các lũy thừa của $2^{-5}$ biểu diễn chính xác trong chuẩn nhị phân IEEE 754).</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <p class="font-semibold text-slate-900 mb-1">b) Giải thích dùng <code>geom_col()</code>:</p>
+                            <p class="text-xs text-slate-700">Trong <code>plotnine</code>, <code>geom_bar()</code> tự động đếm số dòng xuất hiện của mỗi nhóm trên dữ liệu thô, còn <code>geom_col()</code> ánh xạ trực tiếp chiều cao cột theo cột giá trị xác suất <code>pmf</code> đã tính sẵn trong bảng tổng hợp. (Hình biểu đồ giống hệt biểu đồ cột tại Bài 11).</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 25 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 25 mo phong 500 10000 lo kiem tra tan suat thuc nghiem">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 25. Từ 500 tới 10 000 lô kiểm tra</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Phần E • Mô phỏng</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <div class="relative bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto">
+                        <button onclick="copyCode(this)" class="absolute top-2.5 right-2.5 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs transition">Sao chép</button>
+<pre><code>import numpy as np
+import pandas as pd
+from scipy.stats import binom
+from plotnine import ggplot, aes, geom_col, geom_point, labs, ylim, theme_minimal
+
+rng = np.random.default_rng(2026)
+# Sinh 10000 lô, mỗi lô 5 quyết định đạt/không đạt (0/1) với p = 0.5
+trials = rng.binomial(1, 0.5, size=(10_000, 5))
+counts_all = trials.sum(axis=1)
+
+k_vals = np.arange(0, 6)
+pmf_theo = binom.pmf(k_vals, n=5, p=0.5)
+
+def summarize_sim(m):
+    sub = counts_all[:m]
+    # Dùng bincount(..., minlength=6) để giữ đủ k = 0..5 kể cả khi tần số bằng 0
+    freq = np.bincount(sub, minlength=6) / m
+    return pd.DataFrame({
+        'k': k_vals, 'pmf_theo': pmf_theo,
+        'freq': freq, 'abs_diff': np.abs(freq - pmf_theo)
+    })
+
+df_500 = summarize_sim(500)
+df_10k = summarize_sim(10_000)
+print("--- 500 lô ---\n", df_500.round(5))
+print("--- 10000 lô ---\n", df_10k.round(5))
+
+# Vẽ riêng từng hình cùng thang tung ylim(0, 0.36)
+for name, df_sub in [("500", df_500), ("10000", df_10k)]:
+    fig = (
+        ggplot(df_sub, aes(x='factor(k)'))
+        + geom_col(aes(y='freq'), fill='#94a3b8', width=0.55)
+        + geom_point(aes(y='pmf_theo'), color='#e11d48', size=3.5)
+        + ylim(0, 0.36)
+        + labs(title=f'Tần suất ({name} lô) vs PMF lý thuyết', x='k', y='Xác suất / Tần suất')
+        + theme_minimal()
+    )
+    fig.save(f"ex25_{name}.png", dpi=150)</code></pre>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-slate-900 mb-1">a) & c) Bảng đối chiếu tần suất thực nghiệm và độ lệch tuyệt đối (với <code>seed=2026</code>):</p>
+                        <div class="overflow-x-auto">
+                            <table class="math-table text-xs w-full">
+                                <tr>
+                                    <th>Giá trị $k$</th>
+                                    <th>$0$</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th>
+                                </tr>
+                                <tr>
+                                    <th>PMF lý thuyết $p_X(k)$</th>
+                                    <td>$0{,}03125$</td><td>$0{,}15625$</td><td>$0{,}31250$</td><td>$0{,}31250$</td><td>$0{,}15625$</td><td>$0{,}03125$</td>
+                                </tr>
+                                <tr>
+                                    <th>Tần suất ($m = 500$)</th>
+                                    <td>$0{,}03200$</td><td>$0{,}14800$</td><td>$0{,}31000$</td><td>$0{,}33400$</td><td>$0{,}14200$</td><td>$0{,}03400$</td>
+                                </tr>
+                                <tr>
+                                    <th>Độ lệch $|\hat{p}_{500} - p_X|$</th>
+                                    <td>$0{,}00075$</td><td>$0{,}00825$</td><td>$0{,}00250$</td><td>$0{,}02150$</td><td>$0{,}01425$</td><td>$0{,}00275$</td>
+                                </tr>
+                                <tr>
+                                    <th>Tần suất ($m = 10\,000$)</th>
+                                    <td>$0{,}03110$</td><td>$0{,}15580$</td><td>$0{,}31240$</td><td>$0{,}31220$</td><td>$0{,}15680$</td><td>$0{,}03170$</td>
+                                </tr>
+                                <tr>
+                                    <th>Độ lệch $|\hat{p}_{10000} - p_X|$</th>
+                                    <td>$0{,}00015$</td><td>$0{,}00045$</td><td>$0{,}00010$</td><td>$0{,}00030$</td><td>$0{,}00055$</td><td>$0{,}00045$</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Visual SVG Comparison for Ex 25b -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                        <div class="text-center">
+                            <p class="text-xs font-semibold text-slate-700 mb-1">Hình 1: m = 500 lô (Cột: Tần suất, Chấm đỏ: Lý thuyết)</p>
+                            <svg viewBox="0 0 280 140" class="w-full max-w-xs mx-auto">
+                                <line x1="30" y1="115" x2="265" y2="115" stroke="#64748b"/>
+                                <line x1="30" y1="15" x2="30" y2="115" stroke="#64748b"/>
+                                <text x="26" y="115" font-size="8" text-anchor="end">0</text>
+                                <text x="26" y="65" font-size="8" text-anchor="end">0.18</text>
+                                <text x="26" y="18" font-size="8" text-anchor="end">0.36</text>
+                                <!-- Scale: 100px = 0.36 -> 1 unit = 277.8px -->
+                                <rect x="42" y="106.1" width="20" height="8.9" fill="#94a3b8"/>
+                                <rect x="78" y="73.9" width="20" height="41.1" fill="#94a3b8"/>
+                                <rect x="114" y="28.9" width="20" height="86.1" fill="#94a3b8"/>
+                                <rect x="150" y="22.2" width="20" height="92.8" fill="#94a3b8"/>
+                                <rect x="186" y="75.6" width="20" height="39.4" fill="#94a3b8"/>
+                                <rect x="222" y="105.6" width="20" height="9.4" fill="#94a3b8"/>
+                                <!-- Theoretical dots -->
+                                <circle cx="52" cy="106.3" r="3" fill="#e11d48"/>
+                                <circle cx="88" cy="71.6" r="3" fill="#e11d48"/>
+                                <circle cx="124" cy="28.2" r="3" fill="#e11d48"/>
+                                <circle cx="160" cy="28.2" r="3" fill="#e11d48"/>
+                                <circle cx="196" cy="71.6" r="3" fill="#e11d48"/>
+                                <circle cx="232" cy="106.3" r="3" fill="#e11d48"/>
+                                <g font-size="9" text-anchor="middle" fill="#334155">
+                                    <text x="52" y="127">0</text><text x="88" y="127">1</text><text x="124" y="127">2</text>
+                                    <text x="160" y="127">3</text><text x="196" y="127">4</text><text x="232" y="127">5</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-xs font-semibold text-slate-700 mb-1">Hình 2: m = 10 000 lô (Cùng thang tung [0; 0.36])</p>
+                            <svg viewBox="0 0 280 140" class="w-full max-w-xs mx-auto">
+                                <line x1="30" y1="115" x2="265" y2="115" stroke="#64748b"/>
+                                <line x1="30" y1="15" x2="30" y2="115" stroke="#64748b"/>
+                                <text x="26" y="115" font-size="8" text-anchor="end">0</text>
+                                <text x="26" y="65" font-size="8" text-anchor="end">0.18</text>
+                                <text x="26" y="18" font-size="8" text-anchor="end">0.36</text>
+                                <rect x="42" y="106.4" width="20" height="8.6" fill="#94a3b8"/>
+                                <rect x="78" y="71.7" width="20" height="43.3" fill="#94a3b8"/>
+                                <rect x="114" y="28.2" width="20" height="86.8" fill="#94a3b8"/>
+                                <rect x="150" y="28.3" width="20" height="86.7" fill="#94a3b8"/>
+                                <rect x="186" y="71.4" width="20" height="43.6" fill="#94a3b8"/>
+                                <rect x="222" y="106.2" width="20" height="8.8" fill="#94a3b8"/>
+                                <circle cx="52" cy="106.3" r="3" fill="#e11d48"/>
+                                <circle cx="88" cy="71.6" r="3" fill="#e11d48"/>
+                                <circle cx="124" cy="28.2" r="3" fill="#e11d48"/>
+                                <circle cx="160" cy="28.2" r="3" fill="#e11d48"/>
+                                <circle cx="196" cy="71.6" r="3" fill="#e11d48"/>
+                                <circle cx="232" cy="106.3" r="3" fill="#e11d48"/>
+                                <g font-size="9" text-anchor="middle" fill="#334155">
+                                    <text x="52" y="127">0</text><text x="88" y="127">1</text><text x="124" y="127">2</text>
+                                    <text x="160" y="127">3</text><text x="196" y="127">4</text><text x="232" y="127">5</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-700"><strong>Nhận xét:</strong> Khi tăng cỡ mẫu từ $500$ lên $10\,000$, các cột tần suất tiến sát vào chấm đỏ lý thuyết (sai lệch giảm mạnh về mức $\sim 10^{-4}$). Tuy nhiên, do tính ngẫu nhiên của mẫu hữu hạn, <strong>không bắt buộc mọi độ lệch tại từng $k$ đều giảm đơn điệu</strong> ở mọi lần chạy (nếu đổi seed khác, có thể xuất hiện một giá trị $k$ tình cờ khớp rất sát ở $500$ lô rồi lệch nhẹ hơn ở $10\,000$ lô). Dùng chung thang tung là bắt buộc để không làm méo cảm nhận trực quan về mức dao động.</p>
+                </div>
+            </article>
+
+            <!-- BÀI 26 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 26 mo phong muc tai nhom tang toc binomial scipy">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 26. Mô phỏng mức tải của nhóm tăng tốc</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Phần E • Mô phỏng</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <p>Mô hình lý thuyết: $X \sim \text{Binomial}(n = 80, p = 9/20 = 0{,}45)$. Biến cố cần xét: $\{X \ge 42\}$.</p>
+                    <div class="relative bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto">
+                        <button onclick="copyCode(this)" class="absolute top-2.5 right-2.5 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs transition">Sao chép</button>
+<pre><code>import numpy as np
+from scipy.stats import binom
+
+rng = np.random.default_rng(2026)
+sim_x = rng.binomial(n=80, p=0.45, size=10_000)
+
+count_event = np.sum(sim_x >= 42)
+freq_est = count_event / 10_000
+prob_theo = binom.sf(41, n=80, p=0.45)  # P(X >= 42) = P(X > 41)
+
+print(f"Số lần X >= 42: {count_event}")
+print(f"Tần suất ước lượng: {freq_est:.6f}")
+print(f"Xác suất lý thuyết: {prob_theo:.6f}")
+print(f"Sai lệch tuyệt đối: {abs(freq_est - prob_theo):.6f}")</code></pre>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                        <li><strong>Số lần biến cố xảy ra</strong> (với <code>seed=2026</code>): $1\,082$ lần trong $10\,000$ thí nghiệm.</li>
+                        <li><strong>Tần suất thực nghiệm:</strong> $\hat{p} = \dfrac{1082}{10000} = 0{,}108200$.</li>
+                        <li><strong>Xác suất nhị thức lý thuyết:</strong> $P(X \ge 42) = \text{sf}(41) \approx 0{,}109680$.</li>
+                        <li><strong>Sai lệch tuyệt đối:</strong> $|0{,}108200 - 0{,}109680| = 0{,}001480$.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- BÀI 27 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 27 sua loi dem nham loai mau hypergeom sieu boi">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 27. Sửa lỗi đếm nhầm loại mẫu trong phân phối siêu bội</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Phần E • Debug SciPy</span>
+                </div>
+                <div class="p-5 space-y-3 text-sm leading-relaxed">
+                    <div>
+                        <p class="font-semibold text-slate-900">a) Phân tích hai đoạn mã:</p>
+                        <ul class="list-disc pl-5 mt-1 space-y-1">
+                            <li>Trong <code>scipy.stats.hypergeom(M, n, N)</code>: <code>M</code> là kích thước tổng thể ($24$), <code>n</code> là số phần tử thuộc loại quan tâm trong tổng thể, và <code>N</code> là cỡ mẫu lấy ra ($6$).</li>
+                            <li>Đoạn <code>x1</code> (với <code>n=7</code>) <strong>mô phỏng đúng $X$</strong> (số mẫu có nhãn lỗi).</li>
+                            <li>Đoạn <code>x2</code> (với <code>n=17</code>) đang đếm <strong>số mẫu có nhãn đúng</strong> ($6 - X$).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-slate-900">b) Sửa đoạn sai và ước lượng $P(X=2)$:</p>
+                        <div class="relative bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto my-2">
+                            <button onclick="copyCode(this)" class="absolute top-2.5 right-2.5 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs transition">Sao chép</button>
+<pre><code>import numpy as np
+from scipy.stats import hypergeom
+
+# Sửa đoạn x2: đổi n=17 thành n=7 (hoặc lấy 6 - hypergeom.rvs(M=24, n=17, N=6, ...))
+x_fixed = hypergeom.rvs(M=24, n=7, N=6, size=10_000, random_state=2026)
+
+freq_x2 = np.mean(x_fixed == 2)
+theo_x2 = hypergeom.pmf(2, M=24, n=7, N=6)
+print(f"Tần suất P(X=2): {freq_x2:.6f} | Lý thuyết: {theo_x2:.6f} | Sai lệch: {abs(freq_x2 - theo_x2):.6f}")</code></pre>
+                        </div>
+                        <p><strong>Kết quả (<code>random_state=2026</code>):</strong> Tần suất mô phỏng $\hat{p} = 0{,}372800$; xác suất lý thuyết $P(X=2) = \dfrac{\binom{7}{2}\binom{17}{4}}{\binom{24}{6}} = \dfrac{21 \times 2380}{134596} \approx 0{,}371333$; sai lệch tuyệt đối $= 0{,}001467$.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BÀI 28 -->
+            <article class="exercise-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden" data-keywords="bai 28 bang doi chieu ba tinh huong ai binomial hypergeom poisson">
+                <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-800">Bài 28. Một bảng đối chiếu cho ba tình huống AI</h3>
+                    <span class="text-xs font-semibold px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded">Phần E • Tổng hợp</span>
+                </div>
+                <div class="p-5 space-y-4 text-sm leading-relaxed">
+                    <div class="relative bg-slate-900 text-slate-100 rounded-lg p-4 text-xs overflow-x-auto">
+                        <button onclick="copyCode(this)" class="absolute top-2.5 right-2.5 px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded text-xs transition">Sao chép</button>
+<pre><code>import numpy as np
+from scipy.stats import binom, hypergeom, poisson
+
+rng = np.random.default_rng(2026)
+M_SIM = 10_000
+
+# 1. Binomial(16, 0.85) -> Biến cố: X1 >= 14
+s1 = rng.binomial(16, 0.85, size=M_SIM)
+p1_theo = binom.sf(13, 16, 0.85)
+
+# 2. Hypergeom(M=24, n=7, N=6) -> Biến cố: X2 <= 2
+s2 = hypergeom.rvs(24, 7, 6, size=M_SIM, random_state=rng)
+p2_theo = hypergeom.cdf(2, 24, 7, 6)
+
+# 3. Poisson(5.2) -> Biến cố: X3 >= 7
+s3 = rng.poisson(5.2, size=M_SIM)
+p3_theo = poisson.sf(6, 5.2)
+
+for idx, (sim, p_th, cond) in enumerate([
+    (s1, p1_theo, s1 >= 14),
+    (s2, p2_theo, s2 <= 2),
+    (s3, p3_theo, s3 >= 7)
+], 1):
+    cnt = int(np.sum(cond))
+    freq = cnt / M_SIM
+    print(f"TH{idx}: Lý thuyết={p_th:.6f}, Số lần={cnt}, Tần suất={freq:.6f}, Lệch={abs(freq-p_th):.6f}")</code></pre>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="math-table text-xs w-full">
+                            <thead>
+                                <tr>
+                                    <th>Tình huống</th>
+                                    <th>Phân phối & Tham số</th>
+                                    <th>Biến cố chọn</th>
+                                    <th>XS lý thuyết</th>
+                                    <th>Số lần xảy ra</th>
+                                    <th>Tần suất</th>
+                                    <th>Sai lệch tuyệt đối</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-medium text-left">1. Phản hồi đạt</td>
+                                    <td>$\text{Binomial}(n=16, p=0{,}85)$</td>
+                                    <td>$X_1 \ge 14$</td>
+                                    <td>$0{,}561378$</td>
+                                    <td>$5\,627$</td>
+                                    <td>$0{,}562700$</td>
+                                    <td>$0{,}001322$</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium text-left">2. Mẫu nhãn lỗi</td>
+                                    <td>$\text{Hypergeom}(N=24, K=7, n=6)$</td>
+                                    <td>$X_2 \le 2$</td>
+                                    <td>$0{,}771747$</td>
+                                    <td>$7\,688$</td>
+                                    <td>$0{,}768800$</td>
+                                    <td>$0{,}002947$</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-medium text-left">3. Yêu cầu/phút</td>
+                                    <td>$\text{Poisson}(\lambda=5{,}2)$</td>
+                                    <td>$X_3 \ge 7$</td>
+                                    <td>$0{,}267611$</td>
+                                    <td>$2\,648$</td>
+                                    <td>$0{,}264800$</td>
+                                    <td>$0{,}002811$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="text-slate-700"><strong>Giải thích vì sao không dùng chung một mô hình:</strong> Ba tình huống có <em>cơ chế sinh dữ liệu</em> khác nhau về bản chất: (1) Đếm số thành công trong $n=16$ phép thử độc lập, có hoàn lại/xác suất $p$ không đổi $\Rightarrow$ <strong>Nhị thức</strong>; (2) Lấy mẫu <em>không hoàn lại</em> từ tổng thể hữu hạn $N=24$ làm xác suất thành công thay đổi qua từng lượt rút $\Rightarrow$ <strong>Siêu bội</strong>; (3) Đếm số sự kiện ngẫu nhiên xuất hiện trong một khoảng thời gian liên tục (1 phút) không có cận trên cố định số phép thử $\Rightarrow$ <strong>Poisson</strong>.</p>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-4 py-8 text-center text-xs text-slate-400 border-t border-slate-200 mt-10">
+        UET.MAT1052 — Xác suất Thống kê • Tuần 06: Phân phối rời rạc trong dự án AI • Lời giải 23 bài tập cơ bản.
+    </footer>
+
+    <script>
+        // Filter by section tabs
+        function filterSection(sectionId) {
+            const buttons = document.querySelectorAll('.sec-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-700');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+
+            const sections = document.querySelectorAll('.section-group');
+            sections.forEach(sec => {
+                if (sectionId === 'all' || sec.id === sectionId) {
+                    sec.style.display = 'block';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+        }
+
+        // Quick search filter
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.exercise-card');
+            const sections = document.querySelectorAll('.section-group');
+
+            // Reset section tabs to "all" view while searching
+            if (query.length > 0) {
+                sections.forEach(sec => sec.style.display = 'block');
+            }
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const keywords = card.getAttribute('data-keywords') || '';
+                if (text.includes(query) || keywords.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Copy Python code snippet using execCommand fallback for iframe compatibility
+        function copyCode(button) {
+            const pre = button.parentElement.querySelector('pre');
+            const text = pre.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('toast');
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 2200);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
+</body>
+</html>
