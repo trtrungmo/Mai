@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải bài tập Xác suất Thống kê - Phần G</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #2c3e50; padding-bottom: 10px; text-align: center; }
+        h2 { color: #c0392b; margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { color: #2980b9; margin-top: 25px; }
+        .theory-box { background-color: #e8f4f8; border-left: 5px solid #3498db; padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        .theory-box h4 { margin-top: 0; color: #2980b9; font-size: 1.1em; }
+        .solution-box { margin-bottom: 30px; padding: 20px; background-color: #fff; border: 1px solid #e0e0e0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        ul { margin-top: 5px; }
+        p { margin-bottom: 10px; }
+        code { background-color: #f4f4f4; padding: 2px 5px; border-radius: 4px; font-family: Consolas, monospace; color: #d35400; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; font-family: Consolas, monospace; border: 1px solid #ddd; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 0.95em; }
+        table, th, td { border: 1px solid #bdc3c7; }
+        th, td { padding: 10px; text-align: center; }
+        th { background-color: #f2f6f8; }
+    </style>
+</head>
+<body>
+
+    <h1>GIẢI CHI TIẾT BÀI TẬP XÁC SUẤT TRONG DỰ ÁN AI</h1>
+
+    <!-- ======================== PHẦN G ======================== -->
+    <h2>PHẦN G - PYTHON: MÔ PHỎNG VÀ ĐỐI CHIẾU</h2>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết xác suất áp dụng (Bài 27)</h4>
+            <ul>
+                <li><strong>Phân bố của tổng các biến ngẫu nhiên:</strong> Khi thực hiện phép thử gồm nhiều thành phần độc lập (ví dụ hai agent chọn giá trị ngẫu nhiên), không gian mẫu thực sự là tích Đề-các của các không gian mẫu thành phần. Xác suất của một biến cố tổng (X + Y = k) phụ thuộc vào số lượng các tổ hợp (x, y) thỏa mãn điều kiện đó.</li>
+                <li><strong>Sự sai lệch của mô phỏng trực tiếp trên tập kết quả:</strong> Tổng của hai biến phân bố đều rời rạc thường <strong>không</strong> có phân bố đều. Việc lấy mẫu ngẫu nhiên đồng khả năng trực tiếp từ tập hợp các giá trị tổng (2 đến 8) sẽ làm sai lệch hoàn toàn bản chất xác suất của phép thử gốc.</li>
+            </ul>
+        </div>
+        
+        <h3>Bài 27: Sửa một mô phỏng chọn sai không gian mẫu</h3>
+        <p><strong>Dữ kiện:</strong> Hai agent chọn độc lập số lượt gọi công cụ trong {1,2,3,4}, mỗi giá trị đồng khả năng[cite: 8]. Mã mô phỏng cũ sinh ngẫu nhiên trực tiếp một số từ tập <code>total_values = np.arange(2, 9)</code>[cite: 8].</p>
+        
+        <p><strong>a) Đoạn mã có mô phỏng đúng phép thử không? Giải thích:</strong><br>
+        Đoạn mã mô phỏng <strong>SAI</strong> bản chất của phép thử.<br>
+        - <em>Theo đoạn mã:</em> Lệnh <code>rng.choice(np.arange(2, 9))</code> chọn ngẫu nhiên một giá trị từ mảng {2, 3, 4, 5, 6, 7, 8} với xác suất bằng nhau. Do đó, mã này giả định xác suất để tổng bằng 2 là <strong>1/7</strong> và tổng bằng 5 cũng là <strong>1/7</strong>.<br>
+        - <em>Theo lý thuyết thực tế:</em> Phép thử gồm 2 agent chọn độc lập từ {1, 2, 3, 4}. Không gian mẫu thực tế có 4 &times; 4 = 16 kết quả đồng khả năng.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;+ Để có <strong>tổng 2</strong>: Chỉ có duy nhất 1 tổ hợp (1, 1). Vậy P(Tổng = 2) = <strong>1/16</strong>.<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;+ Để có <strong>tổng 5</strong>: Có 4 tổ hợp thỏa mãn là (1,4), (2,3), (3,2), (4,1). Vậy P(Tổng = 5) = 4/16 = <strong>1/4</strong>.<br>
+        Vì 1/16 &ne; 1/4 (và cả hai đều khác 1/7), đoạn mã trên đã phá vỡ sự phân bố xác suất thực của phép thử.</p>
+        
+        <p><strong>b) Sửa mã để mô phỏng đúng nhiều lần:</strong></p>
+<pre>
+import numpy as np
+rng = np.random.default_rng(2026)
+n_trials = 10000
+
+# Mô phỏng quá trình chọn độc lập của 2 agent trong 10000 lượt
+# Tạo mảng 2 chiều kích thước (10000, 2)
+agent_choices = rng.choice([1, 2, 3, 4], size=(n_trials, 2))
+
+# Tính tổng số lượt gọi của cả hai agent trong từng lần thử
+total_values = agent_choices.sum(axis=1)
+</pre>
+        <p><strong>Ý nghĩa của từng hàng và chiều cộng:</strong><br>
+        - <em>Mỗi hàng (row)</em> trong mảng <code>agent_choices</code> biểu diễn <strong>một lần thử (một lượt chạy mô phỏng)</strong>, chứa đúng 2 giá trị tương ứng với lựa chọn của agent 1 và agent 2 trong lần thử đó.<br>
+        - <em>Chiều cộng cần dùng:</em> Cần cộng theo chiều ngang từng hàng. Trong NumPy, thao tác này tương ứng với <code>axis=1</code>. Việc cộng theo <code>axis=1</code> sẽ gộp 2 cột lại, trả về một mảng 1 chiều chứa 10000 giá trị tổng, phản ánh chính xác phân bố xác suất tự nhiên của biến cố.</p>
+    </div>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết xác suất áp dụng (Bài 28)</h4>
+            <ul>
+                <li><strong>Định nghĩa xác suất cổ điển:</strong> Nếu một phép thử có hữu hạn n kết quả đồng khả năng và biến cố A bao gồm k kết quả thuận lợi, thì <code>P(A) = k / n</code>.</li>
+                <li><strong>Định lý Luật số lớn (Law of Large Numbers):</strong> Tần suất xuất hiện của một biến cố trong mô phỏng (xác suất thực nghiệm) sẽ hội tụ về xác suất lý thuyết của biến cố đó khi số lần thử (cỡ mẫu) tiến tới vô cùng.</li>
+                <li><strong>Độ lệch tiêu chuẩn trong mẫu hữu hạn:</strong> Sai lệch tuyệt đối giữa tần suất và xác suất lý thuyết có xu hướng giảm dần về mặt tổng thể (phương sai giảm), nhưng không bắt buộc phải giảm đơn điệu ở mọi nấc tăng của cỡ mẫu do tính ngẫu nhiên của các nhiễu loạn trong từng lần chạy.</li>
+            </ul>
+        </div>
+        
+        <h3>Bài 28: Theo dõi tần suất định tuyến khi số lượt tăng</h3>
+        <p><strong>Dữ kiện:</strong> Bộ định tuyến chọn đều 1 trong 50 mã từ 0 đến 49[cite: 8]. Biến cố A: mã được chọn ít nhất bằng 35 (từ 35 đến 49)[cite: 8].</p>
+        
+        <p><strong>a) Tính P(A) bằng cách đếm, trước khi chạy mã:</strong><br>
+        Tập không gian mẫu có tổng cộng 50 kết quả đồng khả năng (từ 0 đến 49).<br>
+        Các kết quả thuận lợi cho biến cố A (mã &ge; 35) bao gồm: {35, 36, 37, ..., 49}.<br>
+        Số lượng kết quả thuận lợi = 49 - 35 + 1 = 15.<br>
+        Xác suất lý thuyết <strong>P(A) = 15 / 50 = 0.30</strong> (hay 30%).</p>
+        
+        <p><strong>b) Tạo dãy giá trị logic và tính tần suất:</strong><br>
+        Bản chất của việc tạo mảng logic (True/False) là gán giá trị 1 khi biến cố A xảy ra và 0 khi A không xảy ra. Trung bình cộng (mean) của dãy này chính là số lần A xảy ra chia cho tổng số lần thử, tức là tần suất.</p>
+<pre>
+import numpy as np
+rng = np.random.default_rng(2026)
+
+# Tạo dãy 10000 lượt chọn
+choices = rng.integers(0, 50, size=10000)
+
+# Dãy logic biểu thị biến cố A
+A_occurrences = (choices >= 35)
+
+# Lấy các tiền tố để tính tần suất
+freq_100 = A_occurrences[:100].mean()
+freq_1000 = A_occurrences[:1000].mean()
+freq_10000 = A_occurrences.mean()
+</pre>
+        
+        <p><strong>c) Lập bảng đối chiếu giả định (Minh họa cấu trúc kết quả mô phỏng):</strong><br>
+        <em>(Lưu ý: Bảng dưới đây thể hiện giá trị minh họa mang tính định hướng của kết quả chạy thực tế xung quanh giá trị lý thuyết 0.30).</em></p>
+        <table>
+            <tr>
+                <th>Cỡ mẫu (N)</th>
+                <th>Số lần A xảy ra</th>
+                <th>Tần suất (f)</th>
+                <th>Xác suất lý thuyết (p)</th>
+                <th>Độ lệch tuyệt đối |f - p|</th>
+            </tr>
+            <tr>
+                <td>100</td>
+                <td>~ 32</td>
+                <td>0.3200</td>
+                <td>0.3000</td>
+                <td>0.0200</td>
+            </tr>
+            <tr>
+                <td>1000</td>
+                <td>~ 291</td>
+                <td>0.2910</td>
+                <td>0.3000</td>
+                <td>0.0090</td>
+            </tr>
+            <tr>
+                <td>10000</td>
+                <td>~ 3015</td>
+                <td>0.3015</td>
+                <td>0.3000</td>
+                <td>0.0015</td>
+            </tr>
+        </table>
+        
+        <p><strong>d) Đổi seed và chạy lại: Sai lệch có bắt buộc giảm sau mỗi lần tăng cỡ mẫu không? Giải thích:</strong><br>
+        - <em>Trả lời:</em> Sai lệch tuyệt đối <strong>KHÔNG bắt buộc</strong> phải giảm một cách khắt khe (đơn điệu) sau <em>mỗi lần</em> tăng cỡ mẫu.<br>
+        - <em>Giải thích:</em> Xác suất lý thuyết là một con số cố định mô tả giới hạn về dài hạn. Tần suất mô phỏng là một <strong>biến ngẫu nhiên</strong> phụ thuộc vào cỡ mẫu. Theo Luật số lớn, khi N tăng, phương sai (độ phân tán) của tần suất sẽ thu hẹp lại, khiến nó <em>có xu hướng tổng thể</em> tiệm cận về xác suất lý thuyết. Tuy nhiên, do bản chất ngẫu nhiên của các phép thử (đặc biệt khi đổi seed), một mẫu 100 có thể tình cờ tạo ra tần suất khớp đúng chính xác 0.30, trong khi một mẫu 1000 lại có thể chứa các biến động nhiễu dẫn đến tần suất 0.295 (sai số lớn hơn). Sự khác biệt cốt lõi là: Xác suất lý thuyết là tham số gốc của quần thể, còn tần suất mô phỏng là sự ước lượng từ một mẫu vật lý hữu hạn có chứa yếu tố nhiễu.</p>
+    </div>
+
+</body>
+</html>

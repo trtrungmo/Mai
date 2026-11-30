@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giải bài tập Xác suất Thống kê - Phần E & F</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 950px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 3px solid #2c3e50; padding-bottom: 10px; text-align: center; }
+        h2 { color: #c0392b; margin-top: 40px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { color: #2980b9; margin-top: 25px; }
+        .theory-box { background-color: #e8f4f8; border-left: 5px solid #3498db; padding: 15px; margin-bottom: 20px; border-radius: 4px; }
+        .theory-box h4 { margin-top: 0; color: #2980b9; font-size: 1.1em; }
+        .solution-box { margin-bottom: 30px; padding: 20px; background-color: #fff; border: 1px solid #e0e0e0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        ul { margin-top: 5px; }
+        p { margin-bottom: 10px; }
+        table { border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 0.95em; }
+        table, th, td { border: 1px solid #bdc3c7; }
+        th, td { padding: 10px; text-align: center; }
+        th { background-color: #f2f6f8; }
+        .highlight { font-weight: bold; color: #d35400; }
+        .math { font-style: italic; font-family: "Times New Roman", Times, serif; }
+    </style>
+</head>
+<body>
+
+    <h1>GIẢI CHI TIẾT BÀI TẬP XÁC SUẤT TRONG DỰ ÁN AI</h1>
+
+    <!-- ======================== PHẦN E ======================== -->
+    <h2>PHẦN E - XÁC SUẤT TOÀN PHẦN VÀ ĐỊNH LÝ BAYES</h2>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng</h4>
+            <ul>
+                <li><strong>Công thức xác suất toàn phần:</strong> Cho hệ biến cố đầy đủ <code>A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>n</sub></code> (đôi một xung khắc và hợp của chúng là không gian mẫu). Với một biến cố B bất kỳ, ta có: <code>P(B) = &sum; P(A<sub>i</sub>) &times; P(B | A<sub>i</sub>)</code>[cite: 1, 6].</li>
+                <li><strong>Định lý Bayes:</strong> Dùng để tính "xác suất hậu nghiệm", tức là cập nhật xác suất của một nguyên nhân <code>A<sub>k</sub></code> khi biết kết quả B đã xảy ra: <code>P(A<sub>k</sub> | B) = [P(A<sub>k</sub>) &times; P(B | A<sub>k</sub>)] / P(B)</code>[cite: 1, 6].</li>
+                <li><strong>Cây xác suất:</strong> Phương pháp trực quan để phân rã các bước của phép thử tuần tự. Xác suất của một nhánh là tích các xác suất trên nhánh đó. Xác suất toàn phần là tổng xác suất của các nhánh dẫn đến cùng một kết cục[cite: 1, 6].</li>
+            </ul>
+        </div>
+
+        <h3>Bài 21: Chuyển mẫu giữa hai kho [NÂNG CAO]</h3>
+        <p><strong>Khởi tạo:</strong> Kho I có 5 Khó (H) và 7 Thường (R), tổng 12[cite: 6]. Kho II có 6 Khó và 2 Thường, tổng 8[cite: 6].</p>
+        <p><strong>a) Vẽ cây xác suất:</strong><br>
+        - <em>Bước 1 (Kho I -> Kho II):</em><br>
+        Nhánh 1: Chuyển mẫu Khó (H<sub>1</sub>), P(H<sub>1</sub>) = 5/12. Kho II lúc này có 7 H và 2 R (tổng 9).<br>
+        Nhánh 2: Chuyển mẫu Thường (R<sub>1</sub>), P(R<sub>1</sub>) = 7/12. Kho II lúc này có 6 H và 3 R (tổng 9).<br>
+        - <em>Bước 2 (Kho II -> Kho I):</em><br>
+        Từ nhánh 1: Chọn Khó (H<sub>2</sub>) có P(H<sub>2</sub>|H<sub>1</sub>) = 7/9; Chọn Thường (R<sub>2</sub>) có P(R<sub>2</sub>|H<sub>1</sub>) = 2/9.<br>
+        Từ nhánh 2: Chọn Khó (H<sub>2</sub>) có P(H<sub>2</sub>|R<sub>1</sub>) = 6/9 = 2/3; Chọn Thường (R<sub>2</sub>) có P(R<sub>2</sub>|R<sub>1</sub>) = 3/9 = 1/3.</p>
+
+        <p><strong>b) Tính P(H<sub>1</sub> &cap; H<sub>2</sub>):</strong><br>
+        P(H<sub>1</sub> &cap; H<sub>2</sub>) = P(H<sub>1</sub>) &times; P(H<sub>2</sub>|H<sub>1</sub>) = (5/12) &times; (7/9) = 35 / 108.</p>
+
+        <p><strong>c) Tính P(R), chỉ rõ nhánh làm khôi phục cơ cấu:</strong><br>
+        Để Kho I trở lại cơ cấu ban đầu, loại mẫu chuyển đi ở bước 1 phải trùng với loại mẫu chuyển về ở bước 2. Có 2 nhánh thỏa mãn là (H<sub>1</sub>, H<sub>2</sub>) và (R<sub>1</sub>, R<sub>2</sub>).<br>
+        P(R<sub>1</sub> &cap; R<sub>2</sub>) = (7/12) &times; (3/9) = 21 / 108.<br>
+        P(R) = P(H<sub>1</sub> &cap; H<sub>2</sub>) + P(R<sub>1</sub> &cap; R<sub>2</sub>) = 35/108 + 21/108 = 56 / 108 = 14 / 27 &approx; 0.5185.</p>
+
+        <p><strong>d) Biết R xảy ra, tính P(H<sub>1</sub> | R):</strong><br>
+        Áp dụng định lý Bayes:<br>
+        P(H<sub>1</sub> | R) = P(H<sub>1</sub> &cap; R) / P(R) = P(H<sub>1</sub> &cap; H<sub>2</sub>) / P(R) = (35/108) / (56/108) = 35 / 56 = 5 / 8 = 0.625.</p>
+
+        <p><strong>e) Tính P(S), chứng minh S &sub; R, rồi tính P(S | R):</strong><br>
+        - S là biến cố trả về đúng mã mẫu đã chuyển đi. Ở bước 1, một mẫu cụ thể X được chuyển sang Kho II. Kho II lúc này có 9 mẫu (gồm 8 cũ + 1 X). Xác suất để chọn đúng lại mẫu X là 1/9, độc lập với việc X là loại H hay R.<br>
+        P(S|H<sub>1</sub>) = 1/9; P(S|R<sub>1</sub>) = 1/9 &rarr; P(S) = (5/12 &times; 1/9) + (7/12 &times; 1/9) = 1 / 9.<br>
+        - Chứng minh: Trả về đúng mẫu cũ (S) thì hiển nhiên cơ cấu Kho I không thay đổi (R). Do đó mọi kết quả thuộc S đều thuộc R, hay S &sub; R. Suy ra S &cap; R = S.<br>
+        - P(S | R) = P(S &cap; R) / P(R) = P(S) / P(R) = (1/9) / (14/27) = 3 / 14 &approx; 0.2143.<br>
+        - <em>Vì sao không đồng nhất S với R?</em> Vì R có thể xảy ra theo cách khác: chuyển đi mẫu H<sub>a</sub> nhưng lấy về một mẫu H<sub>b</sub> khác. Khi đó cơ cấu về số lượng H và R được giữ nguyên, nhưng định danh mẫu đã bị tráo.</p>
+
+        <p><strong>f) Biết R đã được khôi phục nhưng khác mã, tính P(H<sub>1</sub> | R &cap; S&#773;):</strong><br>
+        Xác suất điều kiện = P(H<sub>1</sub> &cap; R &cap; S&#773;) / P(R &cap; S&#773;).<br>
+        Mẫu số: P(R &cap; S&#773;) = P(R) - P(S) = 14/27 - 1/9 = 11/27 = 44 / 108.<br>
+        Tử số: H<sub>1</sub> &cap; R &cap; S&#773; là việc đem đi 1 mẫu Khó (H<sub>1</sub>), lấy về cũng là mẫu Khó (H<sub>2</sub>) nhưng không phải mẫu cũ (S&#773;). Kho II khi đó có 7 H (6 H cũ + 1 H mới đưa sang). Phải bốc trúng 1 trong 6 H cũ đó với xác suất 6/9.<br>
+        P(H<sub>1</sub> &cap; R &cap; S&#773;) = P(H<sub>1</sub>) &times; (6/9) = (5/12) &times; (6/9) = 30 / 108.<br>
+        Kết quả = (30/108) / (44/108) = 30 / 44 = 15 / 22 &approx; 0.6818.</p>
+        <hr>
+
+        <h3>Bài 22: Chatbot đúng hạn trong giờ cao điểm</h3>
+        <p><strong>Dữ kiện:</strong> Giờ cao điểm (C) có P(C) = 0.40, ngoài giờ (C&#773;) có P(C&#773;) = 0.60[cite: 6]. Xác suất trễ trong giờ là P(T|C) = 0.35, ngoài giờ là P(T|C&#773;) = 0.08[cite: 6].</p>
+        <p><strong>a) Tính xác suất yêu cầu không trễ (T&#773;):</strong><br>
+        P(T) = P(C)&times;P(T|C) + P(C&#773;)&times;P(T|C&#773;) = (0.40 &times; 0.35) + (0.60 &times; 0.08) = 0.14 + 0.048 = 0.188.<br>
+        Xác suất không trễ: P(T&#773;) = 1 - 0.188 = 0.812.</p>
+        <p><strong>b) Biết yêu cầu không trễ, tính xác suất đến trong giờ cao điểm:</strong><br>
+        Cần tính P(C | T&#773;).<br>
+        P(C | T&#773;) = P(C &cap; T&#773;) / P(T&#773;) = P(C)&times;P(T&#773;|C) / P(T&#773;)<br>
+        P(T&#773;|C) = 1 - 0.35 = 0.65.<br>
+        P(C | T&#773;) = (0.40 &times; 0.65) / 0.812 = 0.26 / 0.812 = 65 / 203 &approx; 0.3202.</p>
+        <hr>
+
+        <h3>Bài 23: Không nhận báo cáo: lỗi mô hình hay mất thông báo? [NÂNG CAO]</h3>
+        <p><strong>Dữ kiện:</strong> Lỗi mô hình (L) có P(L) = &alpha;[cite: 7]. Nếu lỗi, xác suất phát là 0. Nếu không lỗi, phát báo cáo với P = q[cite: 7]. Báo cáo đến nơi thành công với P = d[cite: 7]. N<sub>i</sub> là biến cố không nhận được ở vòng i.</p>
+        <p><strong>a) Tính P(N<sub>1</sub>|L), P(N<sub>1</sub>) và P(L|N<sub>1</sub>):</strong><br>
+        - Nếu có lỗi, chắc chắn không có báo cáo nào đến: P(N<sub>1</sub>|L) = 1.<br>
+        - Nếu không lỗi (L&#773;), xác suất nhận được báo cáo là q&times;d. Xác suất không nhận được là 1 - qd.<br>
+        P(N<sub>1</sub>|L&#773;) = 1 - qd.<br>
+        - Áp dụng xác suất toàn phần: P(N<sub>1</sub>) = P(L)&times;P(N<sub>1</sub>|L) + P(L&#773;)&times;P(N<sub>1</sub>|L&#773;) = &alpha;&times;1 + (1-&alpha;)(1-qd).<br>
+        - Áp dụng Bayes: P(L|N<sub>1</sub>) = P(L &cap; N<sub>1</sub>) / P(N<sub>1</sub>) = &alpha; / [ &alpha; + (1-&alpha;)(1-qd) ].</p>
+        
+        <p><strong>b) Chứng minh &alpha; < P(L|N<sub>1</sub>) < 1:</strong><br>
+        Vì 0 < q, d < 1 nên (1-qd) < 1. Mẫu số = &alpha; + (1-&alpha;)(1-qd) = 1 - qd + &alpha;qd. Ta có &alpha; < mẫu số < 1. Do đó: &alpha; < &alpha; / Mẫu số < 1.<br>
+        <em>Nhận ít nhất 1 báo cáo:</em> Nếu nhận được, ta chắc chắn mô hình phát ra nó, tức là KHÔNG lỗi. P(L | Nhận) = 0.</p>
+        
+        <p><strong>c) Tìm công thức P(L|N<sup>(m)</sup>):</strong><br>
+        Vì lỗi giữ nguyên qua các vòng, nếu không lỗi, sự kiện mất báo cáo m lần liên tiếp có xác suất (1-qd)<sup>m</sup>.<br>
+        P(N<sup>(m)</sup>) = &alpha;&times;1<sup>m</sup> + (1-&alpha;)(1-qd)<sup>m</sup>.<br>
+        P(L|N<sup>(m)</sup>) = &alpha; / [ &alpha; + (1-&alpha;)(1-qd)<sup>m</sup> ].<br>
+        <em>Sự thay đổi:</em> Khi m tăng, (1-qd)<sup>m</sup> tiến về 0, mẫu số giảm, khiến xác suất này tiến dần về 1. Tức là càng lâu không thấy báo cáo, ta càng chắc chắn là do lỗi mô hình chứ không phải rớt mạng ngẫu nhiên.<br>
+        <em>Không được xem lỗi lấy lại ngẫu nhiên:</em> Vì bản chất vật lý là một khi đã hỏng từ vòng 1 thì sẽ hỏng mãi (tình trạng lỗi cố định theo hệ thống). Các vòng độc lập nhau <strong>chỉ khi đã biết trước</strong> tình trạng lỗi.</p>
+
+        <p><strong>d) Tính hậu nghiệm với &alpha; = 0.12, q = 0.75, d = 0.80:</strong><br>
+        Tích q&times;d = 0.75 &times; 0.80 = 0.6 &rarr; (1-qd) = 0.4.<br>
+        - Sau 1 vòng (m=1): P(L|N<sub>1</sub>) = 0.12 / [0.12 + 0.88 &times; 0.4] = 0.12 / 0.472 = 15 / 59 &approx; 0.2542.<br>
+        - Sau 3 vòng (m=3): P(L|N<sup>(3)</sup>) = 0.12 / [0.12 + 0.88 &times; 0.4<sup>3</sup>] = 0.12 / [0.12 + 0.88 &times; 0.064] = 0.12 / 0.17632 &approx; 0.6806.<br>
+        - Tìm m để &ge; 90% (0.9):<br>
+        0.12 / [0.12 + 0.88 &times; 0.4<sup>m</sup>] &ge; 0.9<br>
+        0.12 &ge; 0.108 + 0.792 &times; 0.4<sup>m</sup> &rarr; 0.012 &ge; 0.792 &times; 0.4<sup>m</sup> &rarr; 0.4<sup>m</sup> &le; 1 / 66 &approx; 0.01515.<br>
+        Với m=4, 0.4<sup>4</sup> = 0.0256 (Chưa đạt). Với m=5, 0.4<sup>5</sup> = 0.01024 (Đạt).<br>
+        Vậy cần ít nhất <strong>5 vòng liên tiếp</strong>.</p>
+
+        <p><strong>e) Hai biến cố N<sub>1</sub>, N<sub>2</sub> có độc lập khi chưa biết tình trạng lỗi không?</strong><br>
+        Không. Ta xét:<br>
+        P(N<sub>1</sub> &cap; N<sub>2</sub>) = P(N<sup>(2)</sup>) = &alpha; + (1-&alpha;)(1-qd)<sup>2</sup>.<br>
+        P(N<sub>1</sub>)&times;P(N<sub>2</sub>) = [ &alpha; + (1-&alpha;)(1-qd) ]<sup>2</sup>.<br>
+        Hai đại lượng này khác nhau (hiệu số khác 0).<br>
+        <em>Giải thích bằng lời:</em> Khi bạn bị mất báo cáo vòng 1 (N<sub>1</sub> xảy ra), niềm tin của bạn vào việc hệ thống bị lỗi tăng lên. Do hệ thống dễ bị lỗi hơn, xác suất bạn tiếp tục mất báo cáo ở vòng 2 cũng sẽ tăng lên so với mức gốc ban đầu. Sự xuất hiện của N<sub>1</sub> chứa thông tin làm thay đổi xác suất của N<sub>2</sub>, nên chúng phụ thuộc nhau.</p>
+        <hr>
+
+        <h3>Bài 24: Một lần vượt kiểm thử cho biết gì về mô hình được chọn?</h3>
+        <p><strong>Dữ kiện:</strong> Chương trình chọn đều A, B, C &rarr; P(A) = P(B) = P(C) = 1/3[cite: 7]. Xác suất vượt kiểm thử (V): P(V|A)=1, P(V|B)=0.4, P(V|C)=0.75[cite: 7].</p>
+        <p><strong>a) Tính xác suất chương trình đã chọn mô hình A:</strong><br>
+        Xác suất toàn phần: P(V) = 1/3&times;1 + 1/3&times;0.4 + 1/3&times;0.75 = 2.15 / 3.<br>
+        Theo định lý Bayes: P(A | V) = P(A &cap; V) / P(V) = (1/3 &times; 1) / (2.15 / 3) = 1 / 2.15 = 100 / 215 = 20 / 43 &approx; 0.4651.</p>
+        <hr>
+
+        <h3>Bài 25: Chọn tuyến xử lý để tránh vượt thời hạn</h3>
+        <p><strong>Dữ kiện:</strong> Tuyến I (4 bước, trễ nếu &ge;2 dự phòng)[cite: 7]. Tuyến II (2 bước, trễ nếu &ge;1 dự phòng)[cite: 7]. Xác suất dự phòng p=0.15 độc lập[cite: 7].</p>
+        <p><strong>a) Nên chọn tuyến nào?</strong><br>
+        Áp dụng phân phối nhị thức:<br>
+        - <em>Tuyến I:</em> Gọi X là số bước dự phòng. X ~ Bin(4, 0.15).<br>
+        P(Trễ I) = P(X &ge; 2) = 1 - P(X=0) - P(X=1) = 1 - C(4,0)&times;(0.85)<sup>4</sup> - C(4,1)&times;0.15&times;(0.85)<sup>3</sup><br>
+        P(Trễ I) = 1 - 0.52200625 - 4(0.15)(0.614125) = 1 - 0.52200625 - 0.368475 = 0.10951875.<br>
+        - <em>Tuyến II:</em> Gọi Y là số bước dự phòng. Y ~ Bin(2, 0.15).<br>
+        P(Trễ II) = P(Y &ge; 1) = 1 - P(Y=0) = 1 - C(2,0)&times;(0.85)<sup>2</sup> = 1 - 0.7225 = 0.2775.<br>
+        <strong>Kết luận:</strong> Nên chọn Tuyến I vì xác suất trễ thấp hơn (khoảng 10.95% so với 27.75%).</p>
+
+        <p><strong>b) Tính xác suất yêu cầu đã đi tuyến I khi biết bị trễ:</strong><br>
+        Bộ định tuyến chọn 50/50: P(I) = P(II) = 0.5.<br>
+        Biết biến cố trễ (T) xảy ra. Tính P(I | T) bằng định lý Bayes.<br>
+        P(T) = P(I)&times;P(Trễ I) + P(II)&times;P(Trễ II) = 0.5 &times; 0.10951875 + 0.5 &times; 0.2775 = 0.5 &times; 0.38701875 = 0.193509375.<br>
+        P(I | T) = P(I &cap; T) / P(T) = (0.5 &times; 0.10951875) / 0.193509375 = 0.10951875 / 0.38701875 &approx; 0.2830.</p>
+    </div>
+
+    <!-- ======================== PHẦN F ======================== -->
+    <h2>PHẦN F - BÀI TẬP TỔNG HỢP</h2>
+
+    <div class="solution-box">
+        <div class="theory-box">
+            <h4>Lý thuyết áp dụng</h4>
+            <ul>
+                <li><strong>Xác suất chuỗi sự kiện phụ thuộc tuần tự:</strong> Dùng quy tắc nhân xác suất cho dãy biến cố: <code>P(A &cap; B &cap; C) = P(A) &times; P(B|A) &times; P(C|A &cap; B)</code>[cite: 1, 7].</li>
+                <li>Biến cố không vượt cả 3 cổng là phần bù của việc vượt toàn bộ 3 cổng. Việc dừng ở cổng thứ i nghĩa là đã vượt qua i-1 cổng đầu nhưng thất bại ở cổng thứ i.</li>
+            </ul>
+        </div>
+        
+        <h3>Bài 26: Một bản mô hình qua ba cổng nghiệm thu</h3>
+        <p><strong>Dữ kiện:</strong> P(Cổng 1) = 0.92; P(Cổng 2 | Cổng 1) = 0.85; P(Cổng 3 | Cổng 1, 2) = 0.90[cite: 7].</p>
+        
+        <p><strong>a) Xác suất bản mô hình vượt cả ba cổng:</strong><br>
+        Áp dụng quy tắc nhân:<br>
+        P(Vượt 3 cổng) = 0.92 &times; 0.85 &times; 0.90 = 0.7038.</p>
+        
+        <p><strong>b) Biết bản mô hình không vượt cả 3 cổng, tính xác suất bị dừng ở cổng thứ hai:</strong><br>
+        - <em>Mẫu số (Biến cố điều kiện):</em> Không vượt cả 3 cổng (là biến cố đối của việc vượt cả 3 cổng).<br>
+        P(Không qua hết) = 1 - P(Vượt 3 cổng) = 1 - 0.7038 = 0.2962.<br>
+        - <em>Tử số (Giao của điều kiện và sự kiện quan tâm):</em> Dừng ở cổng thứ 2, tức là vượt cổng 1 và trượt cổng 2.<br>
+        P(Vượt 1 &cap; Trượt 2) = P(Cổng 1) &times; P(Trượt 2 | Cổng 1) = 0.92 &times; (1 - 0.85) = 0.92 &times; 0.15 = 0.138.<br>
+        (Lưu ý: Dừng ở cổng 2 đã hàm ý là nó sẽ không qua hết 3 cổng, nên giao của hai biến cố chính là "Dừng ở cổng 2").<br>
+        - <em>Xác suất điều kiện:</em><br>
+        P(Dừng cổng 2 | Không qua hết) = 0.138 / 0.2962 = 690 / 1481 &approx; 0.4659.</p>
+    </div>
+
+</body>
+</html>
